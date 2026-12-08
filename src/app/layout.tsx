@@ -1,5 +1,5 @@
 import { PageShell } from "@/components/page-shell";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "next-themes";
 import { DATA } from "@/data/resume";
 import { siteUrl } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
