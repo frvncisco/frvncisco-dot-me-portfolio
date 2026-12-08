@@ -39,6 +39,7 @@ export const DATA = {
     { href: "/about", label: "About", flag: null },
     { href: "/work", label: "Work", flag: "work" },
     { href: "/writings", label: "Writings", flag: "blog" },
+    { href: "/contact", label: "Contact", flag: null },
   ] as const,
   contact: {
     email: "santana.francisco@pm.me",

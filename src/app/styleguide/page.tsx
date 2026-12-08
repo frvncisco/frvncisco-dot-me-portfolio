@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
-import { ThemeButton } from "./theme-button";
 
 export const metadata: Metadata = {
   title: "Styleguide",
@@ -42,10 +41,7 @@ const TYPE = [
 export default function StyleguidePage() {
   return (
     <Container as="main" className="flex flex-col gap-12">
-      <header className="flex flex-col items-start gap-6">
-        <h1 className="text-display">Styleguide</h1>
-        <ThemeButton />
-      </header>
+      <h1 className="text-display">Styleguide</h1>
 
       <section className="flex flex-col gap-6">
         <h2 className="text-h2">Color</h2>

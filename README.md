@@ -11,6 +11,7 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | `/`                             | Empty (being redesigned)                  | always on      |
 | `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
 | `/about`                        | About, work experience, education, skills | always on      |
+| `/contact`                      | Heading only (being designed)             | always on      |
 | `/work`                         | Projects                                  | `FEATURE_WORK` |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
 
@@ -71,6 +72,7 @@ Until the domain in `DATA.url` is connected, set `SITE_URL` on Vercel Production
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
+    nav/          navbar, mobile menu and theme toggle
     section/      page sections (work, projects)
     ui/           shadcn/ui components
     magicui/      Magic UI components (blur fade)
