@@ -8,7 +8,8 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 
 | Route                           | Contents                                  | Gated by       |
 | ------------------------------- | ----------------------------------------- | -------------- |
-| `/`                             | Hero                                      | always on      |
+| `/`                             | Empty (being redesigned)                  | always on      |
+| `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
 | `/about`                        | About, work experience, education, skills | always on      |
 | `/work`                         | Projects                                  | `FEATURE_WORK` |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
@@ -36,7 +37,7 @@ Open <http://localhost:3000>.
 
 ## Feature flags
 
-`/writings` and `/work` are hidden by default: they return a 404 and their nav links are removed. Turn one on by setting its variable to `true` (see [`.env.example`](./.env.example)):
+`/writings` and `/work` are hidden by default: they return a 404. Turn one on by setting its variable to `true` (see [`.env.example`](./.env.example)):
 
 ```bash
 FEATURE_BLOG=true
@@ -72,7 +73,7 @@ src/
   components/
     section/      page sections (work, projects)
     ui/           shadcn/ui components
-    magicui/      Magic UI components (blur fade, dither field, animated theme toggler)
+    magicui/      Magic UI components (blur fade)
     mdx/          MDX code blocks and media
   data/resume.tsx single content config
   lib/            feature flags, site URL, post sorting, OG card renderer, helpers
@@ -93,7 +94,7 @@ public/           static assets and OG fonts
 
 - The project targets Node 24: `.nvmrc`, `engines` (`24.x`, which also sets the Vercel runtime) and `@types/node` (^24). Moving to Node 26 means changing all three together.
 - `packageManager` pins pnpm 10.34.9, so corepack uses the version that wrote the lockfile.
-- Fonts: Fraunces (headings), Geist Sans (body), Geist Mono (code), Geist Pixel Square and Line (special cases), Geist fonts from the `geist` package, Fraunces self-hosted as a variable font in `public/fonts`.
+- Fonts: Fraunces (headings), Geist Sans (body), Geist Mono (code). Geist fonts come from the `geist` package; Fraunces is self-hosted as a variable font in `public/fonts`.
 - Code blocks are highlighted at build time by `@shikijs/rehype` (a dev dependency that pins its own `shiki`), so the browser loads no highlighter and the CSP has no WebAssembly allowance.
 - The CSP allows the Vercel toolbar hosts (`vercel.live`) everywhere except when `VERCEL_ENV` is `production`.
 - Commits that only reformat are listed in `.git-blame-ignore-revs`. GitHub's blame view skips them automatically. For local `git blame`, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
