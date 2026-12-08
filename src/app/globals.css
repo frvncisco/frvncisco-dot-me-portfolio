@@ -123,6 +123,34 @@
   /* The CSS keyword's curve, as in Penpot. Tailwind's own --ease-out is steeper. */
   --ease-out: cubic-bezier(0, 0, 0.58, 1);
   --default-transition-timing-function: var(--ease-out);
+
+  /* The theme toggle's moon. */
+  --animate-rock: rock 600ms ease-in-out;
+  @keyframes rock {
+    25% {
+      rotate: -15deg;
+    }
+    50% {
+      rotate: 12deg;
+    }
+    75% {
+      rotate: -8deg;
+    }
+  }
+}
+
+/* The theme toggle cross-fades the whole page. It's a color change, not movement, so it stays under
+   reduced motion. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: ease;
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 @media (min-width: 48rem) {

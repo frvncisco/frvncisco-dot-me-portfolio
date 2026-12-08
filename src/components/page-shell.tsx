@@ -1,3 +1,4 @@
+import { SiteNav } from "@/components/nav/site-nav";
 import { cn } from "@/lib/utils";
 
 // The frame every page sits in: a boxed column with full-width rules. The top and bottom rules are
@@ -5,11 +6,20 @@ import { cn } from "@/lib/utils";
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex min-h-dvh flex-col">
-      <Rule className="absolute inset-x-0 top-0 hidden md:block" />
-      {/* Nav slot: the navbar goes here. */}
-      <Column className="h-14 bg-muted md:h-18" />
-      <Rule />
-      <Column id="content" className="flex flex-1 flex-col">
+      {/* Opaque, so scrolled content doesn't show through the side margins. */}
+      <header className="sticky top-0 z-30 bg-background">
+        <Column>
+          <SiteNav />
+        </Column>
+        <Rule />
+        <Rule className="absolute inset-x-0 top-0 hidden md:block" />
+      </header>
+      {/* scroll-mt: the sticky header must never cover what was just focused or jumped to. Not
+          scroll-pt on <html>, which makes focusing the header's own links scroll the page. */}
+      <Column
+        id="content"
+        className="flex flex-1 scroll-mt-[57px] flex-col **:scroll-mt-[57px] md:scroll-mt-[73px] md:**:scroll-mt-[73px]"
+      >
         {children}
       </Column>
       <Rule className="absolute inset-x-0 bottom-0 hidden md:block" />
