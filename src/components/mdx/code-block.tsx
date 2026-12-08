@@ -54,7 +54,12 @@ export function CodeBlock({ children, "data-title": title, ...props }: CodeBlock
 
   return (
     <div className="group relative overflow-hidden rounded-xl border border-border">
-      <pre ref={preRef} {...props} className={cn("m-0! overflow-x-auto p-0!", props.className)}>
+      {/* Outline drawn inside: the wrapper's overflow-hidden would cut an outer one off. */}
+      <pre
+        ref={preRef}
+        {...props}
+        className={cn("m-0! overflow-x-auto p-0! focus-visible:-outline-offset-2", props.className)}
+      >
         {title && (
           <div className="rounded-t-xl border-b border-border bg-muted/50 p-3 text-xs font-medium text-foreground">
             {title}

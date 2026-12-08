@@ -17,7 +17,7 @@ export const mdxComponents = {
   ),
   table: (props: ComponentProps<"table">) => (
     <div className="my-6 overflow-hidden rounded-xl border border-border">
-      <div className="w-full overflow-x-auto">
+      <div className="w-full overflow-x-auto focus-visible:-outline-offset-2">
         <table className="m-0! w-full min-w-full border-separate border-spacing-0" {...props} />
       </div>
     </div>

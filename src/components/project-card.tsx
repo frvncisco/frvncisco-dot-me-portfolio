@@ -102,7 +102,7 @@ export function ProjectCard({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="rounded-sm text-muted-foreground transition-colors hover:text-foreground"
               aria-label={`Open ${title}`}
             >
               <ArrowUpRight className="h-4 w-4" aria-hidden />
