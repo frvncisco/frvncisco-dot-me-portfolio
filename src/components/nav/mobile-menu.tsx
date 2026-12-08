@@ -1,5 +1,6 @@
 "use client";
 
+import BlurFade from "@/components/magicui/blur-fade";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -88,14 +89,16 @@ export function MobileMenu({
         <div className="h-px shrink-0 bg-border" />
         <nav aria-label="Main" className="flex-1 overflow-y-auto">
           <ul>
-            {items.map((item) => (
+            {items.map((item, index) => (
               <li key={item.href} className="border-b">
-                <NavLink
-                  href={item.href}
-                  className="relative flex h-26 items-center pl-6 font-heading text-menu transition-[background-color] hover:bg-muted focus-visible:-outline-offset-5 aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-0 aria-[current=page]:before:left-0 aria-[current=page]:before:w-0.75 aria-[current=page]:before:bg-ring"
-                >
-                  {item.label}
-                </NavLink>
+                <BlurFade delay={0.04 * (index + 1)}>
+                  <NavLink
+                    href={item.href}
+                    className="relative flex h-26 items-center pl-6 font-heading text-menu transition-[background-color] hover:bg-muted focus-visible:-outline-offset-5 aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-0 aria-[current=page]:before:left-0 aria-[current=page]:before:w-0.75 aria-[current=page]:before:bg-ring"
+                  >
+                    {item.label}
+                  </NavLink>
+                </BlurFade>
               </li>
             ))}
           </ul>

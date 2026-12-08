@@ -35,6 +35,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-dither: var(--dither);
+  --color-dusk-indigo: var(--dusk-indigo);
+  --color-dusk-rose: var(--dusk-rose);
+  --color-dusk-amber: var(--dusk-amber);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -196,6 +199,15 @@
   --primary: #171717;
   --primary-foreground: #fbfaf7;
   --dither: #6b4bb0;
+  --dusk-indigo: #4a55b0;
+  --dusk-rose: #b83d78;
+  --dusk-amber: #c2621f;
+  /* The hero ripple's colors, faintest to strongest. Light mode runs them the other way round, so
+     purple fills the shapes instead of amber. */
+  --ripple-1: var(--dusk-amber);
+  --ripple-2: var(--dusk-rose);
+  --ripple-3: var(--dusk-indigo);
+  --ripple-4: var(--dither);
   --ring: #6b4bb0;
 }
 
@@ -209,6 +221,13 @@
   --primary: #f4f2f7;
   --primary-foreground: #121118;
   --dither: #c6a8ee;
+  --dusk-indigo: #4c55a8;
+  --dusk-rose: #ef8fba;
+  --dusk-amber: #f8bb85;
+  --ripple-1: var(--dusk-indigo);
+  --ripple-2: var(--dither);
+  --ripple-3: var(--dusk-rose);
+  --ripple-4: var(--dusk-amber);
   --ring: #c6a8ee;
 }
 

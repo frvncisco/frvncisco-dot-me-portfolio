@@ -1,3 +1,4 @@
+import BlurFade from "@/components/magicui/blur-fade";
 import { SiteNav } from "@/components/nav/site-nav";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +10,10 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       {/* Opaque, so scrolled content doesn't show through the side margins. */}
       <header className="sticky top-0 z-30 bg-background">
         <Column>
-          <SiteNav />
+          {/* Inside the header: a wrapper around it would break `sticky`. */}
+          <BlurFade>
+            <SiteNav />
+          </BlurFade>
         </Column>
         <Rule />
         <Rule className="absolute inset-x-0 top-0 hidden md:block" />
