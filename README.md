@@ -8,7 +8,7 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 
 | Route                           | Contents                                  | Gated by       |
 | ------------------------------- | ----------------------------------------- | -------------- |
-| `/`                             | Empty (being redesigned)                  | always on      |
+| `/`                             | Hero (rest being redesigned)              | always on      |
 | `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
 | `/about`                        | About, work experience, education, skills | always on      |
 | `/contact`                      | Heading only (being designed)             | always on      |
@@ -62,7 +62,7 @@ Until the domain in `DATA.url` is connected, set `SITE_URL` on Vercel Production
 
 ## Editing content
 
-- **Site content** (name, summary, skills, work, education, projects, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
+- **Site content** (name, hero copy, summary, skills, work, education, projects, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
 - **Logos and images** go in `public/`.
 - **Blog posts** are MDX files in [`content/`](./content). The file name is the URL slug. Frontmatter: `title`, `publishedAt`, `summary` (required) and `updatedAt`, `author`, `image` (optional; `image` is a site-relative path). Dates are `YYYY-MM-DD`; a malformed date fails the build. Start headings at `##`, because the page renders the title.
 
@@ -75,7 +75,7 @@ src/
     nav/          navbar, mobile menu and theme toggle
     section/      page sections (work, projects)
     ui/           shadcn/ui components
-    magicui/      Magic UI components (blur fade)
+    magicui/      Magic UI components (blur fade, dither)
     mdx/          MDX code blocks and media
   data/resume.tsx single content config
   lib/            feature flags, site URL, post sorting, OG card renderer, helpers
