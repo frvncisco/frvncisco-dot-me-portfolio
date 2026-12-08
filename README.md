@@ -59,7 +59,7 @@ Absolute URLs (`metadataBase`, `og:url`, the sitemap, `robots.txt`, JSON-LD) com
 
 Until the domain in `DATA.url` is connected, set `SITE_URL` on Vercel Production to the project's `*.vercel.app` alias so that link previews work. Once the domain is live, remove the variable. Like the flags, it's read at build time.
 
-`robots.txt` allows crawling only when `VERCEL_ENV` is `production`. Previews, local builds and any host other than Vercel get `Disallow: /`.
+On Vercel, `robots.txt` allows crawling only when `VERCEL_ENV` is `production`, so previews get `Disallow: /`. Where `VERCEL_ENV` is unset, any production build allows crawling, including one built locally or on another host; `next dev` disallows it.
 
 ## Editing content
 
