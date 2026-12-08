@@ -30,6 +30,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -196,6 +197,7 @@
   --accent: var(--muted);
   --accent-foreground: var(--foreground);
   --destructive: var(--foreground);
+  --destructive-foreground: var(--background);
   --input: var(--border);
   --chart-1: var(--dither);
   --chart-2: var(--foreground);
