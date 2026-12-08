@@ -26,7 +26,7 @@ An optional PR number or URL (e.g. `/pr-review 3`). With no argument, use the PR
    - Commits: logical, clear subjects, no secrets, no `.env*` (except `.env.example`), no `.claude/launch.json`, no generated `.content-collections/`.
 3. **Review the code.** Delegate to the `code-reviewer` subagent, giving it the exact range (`origin/<base>...origin/<head>`) and asking it to cite `path:line`. It is read-only and applies `CLAUDE.md` and the matching `.claude/rules/` files (code style, accessibility, content-blog, documentation, testing). If subagents aren't available, do the same review inline.
 4. **Cross-check the gaps a diff hides:**
-   - New or changed `/blog`, `/work`, `/contact` routes: gated with `notFound()`, dock entry `flag` set, `.env.example` and `src/lib/flags.ts` in sync.
+   - New or changed `/writings` and `/work` routes: gated with `notFound()`, `DATA.navbar` entry `flag` set, `.env.example` and `src/lib/flags.ts` in sync.
    - `src/data/resume.tsx` edits: every consumer still type-checks (the whole project is type-checked, including unimported components).
    - Dependency changes: justified, one major at a time; `eslint` stays 9.x and `typescript` 6.0.x; lockfile changes match `package.json`.
    - Docs: README, `.env.example`, `CLAUDE.md`/rules updated when behavior or conventions changed.
