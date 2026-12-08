@@ -1,5 +1,5 @@
 import { Container } from "@/components/container";
-import BlurFade from "@/components/magicui/blur-fade";
+import { PageHeader } from "@/components/page-header";
 import ProjectsSection from "@/components/section/projects-section";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -21,20 +21,17 @@ export const metadata: Metadata = {
   },
 };
 
-const BLUR_FADE_DELAY = 0.04;
-
 export default function WorkPage() {
   if (!FEATURE_FLAGS.work) {
     notFound();
   }
 
   return (
-    <Container as="main" className="relative flex flex-col gap-14">
-      <div>
-        <BlurFade delay={BLUR_FADE_DELAY}>
-          <ProjectsSection />
-        </BlurFade>
-      </div>
-    </Container>
+    <main>
+      <PageHeader title="Work" />
+      <Container>
+        <ProjectsSection />
+      </Container>
+    </main>
   );
 }
