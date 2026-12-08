@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
     "/about",
+    "/contact",
     ...(FEATURE_FLAGS.work ? ["/work"] : []),
     ...(FEATURE_FLAGS.blog ? ["/writings"] : []),
   ].map((path) => ({ url: `${siteUrl}${path}` }));
