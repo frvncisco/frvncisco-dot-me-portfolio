@@ -1,14 +1,11 @@
-import Footer from "@/components/footer";
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
+import { PageShell } from "@/components/page-shell";
+import { ThemeProvider } from "next-themes";
 import { DATA } from "@/data/resume";
 import { siteUrl } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
-import { GeistPixelLine } from "geist/font/pixel/line";
-import { GeistPixelSquare } from "geist/font/pixel/square";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
@@ -63,29 +60,17 @@ export default function RootLayout({
       suppressHydrationWarning
       // The font variables must sit on <html>: `@theme inline` in globals.css declares
       // `--font-*: var(--font-geist-*)` on :root, and var() resolves where it is declared.
-      className={cn(
-        GeistSans.variable,
-        fraunces.variable,
-        GeistMono.variable,
-        GeistPixelSquare.variable,
-        GeistPixelLine.variable,
-      )}
+      className={cn(GeistSans.variable, fraunces.variable, GeistMono.variable)}
     >
-      <body className="relative min-h-dvh bg-background font-sans antialiased">
-        {/* Light by default, ignoring the OS setting; the nav's ThemeToggle switches to dark. */}
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          {/* The nav is fixed, so it comes first in the DOM to be first in tab and reading order. */}
+      <body className="bg-background font-sans antialiased">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <a
             href="#content"
-            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-[4.5rem] focus-visible:left-6 focus-visible:z-40 focus-visible:rounded-lg focus-visible:border focus-visible:border-border focus-visible:bg-background focus-visible:px-3 focus-visible:py-2 focus-visible:text-sm focus-visible:shadow-md focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-hidden"
+            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-40 focus-visible:rounded-lg focus-visible:border focus-visible:bg-background focus-visible:px-3 focus-visible:py-2 focus-visible:text-small focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
           >
             Skip to content
           </a>
-          <Navbar />
-          <div id="content" className="relative z-10 pt-(--page-pt) pb-12 sm:pb-24">
-            {children}
-          </div>
-          <Footer />
+          <PageShell>{children}</PageShell>
         </ThemeProvider>
       </body>
     </html>

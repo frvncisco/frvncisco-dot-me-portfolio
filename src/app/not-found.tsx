@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[calc(100dvh-12rem)] flex-col">
+    <main className="flex flex-1 flex-col">
       <div className="flex flex-1 items-center justify-center p-8">
         <div className="relative flex max-w-md flex-col items-center text-center">
           <div

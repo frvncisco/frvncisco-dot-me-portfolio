@@ -1,16 +1,11 @@
 import { cn } from "@/lib/utils";
 
-// The one page container: max width and gutter come from the tokens in globals.css. A section that
-// should span the full width simply doesn't use it (see "Layout widths" in CLAUDE.md).
+// Page padding inside the shell's column: Penpot's --cell-x and --cell-y (20/32px, 32/48px from md).
+// The shell sets the width, so this adds none of its own.
 export function Container({
   as: Comp = "div",
   className,
   ...props
 }: React.ComponentProps<"div"> & { as?: "div" | "main" }) {
-  return (
-    <Comp
-      className={cn("mx-auto w-full max-w-(--container) px-(--gutter)", className)}
-      {...props}
-    />
-  );
+  return <Comp className={cn("w-full px-5 py-8 md:px-8 md:py-12", className)} {...props} />;
 }

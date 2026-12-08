@@ -70,7 +70,7 @@ export default async function BlogPage({
                   return (
                     <BlurFade delay={BLUR_FADE_DELAY * 3 + id * 0.05} key={slug}>
                       <Link
-                        className="group flex cursor-pointer items-start gap-x-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                        className="group flex cursor-pointer items-start gap-x-2"
                         href={`/writings/${slug}`}
                       >
                         <span className="mt-[5px] font-mono text-xs font-medium tabular-nums">
@@ -111,7 +111,7 @@ export default async function BlogPage({
                     {currentPage > 1 ? (
                       <Link
                         href={`/writings?page=${currentPage - 1}`}
-                        className="flex h-8 w-fit items-center justify-center rounded-lg border border-border px-2 text-sm transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                        className="flex h-8 w-fit items-center justify-center rounded-lg border border-border px-2 text-sm transition-colors hover:bg-accent/50"
                       >
                         Previous
                       </Link>
@@ -126,7 +126,7 @@ export default async function BlogPage({
                     {currentPage < totalPages ? (
                       <Link
                         href={`/writings?page=${currentPage + 1}`}
-                        className="flex h-8 w-fit items-center justify-center rounded-lg border border-border px-2 text-sm transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+                        className="flex h-8 w-fit items-center justify-center rounded-lg border border-border px-2 text-sm transition-colors hover:bg-accent/50"
                       >
                         Next
                       </Link>
