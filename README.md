@@ -10,6 +10,7 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | ------------------------------- | ----------------------------------------- | -------------- |
 | `/`                             | Hero (rest being redesigned)              | always on      |
 | `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
+| `/dither-lab`                   | Try hero ripple settings                  | `dev` only     |
 | `/about`                        | About, work experience, education, skills | always on      |
 | `/contact`                      | Heading only (being designed)             | always on      |
 | `/work`                         | Projects                                  | `FEATURE_WORK` |

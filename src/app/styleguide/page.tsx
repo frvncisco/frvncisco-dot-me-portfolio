@@ -16,6 +16,9 @@ const COLORS = [
   ["primary", "bg-primary"],
   ["primary-foreground", "bg-primary-foreground"],
   ["dither", "bg-dither"],
+  ["dusk-indigo", "bg-dusk-indigo"],
+  ["dusk-rose", "bg-dusk-rose"],
+  ["dusk-amber", "bg-dusk-amber"],
   ["ring", "bg-ring"],
 ];
 
