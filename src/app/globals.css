@@ -5,15 +5,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --font-heading: var(--font-fraunces);
+  /* Optical size is pinned at 14 to match Penpot; the browser would otherwise follow font size. */
+  --font-heading--font-variation-settings: "opsz" 14, "SOFT" 0, "WONK" 0;
   --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
-  --font-pixel-square: var(--font-geist-pixel-square);
-  --font-pixel-line: var(--font-geist-pixel-line);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-chip: 0.375rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -32,6 +33,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-dither: var(--dither);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -47,32 +49,167 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Type scale from Penpot's Typography board (mobile values; md overrides below). A --text-* token
+   can't carry a family, so pair it with font-heading or font-mono. Not `inline`, so the utilities
+   read these variables at runtime and the override takes effect. */
+@theme {
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.5rem;
+  --text-display--letter-spacing: -0.09375rem;
+  --text-display--font-weight: 400;
+  --text-h1: 2rem;
+  --text-h1--line-height: 2.375rem;
+  --text-h1--letter-spacing: -0.0625rem;
+  --text-h1--font-weight: 400;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 2.4375rem;
+  --text-h2--letter-spacing: 0em;
+  --text-h2--font-weight: 400;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.5625rem;
+  --text-h3--letter-spacing: 0em;
+  --text-h3--font-weight: 500;
+  --text-h4: 1rem;
+  --text-h4--line-height: 1.5rem;
+  --text-h4--letter-spacing: 0em;
+  --text-h4--font-weight: 500;
+  --text-menu: 2.5rem;
+  --text-menu--line-height: 3rem;
+  --text-menu--letter-spacing: 0em;
+  --text-menu--font-weight: 400;
+  --text-lead: 1rem;
+  --text-lead--line-height: 1.625rem;
+  --text-lead--letter-spacing: 0em;
+  --text-lead--font-weight: 400;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.375rem;
+  --text-body-lg--letter-spacing: 0em;
+  --text-body-lg--font-weight: 400;
+  --text-body: 1rem;
+  --text-body--line-height: 1.375rem;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-small--letter-spacing: 0em;
+  --text-small--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--letter-spacing: 0em;
+  --text-caption--font-weight: 400;
+  --text-button: 1rem;
+  --text-button--line-height: 1.25rem;
+  --text-button--letter-spacing: 0em;
+  --text-button--font-weight: 500;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.0625rem;
+  --text-label--letter-spacing: 0em;
+  --text-label--font-weight: 400;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.125rem;
+  --text-meta--letter-spacing: 0em;
+  --text-meta--font-weight: 400;
+  --text-code: 0.8125rem;
+  --text-code--line-height: 1.25rem;
+  --text-code--letter-spacing: 0em;
+  --text-code--font-weight: 400;
+  --text-wordmark: 1.25rem;
+  --text-wordmark--line-height: 1.5rem;
+  --text-wordmark--letter-spacing: 0em;
+  --text-wordmark--font-weight: 600;
+
+  --default-transition-duration: 150ms;
+  /* The CSS keyword's curve, as in Penpot. Tailwind's own --ease-out is steeper. */
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --default-transition-timing-function: var(--ease-out);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-display: 4rem;
+    --text-display--line-height: 4.5rem;
+    --text-display--letter-spacing: -0.1875rem;
+    --text-h1: 3rem;
+    --text-h1--line-height: 3.5rem;
+    --text-h1--letter-spacing: -0.09375rem;
+    --text-h2: 2.25rem;
+    --text-h2--line-height: 3.125rem;
+    --text-h3: 1.25rem;
+    --text-h3--line-height: 1.75rem;
+    --text-lead: 1.25rem;
+    --text-lead--line-height: 2rem;
+    --text-body-lg: 1.25rem;
+    --text-body-lg--line-height: 1.75rem;
+    --text-code: 0.875rem;
+    --text-code--line-height: 1.375rem;
+    --text-wordmark: 1.5rem;
+    --text-wordmark--line-height: 1.8125rem;
+  }
+}
+
+@utility text-label {
+  text-transform: uppercase;
+}
+
 :root {
-  --container: 80rem;
-  --gutter: 1.5rem;
-  /* Top padding of every page, under the fixed nav. The hero cancels it to start at the very top. */
-  --page-pt: 5rem;
-  /* Hero sky (peach): the base colour, then the dither ramp up to the cloud highlights. */
-  --sky: #f2c9b4;
-  --sky-haze: #f5d4c1;
-  --sky-mist: #f9e0d1;
-  --sky-cloud: #fff3e8;
-  /* One colour per letter of the hero's pixel word. Same hues as supergroup.chat's "Super", deepened
-     until each passes 3:1 (large text) on the sky and the clouds. */
-  --pixel-lime: #4f7a0a;
-  --pixel-orange: #c93a08;
-  --pixel-pink: #c4207a;
-  --pixel-blue: #3a47d6;
-  --pixel-teal: #006861;
-  /* Top nav bar: a dark glass bar in both themes. Muted links are 4.8:1 on it. */
-  --nav-bg: oklch(0.4 0 0 / 0.92);
-  --nav-fg: oklch(0.985 0 0);
-  --nav-fg-muted: oklch(0.985 0 0 / 0.75);
-  --nav-highlight: oklch(1 0 0 / 0.14);
-  /* Footer CTA card: the same blue in both themes, with white text (6.9:1). */
-  --cta: #3a47d6;
+  --radius: 0.625rem;
   --measure-prose: 65ch;
   --measure-sub: 36rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #fbfaf7;
+  --foreground: #171717;
+  --muted: #efede8;
+  --muted-foreground: #55534e;
+  --border: #bdb9af;
+  --primary: #171717;
+  --primary-foreground: #fbfaf7;
+  --dither: #6b4bb0;
+  --ring: #6b4bb0;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #121118;
+  --foreground: #f4f2f7;
+  --muted: #1c1b24;
+  --muted-foreground: #aba6b8;
+  --border: #45424f;
+  --primary: #f4f2f7;
+  --primary-foreground: #121118;
+  --dither: #c6a8ee;
+  --ring: #c6a8ee;
+}
+
+/* The other shadcn variables only point at the tokens above. Repeated on .dark so they re-resolve
+   against its values. */
+:root,
+.dark {
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--foreground);
+  --input: var(--border);
+  --chart-1: var(--dither);
+  --chart-2: var(--foreground);
+  --chart-3: var(--muted-foreground);
+  --chart-4: var(--border);
+  --chart-5: var(--muted);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @keyframes blur-fade {
@@ -89,141 +226,25 @@
   }
 }
 
-@keyframes nav-in {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-}
-
-@media (min-width: 640px) {
-  :root {
-    --page-pt: 6rem;
-    --gutter: 2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --gutter: 3rem;
-  }
-}
-
-:root {
-  color-scheme: light;
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.18 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  /* Hero at dusk: a navy sky with lavender clouds, and the pixel letters at their bright
-     supergroup.chat hues (they pass 3:1 on the dark sky, where the light-mode set would not). */
-  --sky: #1b2150;
-  --sky-haze: #272960;
-  --sky-mist: #353373;
-  --sky-cloud: #4a4290;
-  --pixel-lime: #c8ef3a;
-  --pixel-orange: #ff7a3d;
-  --pixel-pink: #ffb2ed;
-  --pixel-blue: #8d97ff;
-  --pixel-teal: #3fd1c2;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
 @layer base {
   * {
     @apply border-border;
-  }
-
-  /* The nav is fixed (about 68px), so anchors and focus scrolling must clear it. */
-  html {
-    scroll-padding-top: 5rem;
   }
 
   body {
     @apply bg-background text-foreground;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-serif);
-    font-optical-sizing: auto;
-    font-variation-settings:
-      "SOFT" 0,
-      "WONK" 0;
-    font-weight: 600;
-    text-wrap: balance;
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 
+  /* h3 and below are Geist in the type scale. */
   h1,
-  h2,
-  h3 {
-    letter-spacing: -0.02em;
+  h2 {
+    @apply font-heading;
+    text-wrap: balance;
   }
 
   /* Shiki dual theme support */
@@ -286,7 +307,7 @@
   }
 
   .prose blockquote {
-    @apply rounded-md rounded-l-none border-l-4 border-amber-500! bg-muted/50 p-4 pl-4 italic;
+    @apply rounded-md rounded-l-none border-l-4 bg-muted/50 p-4 pl-4 italic;
   }
 
   .prose blockquote p {
@@ -341,9 +362,4 @@
   .prose :where(tbody tr:last-child td):not(:where([class~="not-prose"] *)) {
     @apply border-b-0;
   }
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
 }
