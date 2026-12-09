@@ -190,14 +190,14 @@
 
 :root {
   color-scheme: light;
-  --background: #fbfaf7;
-  --foreground: #171717;
-  --muted: #efede8;
-  --muted-foreground: #55534e;
-  --border: #bdb9af;
-  --primary: #171717;
-  --primary-foreground: #fbfaf7;
-  --dither: #6b4bb0;
+  --background: #eeebf5;
+  --foreground: #1c1928;
+  --muted: #e3deee;
+  --muted-foreground: #524c63;
+  --border: #b7aecb;
+  --primary: #1c1928;
+  --primary-foreground: #eeebf5;
+  --dither: #6244a8;
   --dusk-indigo: #4a55b0;
   --dusk-rose: #b83d78;
   --dusk-amber: #c2621f;
@@ -207,7 +207,7 @@
   --ripple-2: var(--dusk-rose);
   --ripple-3: var(--dusk-indigo);
   --ripple-4: var(--dither);
-  --ring: #6b4bb0;
+  --ring: #6244a8;
 }
 
 .dark {
