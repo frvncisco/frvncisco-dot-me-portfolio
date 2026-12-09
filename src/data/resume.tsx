@@ -5,17 +5,6 @@ import { Nodejs } from "@/components/ui/svgs/nodejs";
 import { Python } from "@/components/ui/svgs/python";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { Typescript } from "@/components/ui/svgs/typescript";
-import { BriefcaseIcon, HomeIcon, MailIcon, NotebookIcon, UserIcon } from "lucide-react";
-
-type Hackathon = {
-  title: string;
-  dates?: string;
-  location?: string;
-  description?: string;
-  image?: string;
-  mlh?: string;
-  links?: { title: string; href: string; icon: React.ReactNode }[];
-};
 
 type Education = {
   school: string;
@@ -37,6 +26,11 @@ export const DATA = {
   summary:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sed auctor risus. Fusce vitae porttitor leo. Mauris eget mollis neque. Pellentesque dignissim quam vel lorem vehicula, eu viverra dui lobortis. Donec ut purus quis tellus semper tempus. Curabitur eget varius nisi, vitae viverra justo. Nullam hendrerit fermentum eros, sit amet vulputate lectus porttitor nec. Nam id dolor a dolor scelerisque molestie finibus a erat. Proin felis nunc, imperdiet et fermentum et, tincidunt in leo. Donec id libero non dolor mattis placerat. Aliquam erat volutpat. Vivamus id quam in augue sagittis rutrum sit amet vitae magna. Phasellus at est vitae ante convallis tempus. Sed luctus rutrum neque, eu tristique risus maximus eget. Integer et libero non eros venenatis interdum. Ut sit amet felis et nisi cursus fermentum. Fusce malesuada, ante vitae tempor vehicula, leo lacus pulvinar tellus, quis porttitor mauris tellus non quam. Nullam vitae nibh mollis, venenatis orci in, aliquet urna. Aenean interdum metus massa, ac suscipit massa viverra vitae.",
   avatarUrl: "/me.jpeg",
+  hero: {
+    headline:
+      "Hi! I'm Francisco, an Atlanta-based software engineer who builds across the stack and sweats the UI details.",
+    cta: "Get in touch",
+  },
   skills: [
     { name: "React", icon: ReactLight },
     { name: "Next.js", icon: NextjsIconDark },
@@ -46,36 +40,36 @@ export const DATA = {
     { name: "Docker", icon: Docker },
   ],
   navbar: [
-    { href: "/", icon: HomeIcon, label: "Home", flag: null },
-    { href: "/about", icon: UserIcon, label: "About", flag: null },
-    { href: "/work", icon: BriefcaseIcon, label: "Work", flag: "work" },
-    { href: "/contact", icon: MailIcon, label: "Contact", flag: "contact" },
-    { href: "/blog", icon: NotebookIcon, label: "Blog", flag: "blog" },
+    { href: "/", label: "Home", flag: null },
+    { href: "/about", label: "About", flag: null },
+    { href: "/work", label: "Work", flag: "work" },
+    { href: "/writings", label: "Writings", flag: "blog" },
+    { href: "/contact", label: "Contact", flag: null },
   ] as const,
   contact: {
-    email: "hello@example.com",
+    email: "santana.francisco@pm.me",
     tel: "+123456789",
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://dub.sh/dillion-github",
-        icon: Icons.github,
-        navbar: true,
+        url: "https://github.com/frvncisco",
+        footer: true,
       },
 
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://dub.sh/dillion-linkedin",
-        icon: Icons.linkedin,
-
-        navbar: true,
+        url: "https://www.linkedin.com/in/santanafrancisco/",
+        footer: true,
+      },
+      Instagram: {
+        name: "Instagram",
+        url: "https://www.instagram.com/francisco.creates/",
+        footer: true,
       },
       email: {
         name: "Send Email",
         url: "#",
-        icon: Icons.email,
-
-        navbar: false,
+        footer: false,
       },
     },
   },
@@ -237,5 +231,4 @@ export const DATA = {
       image: "",
     },
   ],
-  hackathons: [] as Hackathon[],
 };

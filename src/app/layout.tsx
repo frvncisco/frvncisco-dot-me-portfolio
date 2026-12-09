@@ -1,28 +1,20 @@
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { PageShell } from "@/components/page-shell";
+import { ThemeProvider } from "next-themes";
 import { DATA } from "@/data/resume";
 import { siteUrl } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Instrument_Serif, Inter } from "next/font/google";
+import localFont from "next/font/local";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-serif",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+// Self-hosted (latin subset, Google Fonts' variable file with the opsz, wght, SOFT and WONK axes), so
+// the build doesn't need to reach Google. The variation settings are in globals.css.
+const fraunces = localFont({
+  src: "../../public/fonts/Fraunces-Variable.woff2",
+  weight: "100 900",
+  variable: "--font-fraunces",
 });
 
 export const metadata: Metadata = {
@@ -63,22 +55,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "relative min-h-dvh bg-background font-sans antialiased",
-          inter.variable,
-          instrumentSerif.variable,
-          plexMono.variable,
-        )}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            <div className="relative z-10 mx-auto max-w-2xl px-6 py-12 pb-24 sm:py-24">
-              {children}
-            </div>
-            <Navbar />
-          </TooltipProvider>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      // The font variables must sit on <html>: `@theme inline` in globals.css declares
+      // `--font-*: var(--font-geist-*)` on :root, and var() resolves where it is declared.
+      className={cn(GeistSans.variable, fraunces.variable, GeistMono.variable)}
+    >
+      <body className="bg-background font-sans antialiased">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <a
+            href="#content"
+            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-40 focus-visible:rounded-lg focus-visible:border focus-visible:bg-background focus-visible:px-3 focus-visible:py-2 focus-visible:text-small focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+          >
+            Skip to content
+          </a>
+          <PageShell>{children}</PageShell>
         </ThemeProvider>
       </body>
     </html>

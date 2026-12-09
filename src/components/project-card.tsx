@@ -94,7 +94,7 @@ export function ProjectCard({
       <div className="flex flex-1 flex-col gap-3 p-6">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-semibold">{title}</h2>
+            <h2 className="text-xl">{title}</h2>
             <time className="text-xs text-muted-foreground">{dates}</time>
           </div>
           {href && (
@@ -102,7 +102,7 @@ export function ProjectCard({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="rounded-sm text-muted-foreground transition-colors hover:text-foreground"
               aria-label={`Open ${title}`}
             >
               <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -117,7 +117,7 @@ export function ProjectCard({
             {tags.map((tag) => (
               <Badge
                 key={tag}
-                className="h-6 w-fit border border-border px-2 text-[11px] font-medium"
+                className="h-6 w-fit border border-border px-2 text-xs font-medium"
                 variant="outline"
               >
                 {tag}
