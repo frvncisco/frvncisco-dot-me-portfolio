@@ -18,7 +18,7 @@ export const Toggles: Story = {
   globals: { theme: "dark" },
   // A real view transition here crashes Chromium's test page when another story file runs at the
   // same time (reproduced with the Sheet's Escape story), so this takes the toggle's fallback path.
-  beforeEach: ({ globals }) => {
+  beforeEach: () => {
     const proto = Document.prototype as { startViewTransition?: unknown };
     const original = proto.startViewTransition;
     const root = document.documentElement;
@@ -30,9 +30,8 @@ export const Toggles: Story = {
       // A browser without view transitions must not get an empty property back: the toggle checks
       // `"startViewTransition" in document`.
       if (original) proto.startViewTransition = original;
-      // Put the page back to the toolbar's theme. The toggle sets color-scheme inline, which would
-      // otherwise outlast this story in Storybook's window.
-      root.classList.toggle("dark", globals.theme === "dark");
+      // The toggle sets color-scheme inline, which would outlast this story in Storybook's window.
+      // The class needs no reset: the theme toolbar applies its own on the next story.
       root.style.colorScheme = scheme;
     };
   },

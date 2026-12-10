@@ -26,8 +26,10 @@ const fraunces = localFont({
 document.documentElement.classList.add(geistSans.variable, fraunces.variable, geistMono.variable);
 document.body.classList.add("bg-background", "font-sans", "antialiased");
 
-// An inline target with text of its own sentence beside it, such as a link in a paragraph.
+// A link in a paragraph's sentence. Not a label beside a link ("Follow: <icon>") or a list of links.
 const inSentence = (el: HTMLElement) =>
+  el.matches("a[href]") &&
+  el.parentElement?.closest("p") != null &&
   getComputedStyle(el).display === "inline" &&
   [...(el.parentElement?.childNodes ?? [])].some(
     (node) => node !== el && node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
@@ -35,8 +37,9 @@ const inSentence = (el: HTMLElement) =>
 
 const preview: Preview = {
   // Our accessibility rules ask for 44×44px touch targets on mobile; axe stops at WCAG's 24px.
-  // Checked in the page as the story leaves it, portals such as the menu included. Only for stories
-  // that pick a phone viewport, not any narrow window: Storybook's own canvas can be narrow too.
+  // Checked in the page as the story leaves it, portals such as the menu included. Runs whenever a
+  // phone viewport is active (set by the story or the toolbar), not for any narrow window:
+  // Storybook's own canvas can be narrow too.
   afterEach: async ({ globals }) => {
     if (!String(globals.viewport?.value ?? "").startsWith("mobile")) return;
     const targets = document.body.querySelectorAll<HTMLElement>(
@@ -59,7 +62,6 @@ const preview: Preview = {
   parameters: {
     nextjs: { appDirectory: true },
     a11y: {
-      // Accessibility violations fail the story tests.
       test: "error",
       // axe leaves its WCAG 2.2 AA target-size check (24px) off by default.
       options: { rules: { "target-size": { enabled: true } } },
