@@ -10,6 +10,4 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Dark: Story = {};
-
-export const Light: Story = { globals: { theme: "light" } };
+export const Default: Story = {};

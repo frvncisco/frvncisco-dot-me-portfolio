@@ -24,5 +24,3 @@ export const Variants: Story = {
     </div>
   ),
 };
-
-export const VariantsLight: Story = { ...Variants, globals: { theme: "light" } };

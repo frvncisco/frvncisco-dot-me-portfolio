@@ -30,8 +30,6 @@ export const Desktop: Story = {
   },
 };
 
-export const DesktopLight: Story = { globals: { theme: "light" } };
-
 export const MobileMenu: Story = {
   globals: { viewport: { value: "mobile1" } },
   play: async ({ canvas, userEvent }) => {

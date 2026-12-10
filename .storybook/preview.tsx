@@ -26,11 +26,17 @@ document.documentElement.classList.add(geistSans.variable, fraunces.variable, ge
 document.body.classList.add("bg-background", "font-sans", "antialiased");
 
 const preview: Preview = {
+  // `pnpm test:stories` runs every story once per theme (see vitest.config.mts); otherwise dark.
+  initialGlobals: { theme: process.env.STORY_THEME ?? "dark" },
   decorators: [withThemeByClassName({ themes: { dark: "dark", light: "" }, defaultTheme: "dark" })],
   parameters: {
     nextjs: { appDirectory: true },
-    // Accessibility violations fail the story tests.
-    a11y: { test: "error" },
+    a11y: {
+      // Accessibility violations fail the story tests.
+      test: "error",
+      // axe leaves its WCAG 2.2 AA target-size check (24px) off by default.
+      options: { rules: { "target-size": { enabled: true } } },
+    },
   },
 };
 

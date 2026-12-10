@@ -11,11 +11,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Dark: Story = {};
-
-export const Light: Story = { globals: { theme: "light" } };
+export const Default: Story = {};
 
 export const Toggles: Story = {
+  // Starts dark in both theme runs, since it checks the switch to light.
+  globals: { theme: "dark" },
   // A real view transition here crashes Chromium's test page when another story file runs at the
   // same time (reproduced with the Sheet's Escape story), so this takes the toggle's fallback path.
   beforeEach: () => {

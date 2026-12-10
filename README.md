@@ -39,9 +39,9 @@ Open <http://localhost:3000>.
 | `pnpm test`                 | Unit tests (Node's built-in runner, pure library code)            |
 | `pnpm storybook`            | Browse components at <http://localhost:6006>                      |
 | `pnpm build-storybook`      | Static Storybook in `storybook-static/`                           |
-| `pnpm test:stories`         | Run stories as tests (Vitest, in Chromium)                        |
-| `pnpm test:stories:watch`   | Same, re-running on change                                        |
-| `pnpm test:stories:changed` | Only the stories your changes affect                              |
+| `pnpm test:stories`         | Run stories as tests in both themes (Vitest, in Chromium)         |
+| `pnpm test:stories:watch`   | Same in dark only, re-running on change                           |
+| `pnpm test:stories:changed` | Only the stories your changes affect, dark only                   |
 
 Before the first `pnpm test:stories`, download the browser with `pnpm exec playwright install chromium`.
 

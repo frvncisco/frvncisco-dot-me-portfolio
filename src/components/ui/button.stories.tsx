@@ -26,8 +26,6 @@ export const Variants: Story = {
   ),
 };
 
-export const VariantsLight: Story = { ...Variants, globals: { theme: "light" } };
-
 export const Icon: Story = {
   args: { size: "icon", "aria-label": "Dark theme", children: <Moon aria-hidden size={16} /> },
 };
