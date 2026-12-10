@@ -1,13 +1,13 @@
 import { Container } from "@/components/container";
 import BlurFade from "@/components/magicui/blur-fade";
 import { PageHeader } from "@/components/page-header";
-import Link from "next/link";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 import { FEATURE_FLAGS } from "@/lib/flags";
 import { getSortedPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/utils";
+import { ChevronRight } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Writings",
@@ -70,7 +70,7 @@ export default async function BlogPage({
                           className="group flex cursor-pointer items-start gap-x-2"
                           href={`/writings/${slug}`}
                         >
-                          <span className="mt-[5px] font-mono text-xs font-medium tabular-nums">
+                          <span className="mt-1.25 font-mono text-xs font-medium tabular-nums">
                             {String(indexNumber).padStart(2, "0")}.
                           </span>
                           <div className="flex flex-1 flex-col gap-y-2">
