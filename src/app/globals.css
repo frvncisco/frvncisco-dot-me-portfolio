@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+/* Agent skill docs, not site source: their example classes would ship in the site CSS. Stories stay
+   scanned, because Storybook uses this same stylesheet. */
+@source not "../../.agents";
+@source not "../../.claude";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
