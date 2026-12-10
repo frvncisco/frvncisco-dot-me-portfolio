@@ -26,17 +26,25 @@ const fraunces = localFont({
 document.documentElement.classList.add(geistSans.variable, fraunces.variable, geistMono.variable);
 document.body.classList.add("bg-background", "font-sans", "antialiased");
 
+// An inline target with text of its own sentence beside it, such as a link in a paragraph.
+const inSentence = (el: HTMLElement) =>
+  getComputedStyle(el).display === "inline" &&
+  [...(el.parentElement?.childNodes ?? [])].some(
+    (node) => node !== el && node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+  );
+
 const preview: Preview = {
-  // Our accessibility rules ask for 44×44px touch targets on mobile (below md, 768px); axe stops at
-  // WCAG's 24px. Checked in the page as the story leaves it, portals such as the menu included.
-  afterEach: async () => {
-    if (window.innerWidth >= 768) return;
+  // Our accessibility rules ask for 44×44px touch targets on mobile; axe stops at WCAG's 24px.
+  // Checked in the page as the story leaves it, portals such as the menu included. Only for stories
+  // that pick a phone viewport, not any narrow window: Storybook's own canvas can be narrow too.
+  afterEach: async ({ globals }) => {
+    if (!String(globals.viewport?.value ?? "").startsWith("mobile")) return;
     const targets = document.body.querySelectorAll<HTMLElement>(
-      "a, button, input, select, textarea, [role='button']",
+      "a[href], button, input, select, textarea, summary, [role='button'], [role='link'], [role='tab'], [role='checkbox'], [role='radio'], [role='switch'], [role='menuitem'], [role='option'], [tabindex]:not([tabindex='-1'])",
     );
     const small = [...targets]
-      // Links inside a sentence are exempt; sr-only elements are 1px and not tappable.
-      .filter((el) => getComputedStyle(el).display !== "inline")
+      // WCAG exempts targets inside a sentence; sr-only elements are 1px and not tappable.
+      .filter((el) => !inSentence(el))
       .map((el) => ({ el, box: el.getBoundingClientRect() }))
       .filter(({ box }) => box.width > 1 && box.height > 1 && (box.width < 44 || box.height < 44))
       .map(

@@ -19,6 +19,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Desktop: Story = {
+  // The links show from md up, so a narrow Storybook canvas would hide them.
+  globals: { viewport: { value: "desktop" } },
   play: async ({ canvas }) => {
     // The flagged pages are on in .storybook/main.ts.
     await expect(canvas.getByRole("link", { name: "Work" })).toBeVisible();
