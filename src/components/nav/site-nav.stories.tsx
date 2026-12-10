@@ -1,0 +1,45 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, screen, waitFor } from "storybook/test";
+import { SiteNav } from "./site-nav";
+
+const meta = {
+  component: SiteNav,
+  parameters: { layout: "fullscreen", nextjs: { navigation: { pathname: "/about" } } },
+  // The page's <header>, which the mobile menu looks for when handing back focus.
+  decorators: [
+    (Story) => (
+      <header>
+        <Story />
+      </header>
+    ),
+  ],
+} satisfies Meta<typeof SiteNav>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Desktop: Story = {
+  play: async ({ canvas }) => {
+    // The flagged pages are on in .storybook/main.ts.
+    await expect(canvas.getByRole("link", { name: "Work" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Writings" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "About" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  },
+};
+
+export const DesktopLight: Story = { globals: { theme: "light" } };
+
+export const MobileMenu: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Open menu" });
+    await userEvent.click(trigger);
+    await expect(screen.getByRole("button", { name: "Close menu" })).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await expect(trigger).toHaveFocus();
+  },
+};
