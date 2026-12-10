@@ -30,6 +30,15 @@ export const Desktop: Story = {
   },
 };
 
+// Left open, so the touch-target check in .storybook/preview.tsx measures the menu too.
+export const MobileMenuOpen: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Open menu" }));
+    await expect(screen.getByRole("button", { name: "Close menu" })).toHaveFocus();
+  },
+};
+
 export const MobileMenu: Story = {
   globals: { viewport: { value: "mobile1" } },
   play: async ({ canvas, userEvent }) => {
