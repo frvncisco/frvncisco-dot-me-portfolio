@@ -85,13 +85,14 @@ On Vercel, `robots.txt` allows crawling only when `VERCEL_ENV` is `production`, 
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
+    about/        About page bio row and photo carousel
     nav/          navbar, mobile menu and theme toggle
     section/      page sections (work, projects)
     ui/           shadcn/ui components
     magicui/      Magic UI components (blur fade, dither)
     mdx/          MDX code blocks and media
   data/resume.tsx single content config
-  lib/            feature flags, site URL, post sorting, OG card renderer, helpers
+  lib/            feature flags, site URL, post sorting, OG card renderer, About photo list, helpers
 content/          blog posts (MDX)
 .storybook/       Storybook config; stories sit next to their components
 public/           static assets and OG fonts
