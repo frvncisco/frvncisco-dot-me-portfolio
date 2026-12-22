@@ -1,4 +1,4 @@
-# heyfrancisco.me
+# heyfrancisco.sh
 
 Personal portfolio and blog for Francisco Santana.
 
@@ -47,7 +47,7 @@ Before the first `pnpm test:stories`, download the browser with `pnpm exec playw
 
 The scripts set environment variables the POSIX way (`STORY_THEME=light vitest run`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
 
-[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and checks the lock is configured), as launched production with the flags off, and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
+[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flags off (and probes it too), and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
 
 ## Feature flags
 
@@ -66,7 +66,7 @@ Until launch, Vercel's production environment serves only a "coming soon" page (
 
 This is a "not launched yet" gate, not access control: the built JavaScript is still on the host. Vercel Authentication or Password Protection would be needed for that.
 
-To launch: set `FEATURE_LAUNCH=true` for Production in Vercel, remove `SITE_URL` once the domain is connected, and redeploy. To lock again, remove the variable and redeploy.
+Once launched, `/coming-soon.html` redirects to `/` on production. To launch: set `FEATURE_LAUNCH=true` for Production in Vercel, remove `SITE_URL` once the domain is connected, and redeploy. To lock again, remove the variable and redeploy.
 
 ## Site URL
 
