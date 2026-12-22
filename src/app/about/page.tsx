@@ -1,3 +1,4 @@
+import { AboutBioRow } from "@/components/about/about-bio-row";
 import { Container } from "@/components/container";
 import BlurFade from "@/components/magicui/blur-fade";
 import { LogoImage } from "@/components/logo-image";
@@ -6,7 +7,6 @@ import WorkSection from "@/components/section/work-section";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Markdown from "react-markdown";
 import { ArrowUpRight } from "lucide-react";
 
 const description = "Background, work experience, education, and skills.";
@@ -31,15 +31,9 @@ export default function AboutPage() {
   return (
     <main>
       <PageHeader title="About me" />
+      <AboutBioRow />
       <Container>
         <div className="flex max-w-(--measure-prose) flex-col gap-14">
-          <section id="about">
-            <BlurFade delay={BLUR_FADE_DELAY * 2}>
-              <div className="prose font-sans leading-relaxed text-pretty text-muted-foreground dark:prose-invert">
-                <Markdown>{DATA.summary}</Markdown>
-              </div>
-            </BlurFade>
-          </section>
           <section id="experience">
             <div className="flex min-h-0 flex-col gap-y-6">
               <BlurFade delay={BLUR_FADE_DELAY * 3}>
