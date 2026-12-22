@@ -30,8 +30,6 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
-  const media = <ProjectImage src={image ?? ""} alt={title} />;
-
   return (
     <div
       className={cn(
@@ -40,20 +38,7 @@ export function ProjectCard({
       )}
     >
       <div className="relative shrink-0">
-        {href ? (
-          <Link
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
-            aria-hidden="true"
-            tabIndex={-1}
-          >
-            {media}
-          </Link>
-        ) : (
-          media
-        )}
+        <ProjectImage src={image ?? ""} alt={title} />
         {links && links.length > 0 && (
           <div className="absolute top-2 right-2 flex flex-wrap gap-2">
             {links.map((link, idx) => (
