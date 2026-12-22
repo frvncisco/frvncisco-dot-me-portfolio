@@ -28,10 +28,17 @@ test("the chip radius conflicts with the other radii", () => {
 });
 
 // A frontmatter date is UTC midnight; formatting in the local zone would show the day before
-// anywhere west of Greenwich.
-test("formatDate shows the written day in every time zone", () => {
-  assert.equal(formatDate("2025-01-01"), "January 1, 2025");
-  assert.equal(formatDate(new Date("2025-12-31T23:59:59Z")), "December 31, 2025");
+// anywhere west of Greenwich. CI runs in UTC, so the zone is set here or this could never fail.
+test("formatDate shows the written day in a zone west of Greenwich", () => {
+  const zone = process.env.TZ;
+  process.env.TZ = "America/Los_Angeles";
+  try {
+    assert.equal(formatDate("2025-01-01"), "January 1, 2025");
+    assert.equal(formatDate(new Date("2025-12-31T23:59:59Z")), "December 31, 2025");
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
 });
 
 test("absoluteUrl prefixes only site-relative paths", () => {
