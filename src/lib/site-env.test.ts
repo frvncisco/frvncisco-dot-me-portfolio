@@ -32,6 +32,11 @@ test("a preview uses its branch URL, then its deployment URL", () => {
   );
 });
 
+test("an empty branch URL falls through to the deployment URL", () => {
+  const env = { VERCEL_ENV: "preview", VERCEL_BRANCH_URL: "", VERCEL_URL: "d.vercel.app" };
+  assert.equal(resolveSiteUrl(env, FALLBACK), "https://d.vercel.app");
+});
+
 test("a preview without a host falls back", () => {
   assert.equal(resolveSiteUrl({ VERCEL_ENV: "preview" }, FALLBACK), FALLBACK);
 });
