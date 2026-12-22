@@ -18,7 +18,7 @@ type Education = {
 export const DATA = {
   name: "Francisco Santana",
   initials: "FS",
-  url: "https://heyfrancisco.me",
+  url: "https://heyfrancisco.sh",
   location: "Atlanta, GA",
   locationLink: "https://www.google.com/maps/place/atlanta",
   description:
