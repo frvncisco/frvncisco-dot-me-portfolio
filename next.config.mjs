@@ -18,13 +18,14 @@ const live = toolbar ? " https://vercel.live" : "";
 // deployments, so only previews and `next dev` allow those hosts. Production and self-hosted builds, where
 // VERCEL_ENV is unset, don't. The directives follow
 // https://vercel.com/docs/vercel-toolbar/managing-toolbar.
-// img-src allows https: because a sample post (typescript-best-practices) embeds an Unsplash image
-// with <MediaContainer>. Drop https: once the sample posts are replaced.
+// img-src allows only Unsplash, because a sample post (typescript-best-practices) embeds an image
+// from it with <MediaContainer>. Add a host here before embedding images from another one, and
+// drop Unsplash once the sample posts are replaced.
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${live}`,
   `style-src 'self' 'unsafe-inline'${live}`,
-  "img-src 'self' data: blob: https:",
+  "img-src 'self' data: blob: https://images.unsplash.com",
   "media-src 'self'",
   `font-src 'self' data:${toolbar ? " https://vercel.live https://assets.vercel.com" : ""}`,
   `connect-src 'self'${live}${toolbar ? " wss://*.pusher.com" : ""}${isDev ? " ws:" : ""}`,

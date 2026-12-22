@@ -26,8 +26,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole("heading", { name: "Chat Collect" })).toBeVisible();
+    // One link per project: no hidden duplicate around the image.
+    await expect(canvasElement.querySelector("a[aria-hidden]")).toBeNull();
     // The description is markdown: its link renders as a real link.
     await expect(canvas.getByRole("link", { name: "GPT Store" })).toHaveAttribute(
       "href",

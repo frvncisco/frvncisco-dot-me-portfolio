@@ -13,7 +13,8 @@ type Env = Record<string, string | undefined>;
 export function resolveSiteUrl(env: Env, fallback: string): string {
   if (env.SITE_URL?.trim()) return normalizeSiteUrl(env.SITE_URL);
 
-  const previewHost = env.VERCEL_BRANCH_URL ?? env.VERCEL_URL;
+  // `||`, not `??`: an empty VERCEL_BRANCH_URL must fall through to VERCEL_URL.
+  const previewHost = env.VERCEL_BRANCH_URL || env.VERCEL_URL;
   if (env.VERCEL_ENV === "preview" && previewHost) return `https://${previewHost}`;
 
   if (env.NODE_ENV === "development") return "http://localhost:3000";
