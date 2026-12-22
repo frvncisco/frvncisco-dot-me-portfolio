@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Exact-pinned families that must move together (see CLAUDE.md "Pins").
+      next:
+        patterns: ["next", "eslint-config-next"]
+      storybook:
+        patterns: ["storybook", "@storybook/*"]
+    ignore:
+      # Held back on purpose until their plugins catch up (see README "Tooling notes"); @types/node
+      # follows `engines` and .nvmrc.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

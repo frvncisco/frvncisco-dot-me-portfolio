@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cn } from "./utils.ts";
+import { absoluteUrl, cn, formatDate } from "./utils.ts";
 
 // Read from the CSS, so a size added there but not registered in cn() fails here.
 const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
@@ -25,4 +25,19 @@ test("a later size replaces an earlier one", () => {
 
 test("the chip radius conflicts with the other radii", () => {
   assert.equal(cn("rounded-lg", "rounded-chip"), "rounded-chip");
+});
+
+// A frontmatter date is UTC midnight; formatting in the local zone would show the day before
+// anywhere west of Greenwich.
+test("formatDate shows the written day in every time zone", () => {
+  assert.equal(formatDate("2025-01-01"), "January 1, 2025");
+  assert.equal(formatDate(new Date("2025-12-31T23:59:59Z")), "December 31, 2025");
+});
+
+test("absoluteUrl prefixes only site-relative paths", () => {
+  assert.equal(absoluteUrl("/og.png", "https://example.com"), "https://example.com/og.png");
+  assert.equal(
+    absoluteUrl("https://cdn.example.org/a.png", "https://example.com"),
+    "https://cdn.example.org/a.png",
+  );
 });

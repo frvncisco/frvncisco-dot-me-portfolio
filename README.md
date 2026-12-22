@@ -47,7 +47,7 @@ Before the first `pnpm test:stories`, download the browser with `pnpm exec playw
 
 The scripts set environment variables the POSIX way (`STORY_THEME=light vitest run`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
 
-[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job.
+[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds twice, once with both feature flags on and once with them off, because a deploy can run either way. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
 
 ## Feature flags
 
@@ -99,7 +99,7 @@ public/           static assets and OG fonts
 
 ## Tooling notes
 
-- ESLint is pinned to 9.x and TypeScript to 6.0.x until `eslint-plugin-react` and `typescript-eslint` support the newer majors.
+- ESLint is pinned to 9.x and TypeScript to 6.0.x until `eslint-plugin-react` and `typescript-eslint` support the newer majors (checked 2026-12-22: `eslint-plugin-react` 7.37.5 still stops at ESLint 9, and `typescript-eslint` 8.77 and `eslint-config-next` still need TypeScript below 6.1). Dependabot skips those majors; its weekly PRs group `next` with `eslint-config-next` and `storybook` with `@storybook/*`, which must move together.
 - `pnpm.overrides` in `package.json` fixes security advisories in four transitive dependencies. Each override is keyed on the vulnerable version range, so it applies to any parent that pulls in an affected version:
   - `postcss-selector-parser` <6.1.5, today through `@tailwindcss/typography`
   - `minimatch` 7 to 11.0.0, today through `typescript-estree`
@@ -114,7 +114,7 @@ public/           static assets and OG fonts
 - Storybook 11 (`@storybook/nextjs-vite`) and its Vite are only for components and story tests; the site itself still builds with Next. The `storybook` and `@storybook/*` packages are pinned to the same exact version, so bump them together. Its preview loads the Geist files straight from the `geist` package, because the package's own `next/font` calls break under Vite.
 - AI agents use Storybook through its agent skills (`.claude/skills`, `skills-lock.json` and the Storybook section of `AGENTS.md`), which call `npx storybook tools` to look up components and run story tests. There is no MCP server; Storybook's docs advise one or the other. `npx storybook upgrade` refreshes these files.
 - Code blocks are highlighted at build time by `@shikijs/rehype` (a dev dependency that pins its own `shiki`), so the browser loads no highlighter and the CSP has no WebAssembly allowance.
-- The CSP allows the Vercel toolbar hosts (`vercel.live`) everywhere except when `VERCEL_ENV` is `production`.
+- The CSP allows the Vercel toolbar hosts (`vercel.live`) only in `next dev` and on Vercel previews (`VERCEL_ENV` is `preview`). Production and self-hosted builds don't.
 - Commits that only reformat are listed in `.git-blame-ignore-revs`. GitHub's blame view skips them automatically. For local `git blame`, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
 - Project guidance for AI coding agents lives in [`CLAUDE.md`](./CLAUDE.md) and [`.claude/`](./.claude).
 
