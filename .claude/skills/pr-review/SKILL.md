@@ -30,7 +30,7 @@ An optional PR number or URL (e.g. `/pr-review 3`). With no argument, use the PR
    - `src/data/resume.tsx` edits: every consumer still type-checks (the whole project is type-checked, including unimported components).
    - Dependency changes: justified, one major at a time; `eslint` stays 9.x and `typescript` 6.0.x; lockfile changes match `package.json`.
    - Docs: README, `.env.example`, `CLAUDE.md`/rules updated when behavior or conventions changed.
-5. **Verify only what you can.** If the PR head is the checked-out branch and the tree is clean, run the gate from `.claude/rules/testing.md` (`tsc --noEmit`, `lint`, flags-on `build`). Don't switch branches or stash someone's work to do it. Say clearly what you ran and what you didn't.
+5. **Verify only what you can.** If the PR head is the checked-out branch and the tree is clean, run the gate from `.claude/rules/testing.md` (`pnpm check`, which includes the flags-on build and the story tests). Don't switch branches or stash someone's work to do it. Say clearly what you ran and what you didn't.
 
 ## Output
 

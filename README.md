@@ -1,8 +1,8 @@
-# heyfrancisco.me
+# heyfrancisco.sh
 
 Personal portfolio and blog for Francisco Santana.
 
-Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, [Tailwind CSS](https://tailwindcss.com) v4, [shadcn/ui](https://ui.shadcn.com/) and [Magic UI](https://magicui.design/), with an MDX blog powered by [content-collections](https://www.content-collections.dev/). Based on the MIT-licensed [magicuidesign/portfolio](https://github.com/magicuidesign/portfolio) template.
+Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, [Tailwind CSS](https://tailwindcss.com) v4, [shadcn/ui](https://ui.shadcn.com/) and [Magic UI](https://magicui.design/), with an MDX blog powered by [content-collections](https://www.content-collections.dev/). Components are browsed in [Storybook](https://storybook.js.org) and tested with [Vitest](https://vitest.dev) and [Playwright](https://playwright.dev). Based on the MIT-licensed [magicuidesign/portfolio](https://github.com/magicuidesign/portfolio) template.
 
 ## Pages
 
@@ -27,15 +27,27 @@ pnpm dev
 
 Open <http://localhost:3000>.
 
-| Command                  | What it does                                                      |
-| ------------------------ | ----------------------------------------------------------------- |
-| `pnpm dev`               | Start the dev server                                              |
-| `pnpm build`             | Production build (type-checks the whole project)                  |
-| `pnpm start`             | Serve the production build                                        |
-| `pnpm lint`              | Run ESLint (`pnpm lint:fix` to autofix)                           |
-| `pnpm format`            | Format the repo with Prettier (`pnpm format:check` to check only) |
-| `pnpm exec tsc --noEmit` | Type-check only                                                   |
-| `pnpm test`              | Unit tests (Node's built-in runner, pure library code)            |
+| Command                     | What it does                                                      |
+| --------------------------- | ----------------------------------------------------------------- |
+| `pnpm dev`                  | Start the dev server                                              |
+| `pnpm build`                | Production build (type-checks the whole project)                  |
+| `pnpm start`                | Serve the production build                                        |
+| `pnpm lint`                 | Run ESLint (`pnpm lint:fix` to autofix)                           |
+| `pnpm format`               | Format the repo with Prettier (`pnpm format:check` to check only) |
+| `pnpm typecheck`            | Type-check only                                                   |
+| `pnpm check`                | The whole gate in one command (`check:code` plus `pnpm audit`)    |
+| `pnpm test`                 | Unit tests (Node's built-in runner, pure library code)            |
+| `pnpm storybook`            | Browse components at <http://localhost:6006>                      |
+| `pnpm build-storybook`      | Static Storybook in `storybook-static/`                           |
+| `pnpm test:stories`         | Run stories as tests in both themes (Vitest, in Chromium)         |
+| `pnpm test:stories:watch`   | Same in dark only, re-running on change                           |
+| `pnpm test:stories:changed` | Only the stories your changes affect, dark only                   |
+
+Before the first `pnpm test:stories`, download the browser with `pnpm exec playwright install chromium`.
+
+The scripts set environment variables the POSIX way (`STORY_THEME=light vitest run`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
+
+[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flags off (and probes it too), and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
 
 ## Feature flags
 
@@ -47,6 +59,14 @@ FEATURE_WORK=true
 ```
 
 Flags are read at build time, so on a host like Vercel, change the environment variable and redeploy. Locally, restart the dev server. The flags live in [`src/lib/flags.ts`](./src/lib/flags.ts).
+
+### Launch lock
+
+Until launch, Vercel's production environment serves only a "coming soon" page ([`public/coming-soon.html`](./public/coming-soon.html)) on every path, on the custom domain and the `*.vercel.app` alias alike. It applies only when `VERCEL_ENV` is `production` and `FEATURE_LAUNCH` isn't `true`, so previews, local dev, CI and other hosts are never locked. While locked, `robots.txt` disallows everything, the sitemap is empty and every response carries `X-Robots-Tag: noindex, nofollow`. The rewrite runs before any page is looked up, so no page HTML leaves the server.
+
+This is a "not launched yet" gate, not access control: the built JavaScript is still on the host. Vercel Authentication or Password Protection would be needed for that.
+
+Once launched, `/coming-soon.html` redirects to `/` on production. To launch: set `FEATURE_LAUNCH=true` for Production in Vercel, remove `SITE_URL` once the domain is connected, and redeploy. To lock again, remove the variable and redeploy.
 
 ## Site URL
 
@@ -81,12 +101,13 @@ src/
   data/resume.tsx single content config
   lib/            feature flags, site URL, post sorting, OG card renderer, helpers
 content/          blog posts (MDX)
+.storybook/       Storybook config; stories sit next to their components
 public/           static assets and OG fonts
 ```
 
 ## Tooling notes
 
-- ESLint is pinned to 9.x and TypeScript to 6.0.x until `eslint-plugin-react` and `typescript-eslint` support the newer majors.
+- ESLint is pinned to 9.x and TypeScript to 6.0.x until `eslint-plugin-react` and `typescript-eslint` support the newer majors (checked 2026-12-22: `eslint-plugin-react` 7.37.5 still stops at ESLint 9, and `typescript-eslint` 8.77 and `eslint-config-next` still need TypeScript below 6.1). Dependabot skips those majors; its weekly PRs group `next` with `eslint-config-next` and `storybook` with `@storybook/*`, which must move together.
 - `pnpm.overrides` in `package.json` fixes security advisories in four transitive dependencies. Each override is keyed on the vulnerable version range, so it applies to any parent that pulls in an affected version:
   - `postcss-selector-parser` <6.1.5, today through `@tailwindcss/typography`
   - `minimatch` 7 to 11.0.0, today through `typescript-estree`
@@ -98,8 +119,11 @@ public/           static assets and OG fonts
 - The project targets Node 24: `.nvmrc`, `engines` (`24.x`, which also sets the Vercel runtime) and `@types/node` (^24). Moving to Node 26 means changing all three together.
 - `packageManager` pins pnpm 10.34.9, so corepack uses the version that wrote the lockfile.
 - Fonts: Fraunces (headings), Geist Sans (body), Geist Mono (code). Geist fonts come from the `geist` package; Fraunces is self-hosted as a variable font in `public/fonts`.
+- Storybook 11 (`@storybook/nextjs-vite`) and its Vite are only for components and story tests; the site itself still builds with Next. The `storybook` and `@storybook/*` packages are pinned to the same exact version, so bump them together. Its preview loads the Geist files straight from the `geist` package, because the package's own `next/font` calls break under Vite.
+- AI agents use Storybook through its agent skills (`.claude/skills`, `skills-lock.json` and the Storybook section of `AGENTS.md`), which call `npx storybook tools` to look up components and run story tests. There is no MCP server; Storybook's docs advise one or the other. `npx storybook upgrade` refreshes these files.
 - Code blocks are highlighted at build time by `@shikijs/rehype` (a dev dependency that pins its own `shiki`), so the browser loads no highlighter and the CSP has no WebAssembly allowance.
-- The CSP allows the Vercel toolbar hosts (`vercel.live`) everywhere except when `VERCEL_ENV` is `production`.
+- The CSP's `img-src` allows `'self'`, `data:`, `blob:` and `https://images.unsplash.com` (the sample posts). Add a host in `next.config.mjs` before embedding images from it, or the browser blocks them.
+- The CSP allows the Vercel toolbar hosts (`vercel.live`) only in `next dev` and on Vercel previews (`VERCEL_ENV` is `preview`). Production and self-hosted builds don't.
 - Commits that only reformat are listed in `.git-blame-ignore-revs`. GitHub's blame view skips them automatically. For local `git blame`, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
 - Project guidance for AI coding agents lives in [`CLAUDE.md`](./CLAUDE.md) and [`.claude/`](./.claude).
 

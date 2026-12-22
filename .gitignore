@@ -48,3 +48,7 @@ next-env.d.ts
 .claude/settings.local.json
 .claude/worktrees/
 CLAUDE.local.md
+
+# storybook
+/storybook-static
+*storybook.log

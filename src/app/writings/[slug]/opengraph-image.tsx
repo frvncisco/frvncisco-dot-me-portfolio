@@ -11,6 +11,12 @@ export const size = {
 };
 export const contentType = "image/png";
 
+// Without this the route renders on every request. Same list as the post page, empty when the
+// blog is off.
+export function generateStaticParams() {
+  return FEATURE_FLAGS.blog ? allPosts.map((post) => ({ slug: post.slug })) : [];
+}
+
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   // An unknown slug 404s like the post page, so unfurlers don't cache a stand-in image.
   if (!FEATURE_FLAGS.blog) notFound();

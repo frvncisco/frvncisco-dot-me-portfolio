@@ -1,30 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
-"use client";
-
+import { ProjectImage } from "@/components/project-image";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 import Markdown from "react-markdown";
-
-function ProjectImage({ src, alt }: { src: string; alt: string }) {
-  const [imageError, setImageError] = useState(false);
-
-  if (!src || imageError) {
-    return <div className="h-48 w-full bg-muted" />;
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      className="h-48 w-full object-cover"
-      onError={() => setImageError(true)}
-    />
-  );
-}
 
 interface Props {
   title: string;
@@ -51,8 +30,6 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
-  const media = <ProjectImage src={image ?? ""} alt={title} />;
-
   return (
     <div
       className={cn(
@@ -61,20 +38,7 @@ export function ProjectCard({
       )}
     >
       <div className="relative shrink-0">
-        {href ? (
-          <Link
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
-            aria-hidden="true"
-            tabIndex={-1}
-          >
-            {media}
-          </Link>
-        ) : (
-          media
-        )}
+        <ProjectImage src={image ?? ""} alt={title} />
         {links && links.length > 0 && (
           <div className="absolute top-2 right-2 flex flex-wrap gap-2">
             {links.map((link, idx) => (
