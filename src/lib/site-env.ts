@@ -22,6 +22,13 @@ export function resolveSiteUrl(env: Env, fallback: string): string {
   return fallback;
 }
 
+// The launch lock: Vercel's production environment serves only the holding page until
+// FEATURE_LAUNCH is "true". Previews, local dev, CI and other hosts are never locked, so a
+// forgotten variable can't hide staging, while a Production deploy without it stays locked.
+export function isLocked(env: Env, launched: boolean): boolean {
+  return env.VERCEL_ENV === "production" && !launched;
+}
+
 // Only production is crawlable. VERCEL_ENV tells production from preview on Vercel; on any other
 // host it is unset, so a production build counts as production.
 export function isProduction(env: Env): boolean {
