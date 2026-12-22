@@ -125,7 +125,7 @@ export default function SpecPage() {
         {/* Scrolls sideways on phones; focusable so keyboard users can scroll it too. */}
         <div
           role="region"
-          aria-labelledby="props"
+          aria-label="Props table"
           tabIndex={0}
           className="overflow-x-auto border-t focus-visible:-outline-offset-2"
         >

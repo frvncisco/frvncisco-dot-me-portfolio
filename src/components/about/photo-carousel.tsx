@@ -53,6 +53,8 @@ export function PhotoCarousel({ photos, className }: { photos: Photo[]; classNam
     };
   }, [api, photos.length]);
 
+  if (photos.length === 0) return null;
+
   if (photos.length === 1) {
     return (
       <div className={cn("px-5 pt-8 pb-6 md:px-8", className)}>

@@ -23,8 +23,10 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/atlanta",
   description:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sed auctor risus. Fusce vitae porttitor leo. Mauris eget mollis neque. Pellentesque dignissim quam vel lorem vehicula, eu viverra dui lobortis.",
-  summary:
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sed auctor risus. Fusce vitae porttitor leo. Mauris eget mollis neque. Pellentesque dignissim quam vel lorem vehicula, eu viverra dui lobortis. Donec ut purus quis tellus semper tempus. Curabitur eget varius nisi, vitae viverra justo. Nullam hendrerit fermentum eros, sit amet vulputate lectus porttitor nec. Nam id dolor a dolor scelerisque molestie finibus a erat. Proin felis nunc, imperdiet et fermentum et, tincidunt in leo. Donec id libero non dolor mattis placerat. Aliquam erat volutpat. Vivamus id quam in augue sagittis rutrum sit amet vitae magna. Phasellus at est vitae ante convallis tempus. Sed luctus rutrum neque, eu tristique risus maximus eget. Integer et libero non eros venenatis interdum. Ut sit amet felis et nisi cursus fermentum. Fusce malesuada, ante vitae tempor vehicula, leo lacus pulvinar tellus, quis porttitor mauris tellus non quam. Nullam vitae nibh mollis, venenatis orci in, aliquet urna. Aenean interdum metus massa, ac suscipit massa viverra vitae.",
+  bio: [
+    "I'm a software engineer in Atlanta. I've spent about 7 years building web applications, and these days that mostly means React and TypeScript.",
+    "The part I'm most drawn to is the shared layer: design systems and components that help other engineers build consistent, accessible UI.",
+  ],
   avatarUrl: "/me.jpeg",
   hero: {
     headline:
@@ -63,7 +65,7 @@ export const DATA = {
       },
       Instagram: {
         name: "Instagram",
-        url: "https://www.instagram.com/francisco.creates/",
+        url: "https://www.instagram.com/heyfrancisco.sh/",
         footer: true,
       },
       email: {

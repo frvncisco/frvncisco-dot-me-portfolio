@@ -1,15 +1,14 @@
 // Sample copy for the prototypes. Facts not on the live site are in [brackets], like the live
 // page's placeholders, so none of it passes for real copy if a variant is promoted.
 
+import { DATA } from "@/data/resume";
+
 export const intro = {
   lead: "I build the shared layer.",
   rest: "Design systems, components and the small details that make an interface work for everyone.",
 };
 
-export const bio = [
-  "I'm a software engineer in Atlanta. I've spent about 7 years building web applications, and these days that mostly means React and TypeScript.",
-  "The part I'm most drawn to is the shared layer: design systems and components that help other engineers build consistent, accessible UI.",
-];
+export const bio = DATA.bio;
 
 export const facts: [term: string, detail: string][] = [
   ["Based in", "Atlanta, GA"],
