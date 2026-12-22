@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Francisco Santana</title>
+    <style>
+      /* Colors are the --background, --foreground and --muted-foreground tokens from globals.css
+         (dark by default, as on the site). A static file can't read the CSS variables. */
+      @font-face {
+        font-family: Fraunces;
+        src: url(/fonts/Fraunces-Variable.woff2) format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark light;
+        --bg: #121118;
+        --fg: #f4f2f7;
+        --muted: #aba6b8;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #eeebf5;
+          --fg: #1c1928;
+          --muted: #524c63;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        box-sizing: border-box;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-family: Fraunces, Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2rem, 6vw, 3.5rem);
+        line-height: 1.1;
+        font-variation-settings: "opsz" 14;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.125rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Francisco Santana</h1>
+      <p>Coming soon.</p>
+    </main>
+  </body>
+</html>

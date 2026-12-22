@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isProduction, resolveSiteUrl } from "./site-env.ts";
+import { isLocked, isProduction, resolveSiteUrl } from "./site-env.ts";
 
 const FALLBACK = "https://example.com";
 
@@ -59,4 +59,16 @@ test("on Vercel only the production environment is crawlable", () => {
 test("off Vercel a production build is crawlable and next dev is not", () => {
   assert.equal(isProduction({ NODE_ENV: "production" }), true);
   assert.equal(isProduction({ NODE_ENV: "development" }), false);
+});
+
+test("Vercel production is locked until the site launches", () => {
+  assert.equal(isLocked({ VERCEL_ENV: "production" }, false), true);
+  assert.equal(isLocked({ VERCEL_ENV: "production" }, true), false);
+});
+
+test("nothing but Vercel production is ever locked", () => {
+  assert.equal(isLocked({ VERCEL_ENV: "preview" }, false), false);
+  assert.equal(isLocked({ VERCEL_ENV: "development" }, false), false);
+  assert.equal(isLocked({ NODE_ENV: "production" }, false), false); // self-hosted or CI build
+  assert.equal(isLocked({}, false), false);
 });
