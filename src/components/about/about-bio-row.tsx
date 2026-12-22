@@ -1,3 +1,4 @@
+import { DATA } from "@/data/resume";
 import { aboutPhotos } from "@/lib/about-photos";
 import { PhotoCarousel } from "./photo-carousel";
 
@@ -8,14 +9,12 @@ export function AboutBioRow() {
   return (
     <div className="flex flex-col border-b xl:min-h-[560px] xl:flex-row">
       <div className="flex flex-1 flex-col gap-6 px-5 py-8 md:px-8 xl:py-12">
-        <p className="max-w-[640px] text-lead">
-          I&apos;m a software engineer in Atlanta. I&apos;ve spent about 7 years building web
-          applications, and these days that mostly means React and TypeScript.
-        </p>
-        <p className="max-w-[640px] text-lead">
-          The part I&apos;m most drawn to is the shared layer: design systems and components that
-          help other engineers build consistent, accessible UI.
-        </p>
+        {DATA.bio.map((paragraph) => (
+          <p key={paragraph} className="max-w-[640px] text-lead">
+            {paragraph}
+          </p>
+        ))}
+        {/* Placeholder until the personal note is written; then add it to DATA.bio and drop this. */}
         <p className="max-w-[640px] text-lead text-muted-foreground">
           [Personal note: how you&apos;d describe yourself to a friend. Hobbies, what you&apos;re
           curious about.]
