@@ -21,7 +21,7 @@
     "test:stories:watch": "vitest",
     "test:stories:changed": "storybook tools test run --changed",
     "typecheck": "tsc --noEmit",
-    "check:code": "node --run format:check && node --run lint && node --run test && VERCEL_ENV=production FEATURE_LAUNCH=false FEATURE_BLOG=false FEATURE_WORK=false node --run build && grep -q coming-soon.html .next/routes-manifest.json && grep -q 'Disallow: /' .next/server/app/robots.txt.body && VERCEL_ENV=production FEATURE_LAUNCH=true FEATURE_BLOG=false FEATURE_WORK=false node --run build && FEATURE_BLOG=true FEATURE_WORK=true node --run build && node --run typecheck && node --run test:stories",
+    "check:code": "node --run format:check && node --run lint && node --run test && VERCEL_ENV=production FEATURE_LAUNCH=false FEATURE_BLOG=false FEATURE_WORK=false node --run build && node scripts/check-lock.mjs locked && VERCEL_ENV=production FEATURE_LAUNCH=true FEATURE_BLOG=false FEATURE_WORK=false node --run build && node scripts/check-lock.mjs launched && FEATURE_BLOG=true FEATURE_WORK=true node --run build && node --run typecheck && node --run test:stories",
     "check": "node --run check:code && pnpm audit"
   },
   "dependencies": {
