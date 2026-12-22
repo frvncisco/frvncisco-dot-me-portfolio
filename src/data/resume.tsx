@@ -65,7 +65,7 @@ export const DATA = {
       },
       Instagram: {
         name: "Instagram",
-        url: "https://www.instagram.com/francisco.creates/",
+        url: "https://www.instagram.com/heyfrancisco.sh/",
         footer: true,
       },
       email: {
