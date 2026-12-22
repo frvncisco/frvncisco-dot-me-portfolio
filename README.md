@@ -12,7 +12,6 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
 | `/dither-lab`                   | Try hero ripple settings                  | `dev` only     |
 | `/about`                        | About, work experience, education, skills | always on      |
-| `/about-lab`                    | About page prototypes (not indexed)       | `dev`, preview |
 | `/contact`                      | Heading only (being designed)             | always on      |
 | `/work`                         | Projects                                  | `FEATURE_WORK` |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |

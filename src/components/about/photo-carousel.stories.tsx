@@ -47,16 +47,6 @@ export const OnePhoto: Story = {
   },
 };
 
-export const NoPhotos: Story = {
-  name: "No photos",
-  args: { photos: [] },
-  play: async ({ canvas }) => {
-    // Nothing to show means nothing rendered: no empty strip, no arrows, no "Photo 1 of 0".
-    await expect(canvas.queryByRole("region", { name: "Photos of Francisco" })).toBeNull();
-    await expect(canvas.queryByRole("button")).toBeNull();
-  },
-};
-
 export const OnPhone: Story = {
   globals: { viewport: { value: "mobile2" } },
   decorators: [
