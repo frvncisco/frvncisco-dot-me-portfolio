@@ -1,6 +1,6 @@
 import { withContentCollections } from "@content-collections/next";
 import { FEATURE_FLAGS } from "./src/lib/flags.ts";
-import { isLocked } from "./src/lib/site-env.ts";
+import { isLocked, isProduction } from "./src/lib/site-env.ts";
 
 // The launch lock. Everything below is decided at build time, like the other flags, so flipping
 // FEATURE_LAUNCH on Vercel needs a redeploy.
@@ -74,6 +74,12 @@ const nextConfig = {
         ],
       },
     ];
+  },
+  // After launch the holding page is still a public file, so send it home. Previews and local dev
+  // keep it reachable for design work.
+  async redirects() {
+    if (locked || !isProduction(process.env)) return [];
+    return [{ source: "/coming-soon.html", destination: "/", permanent: false }];
   },
   // While locked, every path serves public/coming-soon.html, before any page or file is checked,
   // so no page HTML or RSC payload leaves the server. Left out: the holding page, its font, the
