@@ -65,14 +65,6 @@ async function loadFonts(): Promise<OgFonts | null> {
 const size = { width: 1200, height: 630 };
 
 const styles = {
-  outerWrapper: {
-    height: "100%",
-    width: "100%",
-    display: "flex",
-    flexDirection: "column",
-    backgroundColor: "#ffffff",
-    position: "relative",
-  },
   middleWrapper: {
     height: "100%",
     width: "100%",
@@ -163,24 +155,22 @@ export async function renderOg({
     const [fontData, imageUrl] = await Promise.all([getOgFonts(), getOgAvatar()]);
 
     return new ImageResponse(
-      <div style={styles.outerWrapper}>
-        <div style={styles.middleWrapper}>
-          <div style={styles.wrapper}>
-            {imageUrl && (
-              <div style={styles.imageSection}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders to PNG */}
-                <img src={imageUrl} alt="" style={styles.image} />
+      <div style={styles.middleWrapper}>
+        <div style={styles.wrapper}>
+          {imageUrl && (
+            <div style={styles.imageSection}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders to PNG */}
+              <img src={imageUrl} alt="" style={styles.image} />
+            </div>
+          )}
+          <div style={styles.mainContainer}>
+            <div style={styles.title}>{title}</div>
+            {description && (
+              <div style={{ ...styles.description, marginBottom: date ? "16px" : "32px" }}>
+                {description}
               </div>
             )}
-            <div style={styles.mainContainer}>
-              <div style={styles.title}>{title}</div>
-              {description && (
-                <div style={{ ...styles.description, marginBottom: date ? "16px" : "32px" }}>
-                  {description}
-                </div>
-              )}
-              {date && <div style={styles.date}>{date}</div>}
-            </div>
+            {date && <div style={styles.date}>{date}</div>}
           </div>
         </div>
       </div>,
