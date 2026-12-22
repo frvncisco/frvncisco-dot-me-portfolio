@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Coming soon | Francisco Santana</title>
+    <style>
+      /* A static file can't read globals.css, so the tokens it uses are repeated here by hand:
+         colors (dark by default, as on the site), the type scale, the shell and nav sizes, and the
+         hero's ripple colors. Change them together with globals.css. */
+      @font-face {
+        font-family: Fraunces;
+        src: url(/fonts/Fraunces-Variable.woff2) format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Geist;
+        src: url(/fonts/Geist-Regular.ttf) format("truetype");
+        font-display: swap;
+      }
+
+      /* Lets the ripple's offset animate. Without support the rings simply stay still. */
+      @property --o {
+        syntax: "<length>";
+        inherits: false;
+        initial-value: 0px;
+      }
+
+      :root {
+        color-scheme: dark light;
+        --background: #121118;
+        --foreground: #f4f2f7;
+        --muted: #1c1b24;
+        --muted-foreground: #aba6b8;
+        --border: #45424f;
+        --ripple-1: #4c55a8;
+        --ripple-2: #c6a8ee;
+        --ripple-3: #ef8fba;
+        --ripple-4: #f8bb85;
+        --primary: #f4f2f7;
+        --primary-foreground: #121118;
+        --ring: #c6a8ee;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --background: #eeebf5;
+          --foreground: #1c1928;
+          --muted: #e3deee;
+          --muted-foreground: #524c63;
+          --border: #b7aecb;
+          --ripple-1: #c2621f;
+          --ripple-2: #b83d78;
+          --ripple-3: #4a55b0;
+          --ripple-4: #6b4bb0;
+          --primary: #1c1928;
+          --primary-foreground: #eeebf5;
+          --ring: #6244a8;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow-x: clip;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: Geist, system-ui, sans-serif;
+      }
+
+      /* The page shell: a column with side borders from md, a bar, and full-width rules. */
+      .shell {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+        width: 100%;
+        max-width: 1500px;
+        margin: 0 auto;
+      }
+      @media (min-width: 768px) {
+        .shell {
+          width: calc(100% - 4rem);
+          border-inline: 1px solid var(--border);
+        }
+      }
+
+      header {
+        position: relative;
+        display: flex;
+        height: 56px;
+      }
+      @media (min-width: 768px) {
+        header {
+          height: 72px;
+        }
+      }
+      /* The rule under the bar runs the full viewport, past the column. */
+      header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 100vw;
+        height: 1px;
+        transform: translateX(-50%);
+        background: var(--border);
+      }
+      .name,
+      .domain {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1px;
+      }
+      .name {
+        padding-inline: 20px;
+        border-right: 1px solid var(--border);
+        white-space: nowrap;
+        background: var(--muted);
+        font-family: Fraunces, Georgia, serif;
+        font-variation-settings: "opsz" 14;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.5rem;
+      }
+      .domain {
+        display: none;
+        flex: 1;
+        justify-content: flex-end;
+        background: var(--background);
+        color: var(--muted-foreground);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.8125rem;
+        line-height: 1.125rem;
+      }
+      @media (min-width: 768px) {
+        .name {
+          padding-inline: 32px;
+          font-size: 1.5rem;
+          line-height: 1.8125rem;
+        }
+        .domain {
+          display: flex;
+          padding-inline: 32px;
+        }
+      }
+
+      main {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+        padding: 32px 20px 40px;
+      }
+      @media (min-width: 768px) {
+        main {
+          padding: 48px 32px 40px;
+        }
+      }
+
+      /* The hero's dither, in CSS: a dot grid in the ripple colors, shown only inside rings that
+         spread out slowly from the bottom right, forever. */
+      .field {
+        --cx: 80%;
+        --cy: 70%;
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        /* One ring per 112px. Across a ring the color follows the hero's ramp, from its faint edge
+           (ripple-1) to its strong core (ripple-4), and both edges fade to nothing, so rings melt
+           into the background instead of ending on a line. */
+        background: repeating-radial-gradient(
+          circle at var(--cx) var(--cy),
+          transparent calc(var(--o) + 20px),
+          color-mix(in srgb, var(--ripple-1) 65%, transparent) calc(var(--o) + 32px),
+          var(--ripple-2) calc(var(--o) + 42px),
+          var(--ripple-3) calc(var(--o) + 50px),
+          var(--ripple-4) calc(var(--o) + 56px),
+          var(--ripple-3) calc(var(--o) + 62px),
+          var(--ripple-2) calc(var(--o) + 70px),
+          color-mix(in srgb, var(--ripple-1) 65%, transparent) calc(var(--o) + 80px),
+          transparent calc(var(--o) + 92px),
+          transparent calc(var(--o) + 132px)
+        );
+        -webkit-mask-image:
+          radial-gradient(circle, #000 1.8px, transparent 2.3px),
+          linear-gradient(to bottom, transparent 0, #000 45%),
+          radial-gradient(circle at var(--cx) var(--cy), #000 0, #000 60%, transparent 110%);
+        -webkit-mask-size:
+          9px 9px,
+          100% 100%,
+          100% 100%;
+        -webkit-mask-composite: source-in;
+        mask-image:
+          radial-gradient(circle, #000 1.8px, transparent 2.3px),
+          linear-gradient(to bottom, transparent 0, #000 45%),
+          radial-gradient(circle at var(--cx) var(--cy), #000 0, #000 60%, transparent 110%);
+        mask-size:
+          9px 9px,
+          100% 100%,
+          100% 100%;
+        mask-composite: intersect;
+      }
+
+      /* A soft wash of the ripple colors behind the dots, so the field has color between them. */
+      main::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -3;
+        background: radial-gradient(
+          circle at 80% 100%,
+          color-mix(in srgb, var(--ripple-4) 30%, transparent),
+          transparent 55%
+        );
+      }
+
+      /* Dims the dots behind the words, like HeroShade, but at 80% instead of 62%: the muted
+         subhead needs 4.5:1 against the brightest dot (3.5:1 at 62%). Recheck if it changes. */
+      .copy {
+        position: relative;
+      }
+      .copy::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -112px -20px -40px;
+        pointer-events: none;
+        background: linear-gradient(
+          to top,
+          color-mix(in srgb, var(--background) 80%, transparent) calc(100% - 7rem),
+          transparent
+        );
+      }
+      @media (min-width: 768px) {
+        .field {
+          --cy: 100%;
+        }
+        .copy::before {
+          inset-inline: -32px;
+        }
+      }
+
+      /* Deliberately past the type scale's display size (36px, 64px from md): this headline is the
+         whole page. It scales with the viewport and stays on one line down to 320px. Tracking
+         keeps the display ratio, -0.047em. */
+      h1 {
+        margin: 0;
+        font-family: Fraunces, Georgia, serif;
+        font-variation-settings: "opsz" 14, "SOFT" 0, "WONK" 0;
+        font-size: clamp(2.75rem, 15vw, 4rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.047em;
+      }
+      .lede {
+        max-width: 32rem;
+        margin: 20px 0 0;
+        color: var(--muted-foreground);
+        font-size: 1rem;
+        line-height: 1.625rem;
+        text-wrap: pretty;
+      }
+      @media (min-width: 768px) {
+        h1 {
+          font-size: clamp(5rem, 11vw, 10rem);
+        }
+        .lede {
+          margin-top: 24px;
+          font-size: 1.25rem;
+          line-height: 2rem;
+        }
+      }
+
+      /* The hero's button, then the profiles as quiet links. Both are 44px tall (mobile target). */
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        margin-top: 32px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        height: 44px;
+        padding-inline: 20px;
+        border-radius: 0.625rem;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.25rem;
+        text-decoration: none;
+        transition: background-color 150ms;
+      }
+      .cta:active {
+        background: color-mix(in srgb, var(--primary) 80%, transparent);
+      }
+      .arrow {
+        transition: transform 150ms;
+      }
+      .social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .social a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 0.625rem;
+        color: var(--muted-foreground);
+        transition:
+          color 150ms,
+          background-color 150ms;
+      }
+      /* Lucide's stroke style, as the site's other icons: 2px round strokes on a 24px grid. */
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      @media (hover: hover) {
+        .social a:hover {
+          background: var(--muted);
+          color: var(--foreground);
+        }
+        .cta:hover .arrow {
+          transform: translateX(4px);
+        }
+      }
+
+      /* All motion runs only without a reduced-motion preference, like .blur-fade in globals.css:
+         the ripple then holds its final frame and the text is simply there. The entrance uses
+         BlurFade's values (400ms, 6px, 6px blur, 40ms steps). The ripple moves one full
+         period (112px) per loop, so the loop is seamless and the still frame is the start. */
+      @keyframes spread {
+        from {
+          --o: 0px;
+        }
+        to {
+          --o: 112px;
+        }
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          filter: blur(6px);
+          transform: translateY(-6px);
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .field {
+          animation: spread 14s linear infinite;
+        }
+        h1,
+        .lede,
+        .actions {
+          animation: enter 0.4s ease-out both;
+        }
+        h1 {
+          animation-delay: 0.04s;
+        }
+        .lede {
+          animation-delay: 0.08s;
+        }
+        .actions {
+          animation-delay: 0.12s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <span class="name">Francisco Santana</span>
+        <span class="domain">heyfrancisco.sh</span>
+      </header>
+      <main>
+        <div class="field" aria-hidden="true"></div>
+        <div class="copy">
+          <h1>Coming soon</h1>
+          <p class="lede">
+            An Atlanta-based software engineer who builds across the stack and sweats the design
+            details. My full site is on its way :)
+          </p>
+          <div class="actions">
+            <a class="cta" href="mailto:santana.francisco@pm.me">
+              Get in touch <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <ul class="social" aria-label="Social profiles">
+              <li><a href="https://github.com/frvncisco" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/santanafrancisco/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+              <li><a href="https://www.instagram.com/francisco.creates/" aria-label="Instagram" title="Instagram"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
