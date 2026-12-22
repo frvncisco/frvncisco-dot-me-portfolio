@@ -21,7 +21,7 @@
     "test:stories:watch": "vitest",
     "test:stories:changed": "storybook tools test run --changed",
     "typecheck": "tsc --noEmit",
-    "check:code": "node --run format:check && node --run lint && node --run test && FEATURE_BLOG=true FEATURE_WORK=true node --run build && node --run typecheck && node --run test:stories",
+    "check:code": "node --run format:check && node --run lint && node --run test && FEATURE_BLOG=false FEATURE_WORK=false node --run build && FEATURE_BLOG=true FEATURE_WORK=true node --run build && node --run typecheck && node --run test:stories",
     "check": "node --run check:code && pnpm audit"
   },
   "dependencies": {
