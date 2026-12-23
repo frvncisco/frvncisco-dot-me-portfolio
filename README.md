@@ -12,7 +12,6 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
 | `/dither-lab`                   | Try hero ripple settings                  | `dev` only     |
 | `/about`                        | About, work experience, education, skills | always on      |
-| `/about-lab`                    | About page prototypes (not indexed)       | `dev`, preview |
 | `/work`                         | Projects                                  | `FEATURE_WORK` |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
 
@@ -98,13 +97,12 @@ Colors, type, radius and sizes come from Nightframe, the design system. Change t
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
-    about/        photo carousel and bio row (About prototypes only)
     nav/          navbar, mobile menu and theme toggle
     ui/           shadcn/ui components
     magicui/      Magic UI components (blur fade, dither)
     mdx/          MDX code blocks and media
   data/resume.tsx single content config
-  lib/            feature flags, site URL, post sorting, OG card renderer, About photo list, helpers
+  lib/            feature flags, site URL, post sorting, OG card renderer, helpers
 content/          blog posts (MDX)
 design/nightframe/ copy of the design tokens; `pnpm tokens` builds the CSS from it
 .storybook/       Storybook config; stories sit next to their components
