@@ -12,7 +12,6 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
 | `/dither-lab`                   | Try hero ripple settings                  | `dev` only     |
 | `/about`                        | About, work experience, education, skills | always on      |
-| `/about-lab`                    | About page prototypes (not indexed)       | `dev`, preview |
 | `/contact`                      | Heading only (being designed)             | always on      |
 | `/work`                         | Projects                                  | `FEATURE_WORK` |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
@@ -94,14 +93,13 @@ On Vercel, `robots.txt` allows crawling only when `VERCEL_ENV` is `production`, 
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
-    about/        About page bio row and photo carousel
     nav/          navbar, mobile menu and theme toggle
     section/      page sections (work, projects)
     ui/           shadcn/ui components
     magicui/      Magic UI components (blur fade, dither)
     mdx/          MDX code blocks and media
   data/resume.tsx single content config
-  lib/            feature flags, site URL, post sorting, OG card renderer, About photo list, helpers
+  lib/            feature flags, site URL, post sorting, OG card renderer, helpers
 content/          blog posts (MDX)
 .storybook/       Storybook config; stories sit next to their components
 public/           static assets and OG fonts
