@@ -6,9 +6,10 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>Coming soon | Francisco Santana</title>
     <style>
-      /* A static file can't read globals.css, so the tokens it uses are repeated here by hand:
+      /* A static file can't read tokens.css, so the tokens it uses are repeated here by hand:
          colors (dark by default, as on the site), the type scale, the shell and nav sizes, and the
-         hero's ripple colors. Change them together with globals.css. */
+         hero's ripple colors. `pnpm tokens:check` compares the
+         colors with Nightframe; change the rest together with tokens.css. */
       @font-face {
         font-family: Fraunces;
         src: url(/fonts/Fraunces-Variable.woff2) format("woff2");
@@ -53,7 +54,7 @@
           --ripple-1: #c2621f;
           --ripple-2: #b83d78;
           --ripple-3: #4a55b0;
-          --ripple-4: #6b4bb0;
+          --ripple-4: #6244a8;
           --primary: #1c1928;
           --primary-foreground: #eeebf5;
           --ring: #6244a8;
@@ -91,7 +92,7 @@
       header {
         position: relative;
         display: flex;
-        height: 56px;
+        height: 64px;
       }
       @media (min-width: 768px) {
         header {
@@ -279,7 +280,7 @@
         }
       }
 
-      /* The hero's button, then the profiles as quiet links. Both are 44px tall (mobile target). */
+      /* The hero's button, then the profiles as quiet links. At least 44px tall (mobile target). */
       .actions {
         display: flex;
         flex-wrap: wrap;
@@ -295,9 +296,9 @@
         display: inline-flex;
         align-items: center;
         gap: 12px;
-        height: 44px;
+        height: 48px;
         padding-inline: 20px;
-        border-radius: 0.625rem;
+        border-radius: 8px;
         background: var(--primary);
         color: var(--primary-foreground);
         font-size: 1rem;
@@ -326,7 +327,7 @@
         justify-content: center;
         width: 44px;
         height: 44px;
-        border-radius: 0.625rem;
+        border-radius: 8px;
         color: var(--muted-foreground);
         transition:
           color 150ms,

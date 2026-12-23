@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./tokens.css";
 @plugin "@tailwindcss/typography";
 
 /* Agent skill docs, not site source: their example classes would ship in the site CSS. Stories stay
@@ -9,129 +10,19 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Colors, type scale, radius, easing and sizes are generated from Nightframe into tokens.css. This
+   file holds only what a token can't say. */
+
 @theme inline {
   --font-heading: var(--font-fraunces);
-  /* Optical size is pinned at 14 to match Penpot; the browser would otherwise follow font size. */
+  /* Optical size is pinned at 14; the browser would otherwise follow font size. Nightframe does not
+     set it, so its own previews show large headings slightly narrower. */
   --font-heading--font-variation-settings: "opsz" 14, "SOFT" 0, "WONK" 0;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-chip: 0.375rem;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-dither: var(--dither);
-  --color-dusk-indigo: var(--dusk-indigo);
-  --color-dusk-rose: var(--dusk-rose);
-  --color-dusk-amber: var(--dusk-amber);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Type scale from Penpot's Typography board (mobile values; md overrides below). A --text-* token
-   can't carry a family, so pair it with font-heading or font-mono. Not `inline`, so the utilities
-   read these variables at runtime and the override takes effect. */
 @theme {
-  --text-display: 2.25rem;
-  --text-display--line-height: 2.5rem;
-  --text-display--letter-spacing: -0.09375rem;
-  --text-display--font-weight: 400;
-  --text-h1: 2rem;
-  --text-h1--line-height: 2.375rem;
-  --text-h1--letter-spacing: -0.0625rem;
-  --text-h1--font-weight: 400;
-  --text-h2: 1.75rem;
-  --text-h2--line-height: 2.4375rem;
-  --text-h2--letter-spacing: 0em;
-  --text-h2--font-weight: 400;
-  --text-h3: 1.125rem;
-  --text-h3--line-height: 1.5625rem;
-  --text-h3--letter-spacing: 0em;
-  --text-h3--font-weight: 500;
-  --text-h4: 1rem;
-  --text-h4--line-height: 1.5rem;
-  --text-h4--letter-spacing: 0em;
-  --text-h4--font-weight: 500;
-  --text-menu: 2.5rem;
-  --text-menu--line-height: 3rem;
-  --text-menu--letter-spacing: 0em;
-  --text-menu--font-weight: 400;
-  --text-lead: 1rem;
-  --text-lead--line-height: 1.625rem;
-  --text-lead--letter-spacing: 0em;
-  --text-lead--font-weight: 400;
-  --text-body-lg: 1rem;
-  --text-body-lg--line-height: 1.375rem;
-  --text-body-lg--letter-spacing: 0em;
-  --text-body-lg--font-weight: 400;
-  --text-body: 1rem;
-  --text-body--line-height: 1.375rem;
-  --text-body--letter-spacing: 0em;
-  --text-body--font-weight: 400;
-  --text-small: 0.875rem;
-  --text-small--line-height: 1.25rem;
-  --text-small--letter-spacing: 0em;
-  --text-small--font-weight: 400;
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1rem;
-  --text-caption--letter-spacing: 0em;
-  --text-caption--font-weight: 400;
-  --text-button: 1rem;
-  --text-button--line-height: 1.25rem;
-  --text-button--letter-spacing: 0em;
-  --text-button--font-weight: 500;
-  --text-label: 0.875rem;
-  --text-label--line-height: 1.0625rem;
-  --text-label--letter-spacing: 0em;
-  --text-label--font-weight: 400;
-  --text-meta: 0.8125rem;
-  --text-meta--line-height: 1.125rem;
-  --text-meta--letter-spacing: 0em;
-  --text-meta--font-weight: 400;
-  --text-code: 0.8125rem;
-  --text-code--line-height: 1.25rem;
-  --text-code--letter-spacing: 0em;
-  --text-code--font-weight: 400;
-  --text-wordmark: 1.25rem;
-  --text-wordmark--line-height: 1.5rem;
-  --text-wordmark--letter-spacing: 0em;
-  --text-wordmark--font-weight: 600;
-
-  --default-transition-duration: 150ms;
-  /* The CSS keyword's curve, as in Penpot. Tailwind's own --ease-out is steeper. */
-  --ease-out: cubic-bezier(0, 0, 0.58, 1);
-  --default-transition-timing-function: var(--ease-out);
-
   /* The theme toggle's moon. */
   --animate-rock: rock 600ms ease-in-out;
   @keyframes rock {
@@ -161,108 +52,25 @@
   transition: none !important;
 }
 
-@media (min-width: 48rem) {
-  :root {
-    --text-display: 4rem;
-    --text-display--line-height: 4.5rem;
-    --text-display--letter-spacing: -0.1875rem;
-    --text-h1: 3rem;
-    --text-h1--line-height: 3.5rem;
-    --text-h1--letter-spacing: -0.09375rem;
-    --text-h2: 2.25rem;
-    --text-h2--line-height: 3.125rem;
-    --text-h3: 1.25rem;
-    --text-h3--line-height: 1.75rem;
-    --text-lead: 1.25rem;
-    --text-lead--line-height: 2rem;
-    --text-body-lg: 1.25rem;
-    --text-body-lg--line-height: 1.75rem;
-    --text-code: 0.875rem;
-    --text-code--line-height: 1.375rem;
-    --text-wordmark: 1.5rem;
-    --text-wordmark--line-height: 1.8125rem;
-  }
-}
-
 @utility text-label {
   text-transform: uppercase;
 }
 
-:root {
-  --radius: 0.625rem;
-  --measure-prose: 65ch;
+/* Nightframe's diagonal lines, for the space either side of the page column. */
+@utility hatched {
+  background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 6px);
 }
 
 :root {
-  color-scheme: light;
-  --background: #eeebf5;
-  --foreground: #1c1928;
-  --muted: #e3deee;
-  --muted-foreground: #524c63;
-  --border: #b7aecb;
-  --primary: #1c1928;
-  --primary-foreground: #eeebf5;
-  --dither: #6244a8;
-  --dusk-indigo: #4a55b0;
-  --dusk-rose: #b83d78;
-  --dusk-amber: #c2621f;
-  /* The hero ripple's colors, faintest to strongest. Light mode runs them the other way round, so
-     purple fills the shapes instead of amber. */
-  --ripple-1: var(--dusk-amber);
-  --ripple-2: var(--dusk-rose);
-  --ripple-3: var(--dusk-indigo);
-  --ripple-4: var(--dither);
-  --ring: #6244a8;
+  --nav-bar: var(--nav-height-mobile);
+  /* The sticky nav plus its rule: what a jump target must clear. */
+  --nav-offset: calc(var(--nav-bar) + var(--line-width));
 }
 
-.dark {
-  color-scheme: dark;
-  --background: #121118;
-  --foreground: #f4f2f7;
-  --muted: #1c1b24;
-  --muted-foreground: #aba6b8;
-  --border: #45424f;
-  --primary: #f4f2f7;
-  --primary-foreground: #121118;
-  --dither: #c6a8ee;
-  --dusk-indigo: #4c55a8;
-  --dusk-rose: #ef8fba;
-  --dusk-amber: #f8bb85;
-  --ripple-1: var(--dusk-indigo);
-  --ripple-2: var(--dither);
-  --ripple-3: var(--dusk-rose);
-  --ripple-4: var(--dusk-amber);
-  --ring: #c6a8ee;
-}
-
-/* The other shadcn variables only point at the tokens above. Repeated on .dark so they re-resolve
-   against its values. */
-:root,
-.dark {
-  --card: var(--background);
-  --card-foreground: var(--foreground);
-  --popover: var(--background);
-  --popover-foreground: var(--foreground);
-  --secondary: var(--muted);
-  --secondary-foreground: var(--foreground);
-  --accent: var(--muted);
-  --accent-foreground: var(--foreground);
-  --destructive: var(--foreground);
-  --destructive-foreground: var(--background);
-  --input: var(--border);
-  --chart-1: var(--dither);
-  --chart-2: var(--foreground);
-  --chart-3: var(--muted-foreground);
-  --chart-4: var(--border);
-  --chart-5: var(--muted);
-  --sidebar: var(--background);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--muted);
-  --sidebar-accent-foreground: var(--foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
+@media (min-width: 48rem) {
+  :root {
+    --nav-bar: var(--nav-height);
+  }
 }
 
 @keyframes blur-fade {
@@ -298,6 +106,7 @@
   h2 {
     @apply font-heading;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   /* Shiki dual theme support */
@@ -318,7 +127,7 @@
   }
 
   .prose code {
-    @apply m-0! mx-1! rounded-md! border bg-muted/60 px-1.5 py-0.5 font-mono text-[13px]! text-foreground/90! dark:bg-muted/40;
+    @apply m-0! mx-1! rounded-md! border bg-muted/60 px-1.5 py-0.5 font-mono text-meta! text-foreground/90! dark:bg-muted/40;
   }
 
   /* Code inside a <pre> is a block: the highlighter styles it, not the inline-code chip above. */
@@ -332,27 +141,27 @@
   }
 
   .prose h1 {
-    @apply text-3xl! leading-tight! font-semibold! tracking-[-0.02em]!;
+    @apply text-h1!;
   }
 
   .prose h2 {
-    @apply text-2xl! leading-tight! font-semibold! tracking-[-0.02em]!;
+    @apply text-h2!;
   }
 
   .prose h3 {
-    @apply text-xl! leading-tight! font-semibold! tracking-[-0.02em]!;
+    @apply text-h3!;
   }
 
   .prose h4 {
-    @apply text-base! leading-tight! font-medium!;
+    @apply text-h4!;
   }
 
   .prose h5 {
-    @apply text-base! leading-tight! font-medium!;
+    @apply text-h4!;
   }
 
   .prose h6 {
-    @apply text-base! leading-tight! font-medium!;
+    @apply text-h4!;
   }
 
   .prose a {
@@ -396,7 +205,7 @@
   }
 
   .prose tr {
-    @apply h-10! cursor-pointer! transition-colors! hover:bg-accent/50!;
+    @apply h-10! cursor-pointer! transition-colors! hover:bg-muted/50!;
   }
 
   .prose :where(th):not(:where([class~="not-prose"] *)) {
@@ -404,7 +213,7 @@
   }
 
   .prose :where(td):not(:where([class~="not-prose"] *)) {
-    @apply border-b border-border p-2! text-sm! text-muted-foreground;
+    @apply border-b border-border p-2! text-small! text-muted-foreground;
   }
 
   .prose :where(th:not(:last-child)):not(:where([class~="not-prose"] *)),
