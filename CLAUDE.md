@@ -52,8 +52,8 @@ The design system is **Nightframe**, made in Claude Design: https://claude.ai/ar
 
 ## Placeholder content (not yet real)
 
-- `/work` (behind `FEATURE_WORK`): years and the Direct Admissions line in `DATA.projects` are in [brackets]. Cards have no links or images yet.
-- `/about`: jobs and courses have no description or logo yet (optional fields in `resume.tsx`; an icon shows instead of a logo). There is no résumé button until there is a file to link.
+- `/work` (behind `FEATURE_WORK`): years in `DATA.projects` are in [brackets]. Cards have no links or images yet.
+- `/about`: jobs and courses have no logo yet (an optional field in `resume.tsx`; an icon shows instead). There is no résumé button until there is a file to link. This repo is public, so a résumé file must not show a phone number.
 - `/about`: the bracketed personal note (`about-bio-row.tsx`) and the carousel's gray photo slots (`lib/about-photos.ts`; a photo needs `src` and `alt`).
 - The "How I got here" section in Nightframe is left out until its text exists.
 - The blog's sample posts by "John Doe" (behind `FEATURE_BLOG`).

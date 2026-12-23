@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const dates = ({ start, end }: { start?: string; end?: string }) =>
-  start && `${start} – ${end ?? "Now"}`;
+  start ? `${start} – ${end ?? "Now"}` : end;
 
 export default function AboutPage() {
   return (
