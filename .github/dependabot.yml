@@ -2,6 +2,9 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    # PRs go to dev (staging) first; dev is promoted to main (.claude/rules/git-workflow.md).
+    # Security updates ignore this and target the default branch.
+    target-branch: dev
     schedule:
       interval: weekly
     groups:
@@ -21,5 +24,6 @@ updates:
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
