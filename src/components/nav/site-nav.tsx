@@ -1,7 +1,7 @@
 import { DATA } from "@/data/resume";
 import { FEATURE_FLAGS } from "@/lib/flags";
 import { cn } from "@/lib/utils";
-import { navCell } from "./cell";
+import { navCell, navIconCell } from "./cell";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { ThemeToggle } from "./theme-toggle";
@@ -19,28 +19,26 @@ export function SiteNav() {
       href="/"
       // Starts with the visible initials, so voice control can match it (WCAG 2.5.3).
       aria-label={`${DATA.initials}, ${DATA.name}, home`}
-      className={cn(navCell, "w-14 shrink-0 font-heading text-wordmark md:w-[79px]")}
+      className={cn(navCell, "w-(--nav-bar) shrink-0 font-heading text-wordmark md:w-(--nav-cell)")}
     >
       {DATA.initials}
     </NavLink>
   );
 
-  // The 1px dividers are the gaps. At md the end cells are 1px narrower, because the column's side
-  // border makes up the difference.
   return (
-    <nav aria-label="Main" className="flex h-14 gap-px bg-border md:h-18">
+    <nav aria-label="Main" className="flex h-(--nav-bar) bg-muted">
       {logo}
-      <div className="flex-1 bg-muted md:min-w-10" />
-      <ThemeToggle className={cn(navCell, "w-14 shrink-0 md:w-20")} />
+      <div className="flex-1 border-l md:min-w-10" />
+      <ThemeToggle className={navIconCell} />
       {/* The links shrink when four of them don't fit (768 to about 850px). */}
-      <ul className="hidden min-w-0 gap-px md:flex">
+      <ul className="hidden min-w-0 md:flex">
         {links.map((item) => (
-          <li key={item.href} className="flex w-36 min-w-0 last:w-[143px]">
+          <li key={item.href} className="flex w-(--nav-link) min-w-0 border-l">
             <NavLink
               href={item.href}
               className={cn(
                 navCell,
-                "w-full font-mono text-label aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:bottom-0 aria-[current=page]:after:h-0.75 aria-[current=page]:after:bg-ring",
+                "w-full font-mono text-label aria-[current=page]:shadow-[inset_0_-3px_0_var(--ring)] forced-colors:aria-[current=page]:border-b-3 forced-colors:aria-[current=page]:border-[Highlight]",
               )}
             >
               {item.label}

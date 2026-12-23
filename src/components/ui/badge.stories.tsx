@@ -3,24 +3,22 @@ import { Badge } from "./badge";
 
 const meta = {
   component: Badge,
-  args: { children: "Badge" },
+  args: { children: "Seedling" },
 } satisfies Meta<typeof Badge>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const variants = ["default", "secondary", "outline", "destructive"] as const;
+export const Neutral: Story = {};
 
-export const Playground: Story = {};
-
-export const Variants: Story = {
+export const Tones: Story = {
   render: () => (
-    <div className="flex flex-wrap gap-4">
-      {variants.map((variant) => (
-        <Badge key={variant} variant={variant}>
-          {variant}
-        </Badge>
-      ))}
+    <div className="flex flex-wrap gap-3">
+      <Badge tone="accent">New</Badge>
+      <Badge tone="success">Shipped</Badge>
+      <Badge tone="warning">Needs review</Badge>
+      <Badge tone="danger">Failed</Badge>
+      <Badge tone="info">In progress</Badge>
     </div>
   ),
 };

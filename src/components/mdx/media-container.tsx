@@ -15,7 +15,7 @@ export function MediaContainer({
 }: MediaContainerProps) {
   return (
     <div
-      className={`flex h-[300px] w-full items-center justify-center overflow-hidden rounded-lg ring-4 ring-muted ${className}`}
+      className={`flex h-[300px] w-full items-center justify-center overflow-hidden rounded-md ring-4 ring-muted ${className}`}
     >
       {type === "image" ? (
         <img
