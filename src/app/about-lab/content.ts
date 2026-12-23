@@ -84,7 +84,7 @@ export const timeline = [
     year: "2026",
     entries: [
       { tag: "Site", text: "Started rebuilding heyfrancisco.me in public." },
-      { tag: "Work", text: "[What you shipped this year.]" },
+      { tag: "Work", text: "Became a Senior Frontend Software Engineer at Niche." },
     ],
   },
   {

@@ -77,7 +77,7 @@ export default function LedgerPage() {
         <SectionHead index="01" title="Experience" id="experience" />
         <ol>
           {DATA.work.map((job) => (
-            <li key={job.company} className="grid border-t md:grid-cols-[18rem_1fr]">
+            <li key={job.title} className="grid border-t md:grid-cols-[18rem_1fr]">
               <div className="flex flex-col gap-1 px-5 pt-6 md:border-r md:px-8 md:py-8">
                 <p className="font-mono text-label">{job.company}</p>
                 <p className="font-mono text-label text-muted-foreground">
@@ -86,7 +86,9 @@ export default function LedgerPage() {
               </div>
               <div className="flex flex-col gap-2 px-5 pt-3 pb-6 md:px-8 md:py-8">
                 <h3 className="text-h3">{job.title}</h3>
-                <p className="max-w-[640px] text-body text-muted-foreground">{job.description}</p>
+                {job.description && (
+                  <p className="max-w-[640px] text-body text-muted-foreground">{job.description}</p>
+                )}
               </div>
             </li>
           ))}

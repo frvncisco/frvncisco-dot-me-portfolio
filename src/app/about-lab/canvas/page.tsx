@@ -149,7 +149,7 @@ export default function CanvasPage() {
             <ol className="mt-6 border-b">
               {DATA.work.map((job) => (
                 <li
-                  key={job.company}
+                  key={job.title}
                   className="flex flex-col gap-1 border-t py-4 md:flex-row md:items-baseline md:justify-between md:gap-6"
                 >
                   <div>

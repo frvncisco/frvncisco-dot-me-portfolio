@@ -127,7 +127,7 @@ export default function DuskPage() {
         <ol className="border-t">
           {DATA.work.map((job) => (
             <li
-              key={job.company}
+              key={job.title}
               className="flex flex-col gap-1 border-b px-5 py-6 last:border-b-0 md:flex-row md:items-baseline md:justify-between md:px-8"
             >
               <h3 className="text-h3">

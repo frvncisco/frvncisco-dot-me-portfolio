@@ -36,7 +36,7 @@ export default function AboutPage() {
         <Section title="Experience">
           {DATA.work.map((job) => (
             <HistoryItem
-              key={job.company}
+              key={job.title}
               icon="work"
               title={job.title}
               org={job.company}

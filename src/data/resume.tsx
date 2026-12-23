@@ -60,9 +60,15 @@ export const DATA = {
   work: [
     {
       company: "Niche",
+      title: "Senior Frontend Software Engineer",
+      start: "Mar 2026",
+      end: "Aug 2026",
+    },
+    {
+      company: "Niche",
       title: "Frontend Software Engineer",
       start: "Nov 2021",
-      end: "Aug 2026",
+      end: "Mar 2026",
       description:
         "Built React and TypeScript components for the shared design system, a tracker that guides students through college enrollment, and the form integration behind Direct Admissions.",
     },
