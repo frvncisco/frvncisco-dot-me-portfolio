@@ -9,7 +9,11 @@ type HistoryEntry = {
   description?: string;
   logo?: string;
 };
+type Job = HistoryEntry & { company: string; title: string };
+type Course = HistoryEntry & { school: string; degree: string };
 
+// Below, `satisfies` catches misspelled fields, which `as` alone lets through. `as` then keeps the
+// optional fields readable while no entry has them yet.
 export const DATA = {
   name: "Francisco Santana",
   initials: "FS",
@@ -36,7 +40,7 @@ export const DATA = {
       items: ["Node.js", "Python", "Docker", "Git", "Vitest", "Playwright"],
     },
     { icon: "pencil", label: "Design", items: ["Figma", "Penpot"] },
-  ] as SkillGroup[],
+  ] satisfies SkillGroup[] as SkillGroup[],
   navbar: [
     { href: "/", label: "Home", flag: null },
     { href: "/about", label: "About", flag: null },
@@ -66,11 +70,11 @@ export const DATA = {
       start: "Jan 2021",
       end: "Apr 2021",
     },
-  ] as (HistoryEntry & { company: string; title: string })[],
+  ] satisfies Job[] as Job[],
   education: [
     { school: "Coursera", degree: "Google UX Design" },
     { school: "University of New Hampshire", degree: "Bachelor's Degree of Computer Science" },
-  ] as (HistoryEntry & { school: string; degree: string })[],
+  ] satisfies Course[] as Course[],
   // Text in [brackets] is still to be written. /work stays behind FEATURE_WORK until it is.
   projects: [
     {
@@ -95,5 +99,5 @@ export const DATA = {
       description: "A self-hosted Unraid server: services, networking and a local LLM stack.",
       featured: true,
     },
-  ] as Project[],
+  ] satisfies Project[] as Project[],
 };

@@ -32,14 +32,20 @@ const buttonVariants = cva(
   },
 );
 
-type ButtonProps = ComponentProps<"button"> &
+type ButtonProps = Omit<ComponentProps<"button">, "disabled"> &
   VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
     /** Adds the trailing arrow. Don't type one into the label. */
     arrow?: boolean;
-    /** Shows a spinner and disables the button. Keep the label. */
-    loading?: boolean;
-  };
+  } & (
+    | {
+        asChild?: false;
+        disabled?: boolean;
+        /** Shows a spinner and disables the button. Keep the label. */
+        loading?: boolean;
+      }
+    // A link can't be disabled, so a link that isn't ready must be a real button until it is.
+    | { asChild: true; disabled?: never; loading?: never }
+  );
 
 function Button({
   className,

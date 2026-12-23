@@ -58,7 +58,8 @@ export const GridOnTablet: Story = {
   play: async ({ canvasElement }) => {
     const grid = canvasElement.querySelector("[data-cells]")!;
     const [featured, second, third] = [...grid.children].map((el) => el.getBoundingClientRect());
-    if (grid.clientWidth < 640) return; // the runner's window can be narrower than the viewport
+    // Below this the cards stack, and the checks under it would mean nothing.
+    await expect(grid.clientWidth).toBeGreaterThanOrEqual(640);
     await expect(featured.width).toBe(grid.clientWidth);
     await expect(third.top).toBe(second.top);
   },
