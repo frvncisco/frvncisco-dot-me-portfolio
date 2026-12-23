@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { format, resolveConfig } from "prettier";
+import { findRawValues } from "./raw-values.mjs";
 
 const SOURCE = "design/nightframe/tokens.json";
 const CSS = "src/app/tokens.css";
@@ -158,43 +159,23 @@ export const darkColors = ${JSON.stringify(dark)} as const;
 `;
 }
 
-// Vendored code, brand logos and the prototypes, which production never serves.
+// Vendored code, and the prototypes, which production never serves.
 const EXEMPT = [
   "src/components/magicui/",
-  "src/components/ui/svgs/",
   "src/app/about-lab/",
   "src/app/dither-lab/",
   CSS,
   COLORS_TS,
 ];
-const RULES = [
-  [/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b(?![-\w])/gi, "a raw color: use a color token"],
-  [
-    /(?<![-\w])text-(?:xs|sm|base|lg|xl|[2-9]xl)(?![-\w])/g,
-    "a raw type size: use the type scale (text-body, text-small, ...)",
-  ],
-  [
-    /(?<![-\w])rounded(?:-[trblse]{1,2})?-(?:xs|lg|xl|[2-9]xl)(?![-\w])/g,
-    "a radius Nightframe doesn't have: use rounded-sm, rounded-md or rounded-full",
-  ],
-  [/(?<![-\w])text-\[[\d.]+(?:px|rem|em)\]/g, "a typed-in type size: use the type scale"],
-];
-
 function rawValues() {
   const found = [];
   for (const entry of readdirSync("src", { recursive: true, withFileTypes: true })) {
     const path = join(entry.parentPath, entry.name).replaceAll("\\", "/");
     if (!entry.isFile() || !/\.(tsx?|css)$/.test(path) || /\.test\.ts$/.test(path)) continue;
     if (EXEMPT.some((prefix) => path.startsWith(prefix))) continue;
-    readFileSync(path, "utf8")
-      .split("\n")
-      .forEach((line, i) => {
-        for (const [pattern, why] of RULES) {
-          for (const [match] of line.matchAll(pattern)) {
-            found.push(`${path}:${i + 1} ${match} is ${why}`);
-          }
-        }
-      });
+    for (const { line, value, why } of findRawValues(readFileSync(path, "utf8"))) {
+      found.push(`${path}:${line} ${value} is ${why}`);
+    }
   }
   return found;
 }
