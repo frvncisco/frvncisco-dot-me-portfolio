@@ -1,8 +1,8 @@
 import type { Project } from "@/components/project-card";
 import type { SkillGroup } from "@/components/skills-list";
 
-// A job or a course. Add `description` (one line on what you did) and `logo` (a square image in
-// public/) once they are real.
+// A job or a course. Leave out `start` to show only when it finished. Add `logo` (a square image in
+// public/) once it is real.
 type HistoryEntry = {
   start?: string;
   end?: string;
@@ -61,26 +61,35 @@ export const DATA = {
     {
       company: "Niche",
       title: "Frontend Software Engineer",
-      start: "May 2021",
-      end: "Oct 2022",
+      start: "Nov 2021",
+      end: "Aug 2026",
+      description:
+        "Built React and TypeScript components for the shared design system, a tracker that guides students through college enrollment, and the form integration behind Direct Admissions.",
     },
     {
       company: "Blackhawk Network",
-      title: "Fullstack Software Engineer",
-      start: "Jan 2021",
-      end: "Apr 2021",
+      title: "Software Engineer",
+      start: "Mar 2019",
+      end: "Nov 2021",
+      description:
+        "Built storefront features in React and Django for branded gift cards, including a card-design carousel and a gift-message composer.",
     },
   ] satisfies Job[] as Job[],
   education: [
-    { school: "Coursera", degree: "Google UX Design" },
-    { school: "University of New Hampshire", degree: "Bachelor's Degree of Computer Science" },
+    { school: "Coursera", degree: "Google UX Design Professional Certificate", end: "Jul 2024" },
+    {
+      school: "University of New Hampshire",
+      degree: "Bachelor of Science in Computer Science",
+      end: "Dec 2019",
+    },
   ] satisfies Course[] as Course[],
   // Text in [brackets] is still to be written. /work stays behind FEATURE_WORK until it is.
   projects: [
     {
       title: "Direct Admissions at Niche",
       meta: "Product · [Year]",
-      description: "[One line on what you shipped and why it mattered.]",
+      description:
+        "A third-party form integration for Niche's college admissions program, led end to end from pilot to wider rollout.",
       featured: true,
     },
     {
