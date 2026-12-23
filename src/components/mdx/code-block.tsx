@@ -53,7 +53,7 @@ export function CodeBlock({ children, "data-title": title, ...props }: CodeBlock
   };
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-border">
+    <div className="group relative overflow-hidden rounded-md border border-border">
       {/* Outline drawn inside: the wrapper's overflow-hidden would cut an outer one off. */}
       <pre
         ref={preRef}
@@ -61,17 +61,17 @@ export function CodeBlock({ children, "data-title": title, ...props }: CodeBlock
         className={cn("m-0! overflow-x-auto p-0! focus-visible:-outline-offset-2", props.className)}
       >
         {title && (
-          <div className="rounded-t-xl border-b border-border bg-muted/50 p-3 text-xs font-medium text-foreground">
+          <div className="rounded-t-md border-b border-border bg-muted/50 p-3 text-caption font-medium text-foreground">
             {title}
           </div>
         )}
 
         <Button
           onClick={handleCopy}
-          variant="outline"
+          variant="secondary"
           size="icon"
           className={cn(
-            "absolute right-3 size-8 cursor-pointer rounded-md border border-border text-primary opacity-100 shadow-none transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100",
+            "absolute right-3 size-8 bg-background opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100",
             title ? "top-13" : "top-3",
           )}
           aria-label="Copy code"

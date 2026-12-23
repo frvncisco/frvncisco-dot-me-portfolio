@@ -58,7 +58,7 @@ export const DOTS = {
   interactive: true,
 } satisfies DitherProps;
 
-// Faintest to strongest. globals.css orders them per theme.
+// Faintest to strongest. The tokens order them per theme.
 export const COLORS = [
   "transparent",
   "var(--ripple-1)",

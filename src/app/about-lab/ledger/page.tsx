@@ -45,7 +45,7 @@ export default function LedgerPage() {
         <div className="flex flex-col justify-end gap-8 border-t px-5 py-12 md:px-8 lg:border-t-0">
           <p className="max-w-[640px] text-lead text-muted-foreground">{bio[0]}</p>
           <div className="flex flex-wrap gap-3">
-            <CellLink solid href="/contact">
+            <CellLink solid href="/about#contact">
               Get in touch
             </CellLink>
             <CellLink href="#experience">Experience</CellLink>
@@ -126,7 +126,7 @@ export default function LedgerPage() {
           </h2>
           <p className="mt-4 text-body text-muted-foreground">
             Something else on your mind?{" "}
-            <Link href="/contact" className="text-foreground underline underline-offset-4">
+            <Link href="/about#contact" className="text-foreground underline underline-offset-4">
               Ask me
             </Link>
             .
@@ -156,7 +156,7 @@ export default function LedgerPage() {
           <h2 id="cta" className="max-w-[14ch] text-h1">
             Let&apos;s build something careful.
           </h2>
-          <CellLink solid href="/contact">
+          <CellLink solid href="/about#contact">
             Get in touch
           </CellLink>
         </div>

@@ -2,9 +2,10 @@
 
 import BlurFade from "@/components/magicui/blur-fade";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Icon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { navCell } from "./cell";
+import { navIconCell } from "./cell";
 import { NavLink } from "./nav-link";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -42,13 +43,9 @@ export function MobileMenu({
       <SheetTrigger
         aria-label="Open menu"
         aria-controls={MENU_ID}
-        className={cn(navCell, "w-14 shrink-0 cursor-pointer md:hidden")}
+        className={cn(navIconCell, "md:hidden")}
       >
-        <span aria-hidden className="flex flex-col gap-1">
-          <span className="h-0.5 w-5.5 bg-foreground" />
-          <span className="h-0.5 w-5.5 bg-foreground" />
-          <span className="h-0.5 w-5.5 bg-foreground" />
-        </span>
+        <Icon name="menu" />
       </SheetTrigger>
 
       <SheetContent
@@ -71,22 +68,14 @@ export function MobileMenu({
         }}
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
-        <div className="flex h-14 shrink-0 gap-px bg-border">
+        <div className="flex h-(--nav-offset) shrink-0 border-b bg-muted">
           {logo}
-          <div className="flex-1 bg-muted" />
-          <ThemeToggle className={cn(navCell, "w-14 shrink-0")} />
-          <SheetClose
-            ref={closeButton}
-            aria-label="Close menu"
-            className={cn(navCell, "w-14 shrink-0 cursor-pointer")}
-          >
-            <span aria-hidden className="relative size-6">
-              <span className="absolute top-1/2 left-0 h-0.5 w-6 -translate-y-1/2 rotate-45 bg-foreground" />
-              <span className="absolute top-1/2 left-0 h-0.5 w-6 -translate-y-1/2 -rotate-45 bg-foreground" />
-            </span>
+          <div className="flex-1 border-l" />
+          <ThemeToggle className={navIconCell} />
+          <SheetClose ref={closeButton} aria-label="Close menu" className={navIconCell}>
+            <Icon name="close" />
           </SheetClose>
         </div>
-        <div className="h-px shrink-0 bg-border" />
         <nav aria-label="Main" className="flex-1 overflow-y-auto">
           <ul>
             {items.map((item, index) => (
@@ -94,7 +83,7 @@ export function MobileMenu({
                 <BlurFade delay={0.04 * (index + 1)}>
                   <NavLink
                     href={item.href}
-                    className="relative flex h-26 items-center pl-6 font-heading text-menu transition-[background-color] hover:bg-muted focus-visible:-outline-offset-5 aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-0 aria-[current=page]:before:left-0 aria-[current=page]:before:w-0.75 aria-[current=page]:before:bg-ring"
+                    className="flex min-h-(--nav-item) items-center px-6 font-heading text-menu transition-[background-color] hover:bg-muted focus-visible:-outline-offset-2 aria-[current=page]:shadow-[inset_3px_0_0_var(--ring)] motion-reduce:transition-none forced-colors:aria-[current=page]:border-l-3 forced-colors:aria-[current=page]:border-[Highlight]"
                   >
                     {item.label}
                   </NavLink>

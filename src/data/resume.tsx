@@ -1,18 +1,13 @@
-import { Icons } from "@/components/icons";
-import { Docker } from "@/components/ui/svgs/docker";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Nodejs } from "@/components/ui/svgs/nodejs";
-import { Python } from "@/components/ui/svgs/python";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
-import { Typescript } from "@/components/ui/svgs/typescript";
+import type { Project } from "@/components/project-card";
+import type { SkillGroup } from "@/components/skills-list";
 
-type Education = {
-  school: string;
-  href: string;
-  degree: string;
-  logoUrl?: string;
+// A job or a course. Add `description` (one line on what you did) and `logo` (a square image in
+// public/) once they are real.
+type HistoryEntry = {
   start?: string;
   end?: string;
+  description?: string;
+  logo?: string;
 };
 
 export const DATA = {
@@ -20,9 +15,8 @@ export const DATA = {
   initials: "FS",
   url: "https://heyfrancisco.sh",
   location: "Atlanta, GA",
-  locationLink: "https://www.google.com/maps/place/atlanta",
   description:
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sed auctor risus. Fusce vitae porttitor leo. Mauris eget mollis neque. Pellentesque dignissim quam vel lorem vehicula, eu viverra dui lobortis.",
+    "An Atlanta-based software engineer who builds across the stack and sweats the UI details.",
   bio: [
     "I'm a software engineer in Atlanta. I've spent about 7 years building web applications, and these days that mostly means React and TypeScript.",
     "The part I'm most drawn to is the shared layer: design systems and components that help other engineers build consistent, accessible UI.",
@@ -34,203 +28,72 @@ export const DATA = {
     cta: "Get in touch",
   },
   skills: [
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "Typescript", icon: Typescript },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Python", icon: Python },
-    { name: "Docker", icon: Docker },
-  ],
+    { icon: "code", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
+    { icon: "grid", label: "Design systems", items: ["Storybook", "Design tokens", "Radix"] },
+    {
+      icon: "terminal",
+      label: "Backend and tooling",
+      items: ["Node.js", "Python", "Docker", "Git", "Vitest", "Playwright"],
+    },
+    { icon: "pencil", label: "Design", items: ["Figma", "Penpot"] },
+  ] as SkillGroup[],
   navbar: [
     { href: "/", label: "Home", flag: null },
     { href: "/about", label: "About", flag: null },
     { href: "/work", label: "Work", flag: "work" },
     { href: "/writings", label: "Writings", flag: "blog" },
-    { href: "/contact", label: "Contact", flag: null },
   ] as const,
+  // The holding page (public/coming-soon.html) repeats these by hand.
   contact: {
     email: "santana.francisco@pm.me",
-    tel: "+123456789",
     social: {
-      GitHub: {
-        name: "GitHub",
-        url: "https://github.com/frvncisco",
-        footer: true,
-      },
-
-      LinkedIn: {
-        name: "LinkedIn",
-        url: "https://www.linkedin.com/in/santanafrancisco/",
-        footer: true,
-      },
-      Instagram: {
-        name: "Instagram",
-        url: "https://www.instagram.com/heyfrancisco.sh/",
-        footer: true,
-      },
-      email: {
-        name: "Send Email",
-        url: "#",
-        footer: false,
-      },
+      GitHub: "https://github.com/frvncisco",
+      LinkedIn: "https://www.linkedin.com/in/santanafrancisco/",
+      Instagram: "https://www.instagram.com/heyfrancisco.sh/",
     },
   },
 
   work: [
     {
       company: "Niche",
-      href: "https://www.niche.com",
-      badges: [],
-      location: "Remote",
       title: "Frontend Software Engineer",
-      logoUrl: "/niche.png",
       start: "May 2021",
       end: "Oct 2022",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sed auctor risus. Fusce vitae porttitor leo. Mauris eget mollis neque.",
     },
     {
       company: "Blackhawk Network",
-      badges: [],
-      href: "https://www.blackhawknetwork.com",
-      location: "Remote",
       title: "Fullstack Software Engineer",
-      logoUrl: "/blackhawk.png",
-      start: "January 2021",
-      end: "April 2021",
-      description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sed auctor risus. Fusce vitae porttitor leo. Mauris eget mollis neque.",
+      start: "Jan 2021",
+      end: "Apr 2021",
     },
-  ],
+  ] as (HistoryEntry & { company: string; title: string })[],
   education: [
-    {
-      school: "Coursera",
-      href: "https://www.coursera.org",
-      degree: "Google UX Design",
-      logoUrl: "/coursera.png",
-    },
-    {
-      school: "University of New Hampshire",
-      href: "https://www.unh.edu",
-      degree: "Bachelor's Degree of Computer Science",
-      logoUrl: "/unh.png",
-    },
-  ] as Education[],
+    { school: "Coursera", degree: "Google UX Design" },
+    { school: "University of New Hampshire", degree: "Bachelor's Degree of Computer Science" },
+  ] as (HistoryEntry & { school: string; degree: string })[],
+  // Text in [brackets] is still to be written. /work stays behind FEATURE_WORK until it is.
   projects: [
     {
-      title: "Chat Collect",
-      href: "https://chatcollect.com",
-      dates: "Jan 2024 - Feb 2024",
-      active: true,
-      description:
-        "With the release of the [OpenAI GPT Store](https://openai.com/blog/introducing-the-gpt-store), I decided to build a SaaS which allows users to collect email addresses from their GPT users. This is a great way to build an audience and monetize your GPT API usage.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Stripe",
-        "Shadcn UI",
-        "Magic UI",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://chatcollect.com",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "",
+      title: "Direct Admissions at Niche",
+      meta: "Product · [Year]",
+      description: "[One line on what you shipped and why it mattered.]",
+      featured: true,
     },
     {
-      title: "Magic UI",
-      href: "https://magicui.design",
-      dates: "June 2023 - Present",
-      active: true,
-      description: "Designed, developed and sold animated UI components for developers.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Stripe",
-        "Shadcn UI",
-        "Magic UI",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://magicui.design",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/magicuidesign/magicui",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
+      title: "Figment",
+      meta: "Design system · [Year]",
+      description: "A personal design system, built from scratch in Figma.",
     },
     {
-      title: "llm.report",
-      href: "https://llm.report",
-      dates: "April 2023 - September 2023",
-      active: true,
-      description:
-        "Developed an open-source logging and analytics platform for OpenAI: Log your ChatGPT API requests, analyze costs, and improve your prompts.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Shadcn UI",
-        "Magic UI",
-        "Stripe",
-        "Cloudflare Workers",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://llm.report",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/dillionverma/llm.report",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
+      title: "Atlanta events",
+      meta: "Side project · [Year]",
+      description: "An interactive React sheet of the city's annual festivals.",
     },
     {
-      title: "Automatic Chat",
-      href: "https://automatic.chat",
-      dates: "April 2023 - March 2024",
-      active: true,
-      description:
-        "Developed an AI Customer Support Chatbot which automatically responds to customer support tickets using the latest GPT models.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "Prisma",
-        "TailwindCSS",
-        "Shadcn UI",
-        "Magic UI",
-        "Stripe",
-        "Cloudflare Workers",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://automatic.chat",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "",
+      title: "Homelab",
+      meta: "Infrastructure · [Year]",
+      description: "A self-hosted Unraid server: services, networking and a local LLM stack.",
+      featured: true,
     },
-  ],
+  ] as Project[],
 };

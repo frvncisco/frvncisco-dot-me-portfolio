@@ -65,7 +65,7 @@ export default function TimelinePage() {
           <p className="text-lead text-muted-foreground">
             The next entry is up to you. <span className="text-foreground">Say hello.</span>
           </p>
-          <CellLink href="/contact">Contact</CellLink>
+          <CellLink href="/about#contact">Contact</CellLink>
         </div>
       </section>
     </main>

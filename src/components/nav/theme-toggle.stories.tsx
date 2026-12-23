@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, waitFor } from "storybook/test";
-import { navCell } from "./cell";
+import { navIconCell } from "./cell";
 import { ThemeToggle } from "./theme-toggle";
 
 const meta = {
   component: ThemeToggle,
-  args: { className: `${navCell} h-14 w-14` },
+  args: { className: `${navIconCell} h-(--nav-bar)` },
 } satisfies Meta<typeof ThemeToggle>;
 
 export default meta;

@@ -5,7 +5,7 @@ const PATHS = {
   next: "M2 8H18M12 2L18 8L12 14",
 };
 
-// One borderless cell of the CarouselControls pair. Penpot's 40px cell from md up, with the tap
+// One borderless cell of the CarouselControls pair. A 40px cell from md up, with the tap
 // area stretched 2px above and below (the cells touch, so it can't widen). Below md it is 44px
 // square, to meet the 44px mobile touch-target rule.
 export function ArrowButton({
