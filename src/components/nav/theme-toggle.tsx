@@ -44,18 +44,18 @@ export function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggle}
       data-theme-toggle
-      className={cn("group cursor-pointer data-held:bg-background", className)}
+      className={cn("group data-held:bg-background", className)}
     >
       <Sun
         aria-hidden
         size={20}
-        absoluteStrokeWidth // 2px lines, as drawn in Penpot
+        strokeWidth={1.5}
         className="hidden transition-[rotate] duration-500 ease-[ease-in-out] motion-safe:group-hover:rotate-180 motion-safe:group-focus-visible:rotate-180 motion-safe:group-data-held:rotate-180 dark:block"
       />
       <Moon
         aria-hidden
         size={20}
-        absoluteStrokeWidth // 2px lines, as drawn in Penpot
+        strokeWidth={1.5}
         className="motion-safe:group-hover:animate-rock motion-safe:group-focus-visible:animate-rock motion-safe:group-data-held:animate-rock dark:hidden"
       />
       <span className="sr-only dark:hidden">Switch to dark theme</span>

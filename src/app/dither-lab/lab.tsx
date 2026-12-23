@@ -137,7 +137,7 @@ export const DOTS = ${JSON.stringify(dots, null, 2)} satisfies DitherProps;`;
     });
 
   return (
-    <main className="relative isolate flex min-h-[calc(100svh-57px)] flex-col justify-end px-5 pb-10 md:min-h-[calc(100svh-73px)] md:px-8">
+    <main className="relative isolate flex min-h-[calc(100svh-var(--nav-offset))] flex-col justify-end px-5 pb-10 md:px-8">
       <Dither
         key={replays}
         {...dots}
@@ -147,16 +147,17 @@ export const DOTS = ${JSON.stringify(dots, null, 2)} satisfies DitherProps;`;
         className="-z-10"
       />
 
-      <div className="absolute top-4 left-5 z-10 flex max-h-[max(18rem,calc(100svh-27rem))] w-72 flex-col gap-3 overflow-y-auto rounded-lg border bg-background p-3 text-small md:left-8">
+      <div className="absolute top-4 left-5 z-10 flex max-h-[max(18rem,calc(100svh-27rem))] w-72 flex-col gap-3 overflow-y-auto rounded-md border bg-background p-3 text-small md:left-8">
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" onClick={() => setOpen(!open)} aria-expanded={open}>
+          <Button size="sm" variant="secondary" onClick={() => setOpen(!open)} aria-expanded={open}>
             {open ? "Hide" : "Show"} controls
           </Button>
-          <Button size="sm" variant="outline" onClick={() => setReplays(replays + 1)}>
+          <Button size="sm" variant="secondary" onClick={() => setReplays(replays + 1)}>
             Replay
           </Button>
           <Button
             size="sm"
+            variant="primary"
             onClick={() => navigator.clipboard.writeText(settings).then(() => setCopied(true))}
           >
             <span aria-live="polite">{copied ? "Copied" : "Copy settings"}</span>
@@ -173,7 +174,7 @@ export const DOTS = ${JSON.stringify(dots, null, 2)} satisfies DitherProps;`;
                 <Button
                   key={name}
                   size="sm"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => {
                     const hero = name === "Current";
                     change(hero ? RIPPLE : { ...BASE, ...preset });

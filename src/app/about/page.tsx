@@ -1,13 +1,12 @@
-import { AboutBioRow } from "@/components/about/about-bio-row";
-import { Container } from "@/components/container";
-import BlurFade from "@/components/magicui/blur-fade";
-import { LogoImage } from "@/components/logo-image";
-import { PageHeader } from "@/components/page-header";
-import WorkSection from "@/components/section/work-section";
-import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { AboutBioRow } from "@/components/about/about-bio-row";
+import { CellGrid } from "@/components/cell-grid";
+import { ContentPage } from "@/components/content-page";
+import { HistoryItem } from "@/components/history-item";
+import { PageHeader } from "@/components/page-header";
+import { Section } from "@/components/section";
+import { SkillsList } from "@/components/skills-list";
+import { DATA } from "@/data/resume";
 
 const description = "Background, work experience, education, and skills.";
 
@@ -25,88 +24,45 @@ export const metadata: Metadata = {
   },
 };
 
-const BLUR_FADE_DELAY = 0.04;
+const dates = ({ start, end }: { start?: string; end?: string }) =>
+  start && `${start} – ${end ?? "Now"}`;
 
 export default function AboutPage() {
   return (
-    <main>
-      <PageHeader title="About me" />
-      <AboutBioRow />
-      <Container>
-        <div className="flex max-w-(--measure-prose) flex-col gap-14">
-          <section id="experience">
-            <div className="flex min-h-0 flex-col gap-y-6">
-              <BlurFade delay={BLUR_FADE_DELAY * 3}>
-                <h2 className="text-2xl">Work experience</h2>
-              </BlurFade>
-              <BlurFade delay={BLUR_FADE_DELAY * 4}>
-                <WorkSection />
-              </BlurFade>
-            </div>
-          </section>
-          <section id="education">
-            <div className="flex min-h-0 flex-col gap-y-6">
-              <BlurFade delay={BLUR_FADE_DELAY * 5}>
-                <h2 className="text-2xl">Education</h2>
-              </BlurFade>
-              <div className="flex flex-col gap-8">
-                {DATA.education.map((education, index) => (
-                  <BlurFade key={education.school} delay={BLUR_FADE_DELAY * 6 + index * 0.05}>
-                    <Link
-                      href={education.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-x-3"
-                    >
-                      <div className="flex min-w-0 flex-1 items-center gap-x-3">
-                        <LogoImage src={education.logoUrl} alt={education.school} />
-                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <div className="flex items-center gap-2 leading-none font-semibold">
-                            {education.school}
-                            <ArrowUpRight
-                              className="h-3.5 w-3.5 -translate-x-2 text-muted-foreground opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-                              aria-hidden
-                            />
-                          </div>
-                          <div className="font-sans text-sm text-muted-foreground">
-                            {education.degree}
-                          </div>
-                        </div>
-                      </div>
-                      {(education.start || education.end) && (
-                        <div className="flex flex-none items-center gap-1 text-right text-xs text-muted-foreground tabular-nums">
-                          <span>
-                            {[education.start, education.end].filter(Boolean).join(" - ")}
-                          </span>
-                        </div>
-                      )}
-                    </Link>
-                  </BlurFade>
-                ))}
-              </div>
-            </div>
-          </section>
-          <section id="skills">
-            <div className="flex min-h-0 flex-col gap-y-4">
-              <BlurFade delay={BLUR_FADE_DELAY * 7}>
-                <h2 className="text-2xl">Skills</h2>
-              </BlurFade>
-              <div className="flex flex-wrap gap-2">
-                {DATA.skills.map((skill, id) => (
-                  <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 8 + id * 0.05}>
-                    <div className="flex h-8 w-fit items-center gap-2 rounded-xl border border-border bg-background px-4 ring-2 ring-border/20">
-                      {skill.icon && (
-                        <skill.icon className="size-4 overflow-hidden rounded object-contain" />
-                      )}
-                      <span className="text-sm font-medium text-foreground">{skill.name}</span>
-                    </div>
-                  </BlurFade>
-                ))}
-              </div>
-            </div>
-          </section>
-        </div>
-      </Container>
-    </main>
+    <ContentPage>
+      <PageHeader title="About" texture />
+      <CellGrid>
+        <AboutBioRow />
+        <Section title="Experience">
+          {DATA.work.map((job) => (
+            <HistoryItem
+              key={job.company}
+              icon="work"
+              title={job.title}
+              org={job.company}
+              dates={dates(job)}
+              description={job.description}
+              logo={job.logo}
+            />
+          ))}
+        </Section>
+        <Section title="Education">
+          {DATA.education.map((course) => (
+            <HistoryItem
+              key={course.school}
+              icon="education"
+              title={course.degree}
+              org={course.school}
+              dates={dates(course)}
+              description={course.description}
+              logo={course.logo}
+            />
+          ))}
+        </Section>
+        <Section title="Skills & tools">
+          <SkillsList groups={DATA.skills} />
+        </Section>
+      </CellGrid>
+    </ContentPage>
   );
 }

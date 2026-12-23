@@ -143,7 +143,7 @@ export default function DuskPage() {
 
       <div className="flex flex-col items-start gap-6 px-5 py-16 md:flex-row md:items-center md:justify-between md:px-8">
         <p className="font-heading text-h1">Working on something careful?</p>
-        <CellLink solid href="/contact">
+        <CellLink solid href="/about#contact">
           Get in touch
         </CellLink>
       </div>

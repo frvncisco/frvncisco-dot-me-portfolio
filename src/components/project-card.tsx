@@ -1,95 +1,59 @@
-import { ProjectImage } from "@/components/project-image";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import Markdown from "react-markdown";
+import { ProjectImage } from "@/components/project-image";
+import { cn } from "@/lib/utils";
 
-interface Props {
+export type Project = {
   title: string;
+  /** Kind of work and year, such as "Side project · 2026". */
+  meta?: string;
+  description?: string;
+  /** Leave out until there is a page: a card must not link nowhere. */
   href?: string;
-  description: string;
-  dates: string;
-  tags: readonly string[];
   image?: string;
-  links?: readonly {
-    icon: React.ReactNode;
-    type: string;
-    href: string;
-  }[];
-  className?: string;
-}
+  /** What the image shows. Empty when it adds nothing to the title. */
+  alt?: string;
+  /** Fills the whole row, with a wider image. */
+  featured?: boolean;
+};
 
+// A cell of a two-column CellGrid.
 export function ProjectCard({
   title,
-  href,
+  meta,
   description,
-  dates,
-  tags,
+  href,
   image,
-  links,
-  className,
-}: Props) {
+  alt = "",
+  featured,
+}: Project) {
+  const className = cn("flex min-w-0 flex-col bg-background", featured && "sm:col-span-2");
+  const content = (
+    <>
+      <div
+        className={cn("aspect-8/5 overflow-hidden border-b bg-muted", featured && "sm:aspect-2/1")}
+      >
+        <ProjectImage src={image} alt={alt} />
+      </div>
+      <div className="flex flex-col gap-2 px-6 pt-5 pb-7">
+        {meta && <p className="font-mono text-label text-muted-foreground">{meta}</p>}
+        <h2 className="font-sans text-h3">{title}</h2>
+        {description && (
+          <p className="max-w-(--measure) text-body text-muted-foreground">{description}</p>
+        )}
+      </div>
+    </>
+  );
+
+  if (!href) return <div className={className}>{content}</div>;
   return (
-    <div
+    <Link
+      href={href}
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-xl border border-border transition-shadow duration-200 hover:ring-2 hover:ring-muted",
         className,
+        "transition-colors hover:bg-muted focus-visible:-outline-offset-2 motion-reduce:transition-none",
       )}
     >
-      <div className="relative shrink-0">
-        <ProjectImage src={image ?? ""} alt={title} />
-        {links && links.length > 0 && (
-          <div className="absolute top-2 right-2 flex flex-wrap gap-2">
-            {links.map((link, idx) => (
-              <Link href={link.href} key={idx} target="_blank" rel="noopener noreferrer">
-                <Badge
-                  className="flex items-center gap-1.5 bg-black text-xs text-white hover:bg-black/90"
-                  variant="default"
-                >
-                  {link.icon}
-                  {link.type}
-                </Badge>
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex flex-col gap-1">
-            <h2 className="text-xl">{title}</h2>
-            <time className="text-xs text-muted-foreground">{dates}</time>
-          </div>
-          {href && (
-            <Link
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-sm text-muted-foreground transition-colors hover:text-foreground"
-              aria-label={`Open ${title}`}
-            >
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </Link>
-          )}
-        </div>
-        <div className="prose max-w-full flex-1 font-sans text-xs leading-relaxed text-pretty text-muted-foreground dark:prose-invert">
-          <Markdown>{description}</Markdown>
-        </div>
-        {tags && tags.length > 0 && (
-          <div className="mt-auto flex flex-wrap gap-1">
-            {tags.map((tag) => (
-              <Badge
-                key={tag}
-                className="h-6 w-fit border border-border px-2 text-xs font-medium"
-                variant="outline"
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
+      {content}
+    </Link>
   );
 }

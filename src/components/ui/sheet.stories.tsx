@@ -13,7 +13,7 @@ const meta = {
       <SheetContent aria-describedby={undefined} className="items-start gap-4 px-5 py-8">
         <SheetTitle>Sheet title</SheetTitle>
         <SheetClose asChild>
-          <Button variant="outline">Close</Button>
+          <Button variant="secondary">Close</Button>
         </SheetClose>
       </SheetContent>
     </Sheet>

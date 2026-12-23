@@ -1,49 +1,96 @@
-import { Slot } from "@radix-ui/react-slot";
+import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-import * as React from "react";
+import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
 
+// The outline is an inset ring, so every variant has the same box. High-contrast mode drops shadows,
+// so it gets a real border there. Heights are minimums: zoomed text must not be clipped.
 const buttonVariants = cva(
-  "inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex cursor-pointer items-center justify-center rounded-md py-1 transition-[background-color,color,translate] not-disabled:active:translate-y-px disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-disabled-foreground aria-busy:cursor-progress motion-reduce:transition-none forced-colors:border forced-colors:border-[ButtonText] forced-colors:disabled:border-[GrayText] pointer-coarse:min-h-(--control-touch)",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        primary:
+          "bg-primary text-primary-foreground not-disabled:hover:bg-primary-hover forced-colors:border-2",
+        secondary:
+          "text-foreground not-disabled:inset-ring not-disabled:inset-ring-border not-disabled:hover:bg-muted",
+        ghost:
+          "text-muted-foreground not-disabled:hover:bg-surface-2 not-disabled:hover:text-foreground",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9 rounded-full",
+        sm: "min-h-(--control-sm) gap-2 px-3 text-button-sm",
+        md: "min-h-(--control-md) gap-2 px-4 text-button-sm",
+        lg: "min-h-(--control-lg) gap-3 px-5 text-button pointer-coarse:min-h-(--control-lg)",
+        icon: "size-(--control-md) p-0 pointer-coarse:size-(--control-touch)",
       },
     },
     defaultVariants: {
-      variant: "default",
-      size: "default",
+      variant: "secondary",
+      size: "md",
     },
   },
 );
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
-}
+type ButtonProps = Omit<ComponentProps<"button">, "disabled"> &
+  VariantProps<typeof buttonVariants> & {
+    /** Adds the trailing arrow. Don't type one into the label. */
+    arrow?: boolean;
+  } & (
+    | {
+        asChild?: false;
+        disabled?: boolean;
+        /** Shows a spinner and disables the button. Keep the label. */
+        loading?: boolean;
+      }
+    // A link can't be disabled, so a link that isn't ready must be a real button until it is.
+    | { asChild: true; disabled?: never; loading?: never }
+  );
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button";
-    return (
-      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
-    );
-  },
-);
-Button.displayName = "Button";
+function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  arrow = false,
+  loading = false,
+  disabled,
+  children,
+  ...props
+}: ButtonProps) {
+  const Comp = asChild ? Slot : "button";
+  return (
+    <Comp
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...(!asChild && { type: "button", disabled: disabled || loading })}
+      aria-busy={loading || undefined}
+      {...props}
+    >
+      {loading && (
+        <span
+          aria-hidden="true"
+          className="size-(--spinner-size) animate-spin rounded-full border-2 border-current border-r-transparent [animation-duration:700ms] motion-reduce:animate-none"
+        />
+      )}
+      <Slottable>{children}</Slottable>
+      {arrow && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 12"
+          width={16}
+          height={12}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="shrink-0 overflow-visible"
+        >
+          <path d="M0 6H16M10.857 0 16 6 10.857 12" />
+        </svg>
+      )}
+    </Comp>
+  );
+}
 
 export { Button, buttonVariants };

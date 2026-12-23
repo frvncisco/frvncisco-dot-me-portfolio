@@ -101,7 +101,7 @@ export default function ManifestoPage() {
           <h2 id="hello" className="text-display">
             Say hello.
           </h2>
-          <CellLink solid href="/contact">
+          <CellLink solid href="/about#contact">
             Contact
           </CellLink>
         </div>

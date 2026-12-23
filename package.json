@@ -11,7 +11,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --no-warnings --test \"src/**/*.test.ts\"",
+    "test": "node --no-warnings --test \"src/**/*.test.ts\" \"scripts/**/*.test.mjs\"",
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -20,8 +20,10 @@
     "test:stories": "vitest run && STORY_THEME=light vitest run",
     "test:stories:watch": "vitest",
     "test:stories:changed": "storybook tools test run --changed",
+    "tokens": "node scripts/tokens.mjs",
+    "tokens:check": "node scripts/tokens.mjs --check",
     "typecheck": "tsc --noEmit",
-    "check:code": "node --run format:check && node --run lint && node --run test && VERCEL_ENV=production FEATURE_LAUNCH=false FEATURE_BLOG=false FEATURE_WORK=false node --run build && node scripts/check-lock.mjs locked && VERCEL_ENV=production FEATURE_LAUNCH=true FEATURE_BLOG=false FEATURE_WORK=false node --run build && node scripts/check-lock.mjs launched && FEATURE_BLOG=true FEATURE_WORK=true node --run build && node --run typecheck && node --run test:stories",
+    "check:code": "node --run format:check && node --run lint && node --run tokens:check && node --run test && VERCEL_ENV=production FEATURE_LAUNCH=false FEATURE_BLOG=false FEATURE_WORK=false node --run build && node scripts/check-lock.mjs locked && VERCEL_ENV=production FEATURE_LAUNCH=true FEATURE_BLOG=false FEATURE_WORK=false node --run build && node scripts/check-lock.mjs launched && FEATURE_BLOG=true FEATURE_WORK=true node --run build && node --run typecheck && node --run test:stories",
     "check": "node --run check:code && pnpm audit"
   },
   "dependencies": {
@@ -39,7 +41,6 @@
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-markdown": "^10.1.0",
     "tailwind-merge": "^3.7.0",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.4.0"

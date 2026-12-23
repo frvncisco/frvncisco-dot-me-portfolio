@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { ImageResponse } from "next/og";
 import { DATA } from "@/data/resume";
+import { darkColors } from "@/lib/theme-colors";
 
 // OG image routes run on the Node.js runtime and read their assets from disk.
 // Fetching them from DATA.url would fail until the production domain is live,
@@ -70,7 +71,7 @@ const styles = {
     width: "100%",
     display: "flex",
     flexDirection: "column",
-    backgroundColor: "#ffffff",
+    backgroundColor: darkColors.background,
     position: "relative",
     padding: "40px",
   },
@@ -79,11 +80,11 @@ const styles = {
     width: "100%",
     display: "flex",
     flexDirection: "column",
-    backgroundColor: "#fafafa",
+    backgroundColor: darkColors["bg-deep"],
     position: "relative",
     padding: "40px",
-    border: "1px solid #e5e5e5",
-    borderRadius: "12px",
+    border: `1px solid ${darkColors.border}`,
+    borderRadius: "8px",
   },
   imageSection: {
     position: "absolute",
@@ -107,7 +108,7 @@ const styles = {
     width: "140px",
     height: "140px",
     borderRadius: "24px",
-    border: "4px solid #e5e5e5",
+    border: `4px solid ${darkColors.border}`,
     objectFit: "cover",
   },
   title: {
@@ -116,7 +117,7 @@ const styles = {
     fontWeight: "400",
     lineHeight: "1.1",
     textAlign: "left",
-    color: "#000000",
+    color: darkColors.foreground,
     marginBottom: "16px",
     letterSpacing: "-0.02em",
     maxWidth: "900px",
@@ -127,7 +128,7 @@ const styles = {
     lineHeight: "1.5",
     textAlign: "left",
     maxWidth: "800px",
-    color: "#404040",
+    color: darkColors["muted-foreground"],
     textWrap: "balance",
   },
   date: {
@@ -135,7 +136,7 @@ const styles = {
     fontWeight: "400",
     lineHeight: "1.5",
     textAlign: "left",
-    color: "#666666",
+    color: darkColors["muted-foreground"],
     marginBottom: "32px",
   },
 } as const;

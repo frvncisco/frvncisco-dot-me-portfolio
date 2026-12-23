@@ -56,7 +56,6 @@ try {
     for (const path of [
       "/",
       "/about",
-      "/contact",
       "/work",
       "/writings",
       "/opengraph-image",

@@ -1,23 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Globe } from "lucide-react";
 import { expect } from "storybook/test";
+import { CellGrid } from "./cell-grid";
 import { ProjectCard } from "./project-card";
 
 const meta = {
   component: ProjectCard,
   args: {
-    title: "Chat Collect",
-    href: "https://example.com",
-    dates: "Jan 2024 - Feb 2024",
-    description: "A tool to collect emails, built on the [GPT Store](https://example.com/store).",
-    tags: ["Next.js", "Typescript", "PostgreSQL"],
-    image: "/me.jpeg",
+    title: "Atlanta events",
+    meta: "Side project · 2026",
+    description: "An interactive React sheet of the city's annual festivals.",
   },
+  parameters: { layout: "fullscreen" },
   decorators: [
     (Story) => (
-      <div className="max-w-sm">
+      <CellGrid columns={2}>
         <Story />
-      </div>
+      </CellGrid>
     ),
   ],
 } satisfies Meta<typeof ProjectCard>;
@@ -25,48 +23,44 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByRole("heading", { name: "Chat Collect" })).toBeVisible();
-    // One link per project: no hidden duplicate around the image.
-    await expect(canvasElement.querySelector("a[aria-hidden]")).toBeNull();
-    // The description is markdown: its link renders as a real link.
-    await expect(canvas.getByRole("link", { name: "GPT Store" })).toHaveAttribute(
-      "href",
-      "https://example.com/store",
-    );
-    await expect(canvas.getByRole("link", { name: "Open Chat Collect" })).toHaveAttribute(
-      "target",
-      "_blank",
-    );
+// No page yet, so nothing to click.
+export const WithoutLink: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading", { name: "Atlanta events" })).toBeVisible();
+    await expect(canvas.queryByRole("link")).toBeNull();
+    await expect(canvas.queryByRole("img")).toBeNull();
   },
 };
 
-export const WithLinks: Story = {
-  args: {
-    links: [
-      {
-        icon: <Globe className="size-3" aria-hidden />,
-        type: "Website",
-        href: "https://example.com",
-      },
-      {
-        icon: <Globe className="size-3" aria-hidden />,
-        type: "Source",
-        href: "https://example.com/src",
-      },
-    ],
-  },
+export const WithLinkAndImage: Story = {
+  args: { href: "https://example.com", image: "/me.jpeg", alt: "Francisco at a desk" },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "Website" })).toBeVisible();
-    await expect(canvas.getByRole("link", { name: "Source" })).toBeVisible();
+    // The whole card is one link.
+    await expect(canvas.getAllByRole("link")).toHaveLength(1);
+    await expect(canvas.getByRole("img", { name: "Francisco at a desk" })).toBeVisible();
   },
 };
 
-export const NoImageOrLink: Story = {
-  args: { href: undefined, image: undefined },
-  play: async ({ canvas }) => {
-    await expect(canvas.queryByRole("img")).not.toBeInTheDocument();
-    await expect(canvas.queryByRole("link", { name: "Open Chat Collect" })).not.toBeInTheDocument();
+// The featured card takes a full row next to two normal ones.
+export const Grid: Story = {
+  render: (args) => (
+    <>
+      <ProjectCard {...args} title="Featured project" featured />
+      <ProjectCard {...args} title="Second project" />
+      <ProjectCard {...args} title="Third project" />
+    </>
+  ),
+};
+
+export const GridOnTablet: Story = {
+  ...Grid,
+  globals: { viewport: { value: "tablet" } },
+  play: async ({ canvasElement }) => {
+    const grid = canvasElement.querySelector("[data-cells]")!;
+    const [featured, second, third] = [...grid.children].map((el) => el.getBoundingClientRect());
+    // Below this the cards stack, and the checks under it would mean nothing.
+    await expect(grid.clientWidth).toBeGreaterThanOrEqual(640);
+    await expect(featured.width).toBe(grid.clientWidth);
+    await expect(third.top).toBe(second.top);
   },
 };

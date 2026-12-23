@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { ArrowButton } from "./arrow-button";
 
-// Penpot's "Carousel controls": two cells in one 1px outline with a 1px divider. The opaque fill
+// Two cells in one 1px outline with a 1px divider. The opaque fill
 // keeps the arrows readable over any photo. Position is shown by the peek and the disabled
 // arrows; the hidden live region tells screen readers.
 export function CarouselControls({

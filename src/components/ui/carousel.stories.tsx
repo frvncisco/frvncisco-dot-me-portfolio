@@ -18,7 +18,7 @@ const meta = {
         <CarouselContent>
           {[1, 2, 3].map((n) => (
             <CarouselItem key={n}>
-              <div className="flex aspect-square items-center justify-center rounded-[10px] border bg-muted text-h3">
+              <div className="flex aspect-square items-center justify-center rounded-md border bg-muted text-h3">
                 {n}
               </div>
             </CarouselItem>

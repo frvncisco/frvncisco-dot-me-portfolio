@@ -29,7 +29,9 @@ export default function TimelinePage() {
       </dl>
 
       {/* The bio row as built, so this variant only changes what comes after it. */}
-      <AboutBioRow />
+      <div className="border-b">
+        <AboutBioRow />
+      </div>
 
       <section aria-labelledby="log">
         <div className="flex items-end justify-between gap-4 px-5 pt-12 pb-6 md:px-8 md:pt-16">
@@ -65,7 +67,7 @@ export default function TimelinePage() {
           <p className="text-lead text-muted-foreground">
             The next entry is up to you. <span className="text-foreground">Say hello.</span>
           </p>
-          <CellLink href="/contact">Contact</CellLink>
+          <CellLink href="/about#contact">Contact</CellLink>
         </div>
       </section>
     </main>
