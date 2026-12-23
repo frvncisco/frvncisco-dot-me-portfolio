@@ -8,12 +8,11 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 
 | Route                           | Contents                                  | Gated by       |
 | ------------------------------- | ----------------------------------------- | -------------- |
-| `/`                             | Hero (rest being redesigned)              | always on      |
+| `/`                             | Hero                                      | always on      |
 | `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
 | `/dither-lab`                   | Try hero ripple settings                  | `dev` only     |
 | `/about`                        | About, work experience, education, skills | always on      |
 | `/about-lab`                    | About page prototypes (not indexed)       | `dev`, preview |
-| `/contact`                      | Heading only (being designed)             | always on      |
 | `/work`                         | Projects                                  | `FEATURE_WORK` |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
 
@@ -36,6 +35,7 @@ Open <http://localhost:3000>.
 | `pnpm lint`                 | Run ESLint (`pnpm lint:fix` to autofix)                           |
 | `pnpm format`               | Format the repo with Prettier (`pnpm format:check` to check only) |
 | `pnpm typecheck`            | Type-check only                                                   |
+| `pnpm tokens`               | Rebuild the CSS from the design tokens (`pnpm tokens:check` too)  |
 | `pnpm check`                | The whole gate in one command (`check:code` plus `pnpm audit`)    |
 | `pnpm test`                 | Unit tests (Node's built-in runner, pure library code)            |
 | `pnpm storybook`            | Browse components at <http://localhost:6006>                      |
@@ -82,6 +82,10 @@ Until the domain in `DATA.url` is connected, set `SITE_URL` on Vercel Production
 
 On Vercel, `robots.txt` allows crawling only when `VERCEL_ENV` is `production`, so previews get `Disallow: /`. Where `VERCEL_ENV` is unset, any production build allows crawling, including one built locally or on another host; `next dev` disallows it.
 
+## Changing the design
+
+Colors, type, radius and sizes come from Nightframe, the design system. Change the value there, copy its `project/tokens.json` to [`design/nightframe/tokens.json`](./design/nightframe/tokens.json) and run `pnpm tokens`. `src/app/tokens.css` and `src/lib/theme-colors.ts` are generated, so don't edit them.
+
 ## Editing content
 
 - **Site content** (name, hero copy, summary, skills, work, education, projects, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
@@ -94,15 +98,15 @@ On Vercel, `robots.txt` allows crawling only when `VERCEL_ENV` is `production`, 
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
-    about/        About page bio row and photo carousel
+    about/        photo carousel and bio row (About prototypes only)
     nav/          navbar, mobile menu and theme toggle
-    section/      page sections (work, projects)
     ui/           shadcn/ui components
     magicui/      Magic UI components (blur fade, dither)
     mdx/          MDX code blocks and media
   data/resume.tsx single content config
   lib/            feature flags, site URL, post sorting, OG card renderer, About photo list, helpers
 content/          blog posts (MDX)
+design/nightframe/ copy of the design tokens; `pnpm tokens` builds the CSS from it
 .storybook/       Storybook config; stories sit next to their components
 public/           static assets and OG fonts
 ```
