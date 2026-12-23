@@ -57,7 +57,7 @@ const CHANGELOG = [
   { version: "6.0", date: "[Year]", title: "[A milestone]", body: "[One line about it.]" },
   {
     version: "5.0",
-    date: "May 2021",
+    date: DATA.work[0].start,
     title: `Joined ${DATA.work[0].company}`,
     body: `${DATA.work[0].title}, ${DATA.work[0].start} to ${DATA.work[0].end}.`,
   },

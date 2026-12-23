@@ -87,23 +87,25 @@ export const timeline = [
       { tag: "Work", text: "[What you shipped this year.]" },
     ],
   },
-  { year: "2024", entries: [{ tag: "Life", text: "[A move, a milestone, a trip.]" }] },
   {
-    year: "2022",
-    entries: [{ tag: "Work", text: "Left Niche after a year and a half on the frontend." }],
-  },
-  {
-    year: "2021",
+    year: "2024",
     entries: [
-      { tag: "Work", text: "Joined Niche as a Frontend Software Engineer." },
-      { tag: "Work", text: "Full-stack work at Blackhawk Network." },
+      { tag: "Study", text: "Google UX Design Professional Certificate, Coursera." },
+      { tag: "Life", text: "[A move, a milestone, a trip.]" },
     ],
   },
   {
-    year: "[Year]",
+    year: "2021",
+    entries: [{ tag: "Work", text: "Joined Niche as a Frontend Software Engineer." }],
+  },
+  {
+    year: "2019",
     entries: [
-      { tag: "Study", text: "Bachelor's in Computer Science, University of New Hampshire." },
-      { tag: "Study", text: "Google UX Design certificate, Coursera." },
+      {
+        tag: "Study",
+        text: "Bachelor of Science in Computer Science, University of New Hampshire.",
+      },
+      { tag: "Work", text: "Joined Blackhawk Network as a Software Engineer." },
     ],
   },
 ];

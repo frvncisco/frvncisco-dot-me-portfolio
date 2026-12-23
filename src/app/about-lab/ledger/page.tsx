@@ -86,9 +86,7 @@ export default function LedgerPage() {
               </div>
               <div className="flex flex-col gap-2 px-5 pt-3 pb-6 md:px-8 md:py-8">
                 <h3 className="text-h3">{job.title}</h3>
-                <p className="max-w-[640px] text-body text-muted-foreground">
-                  [One line on what you built and who it helped.]
-                </p>
+                <p className="max-w-[640px] text-body text-muted-foreground">{job.description}</p>
               </div>
             </li>
           ))}
