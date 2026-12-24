@@ -70,7 +70,7 @@ export default function CanvasPage() {
               <Eyebrow>Hello</Eyebrow>
               <h1 className="text-display">I&apos;m Francisco.</h1>
               {bio.map((line) => (
-                <p key={line} className="text-lead max-w-[640px] text-muted-foreground">
+                <p key={line} className="max-w-[640px] text-body-lg text-muted-foreground">
                   {line}
                 </p>
               ))}

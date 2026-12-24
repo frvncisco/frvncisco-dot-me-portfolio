@@ -73,7 +73,7 @@ export default function SpecPage() {
         <div className="flex flex-col gap-4 px-5 py-10 md:px-8 md:py-16">
           <Eyebrow>Component · People / Francisco</Eyebrow>
           <h1 className="text-display">About</h1>
-          <p className="text-lead max-w-[640px] text-muted-foreground">{bio[0]}</p>
+          <p className="max-w-[640px] text-body-lg text-muted-foreground">{bio[0]}</p>
         </div>
         <dl className="grid grid-cols-2 gap-px border-t bg-border lg:w-[28rem] lg:grid-cols-1 lg:border-t-0 lg:border-l">
           {STATUS.map(([label, value]) => (
@@ -177,7 +177,7 @@ export default function SpecPage() {
                 />
                 {g.kind}
               </p>
-              <p className="text-lead max-w-[48ch]">{g.text}</p>
+              <p className="max-w-[48ch] text-body-lg">{g.text}</p>
             </li>
           ))}
         </ul>

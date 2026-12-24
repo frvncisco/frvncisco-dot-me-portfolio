@@ -37,7 +37,7 @@ export default function ManifestoPage() {
           </h1>
           <div className="grid max-w-[1100px] gap-6 md:grid-cols-2 md:gap-8">
             {bio.map((line) => (
-              <p key={line} className="text-lead text-muted-foreground">
+              <p key={line} className="text-body-lg text-muted-foreground">
                 {line}
               </p>
             ))}

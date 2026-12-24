@@ -97,7 +97,7 @@ Colors, type, radius and sizes come from Nightframe, the design system. Change t
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
-    about/        About page bio row and photo carousel
+    about/        About page intro, row cards and photos
     nav/          navbar and mobile menu
     ui/           shadcn/ui components
     magicui/      Magic UI components (blur fade)

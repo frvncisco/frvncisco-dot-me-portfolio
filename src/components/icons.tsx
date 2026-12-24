@@ -22,16 +22,6 @@ const PATHS = {
     "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z",
     "M17.5 6.5h.01",
   ],
-  work: [
-    "M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z",
-    "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
-    "M3 12.5h18",
-  ],
-  education: ["M2 9l10-5 10 5-10 5z", "M6 11.5V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5", "M22 9v6"],
-  code: ["M8 6l-6 6 6 6M16 6l6 6-6 6"],
-  grid: ["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
-  pencil: ["M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"],
-  terminal: ["M4 17l6-6-6-6M12 19h8"],
 } satisfies Record<string, string[]>;
 
 export type IconName = keyof typeof PATHS;
@@ -55,22 +45,5 @@ export function Icon({ name, ...props }: { name: IconName } & ComponentProps<"sv
         <path key={d} d={d} />
       ))}
     </svg>
-  );
-}
-
-// The circle beside a history item or a skills row.
-export function IconCircle({ name, logo }: { name: IconName; logo?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted text-foreground sm:size-12"
-    >
-      {logo ? (
-        // eslint-disable-next-line @next/next/no-img-element -- a small local file, already sized
-        <img src={logo} alt="" className="size-full object-cover" />
-      ) : (
-        <Icon name={name} />
-      )}
-    </span>
   );
 }

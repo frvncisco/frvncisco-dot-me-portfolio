@@ -81,7 +81,7 @@ export default function DuskPage() {
         <div data-quiet className="relative flex w-fit flex-col gap-6">
           <Eyebrow className="text-foreground">About · {DATA.location}</Eyebrow>
           <h1 className="max-w-[16ch] text-display">Hi, I&apos;m Francisco.</h1>
-          <p className="text-lead max-w-[640px]">{bio[0]}</p>
+          <p className="max-w-[640px] text-body-lg">{bio[0]}</p>
         </div>
       </div>
 
@@ -93,7 +93,7 @@ export default function DuskPage() {
               rest="Design systems and components that help other engineers build consistent, accessible UI."
             />
           </p>
-          <p className="text-lead max-w-[640px] text-muted-foreground">
+          <p className="max-w-[640px] text-body-lg text-muted-foreground">
             [Personal note: how you&apos;d describe yourself to a friend.]
           </p>
         </div>
@@ -111,7 +111,7 @@ export default function DuskPage() {
               <div aria-hidden className="flex min-h-48 items-center justify-center px-5 py-10">
                 {cell.demo}
               </div>
-              <p className="text-lead px-5 pb-8 md:px-8">
+              <p className="px-5 pb-8 text-body-lg md:px-8">
                 <TwoTone lead={cell.lead} rest={cell.rest} />
               </p>
             </li>

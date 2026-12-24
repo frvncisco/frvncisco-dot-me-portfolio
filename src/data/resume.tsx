@@ -1,13 +1,13 @@
 import type { Project } from "@/components/project-card";
-import type { SkillGroup } from "@/components/skills-list";
+import type { ShapeName } from "@/components/about/row-card";
 
-// A job or a course. Leave out `start` to show only when it finished. Add `logo` (a square image in
-// public/) once it is real.
+type SkillGroup = { shape: ShapeName; label: string; items: readonly string[] };
+// A job or a course. Leave out `start` to show only when it finished.
 type HistoryEntry = {
+  shape: ShapeName;
   start?: string;
   end?: string;
   description?: string;
-  logo?: string;
 };
 type Job = HistoryEntry & { company: string; title: string };
 type Course = HistoryEntry & { school: string; degree: string };
@@ -24,6 +24,8 @@ export const DATA = {
     "I'm a software engineer in Atlanta. I've spent about 7 years building web applications, and these days that mostly means React and TypeScript.",
     "The part I'm most drawn to is the shared layer: design systems and components that help other engineers build consistent, accessible UI.",
   ],
+  // Finishes "Outside of work, I'm:". Text in [brackets] is still to be written.
+  outsideOfWork: ["[something you do]", "[something you’re into]", "[something funny and true]"],
   avatarUrl: "/me.jpeg",
   hero: {
     // Both sentences are one heading. The no-break spaces keep the name whole, "a" off a line's end
@@ -34,14 +36,14 @@ export const DATA = {
   // The button at the top right of every page.
   cta: { label: "Work with me", href: "/about#contact" },
   skills: [
-    { icon: "code", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
-    { icon: "grid", label: "Design systems", items: ["Storybook", "Design tokens", "Radix"] },
+    { shape: "pinwheel", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
+    { shape: "tower", label: "Design systems", items: ["Storybook", "Design tokens", "Radix"] },
     {
-      icon: "terminal",
+      shape: "pipe",
       label: "Backend and tooling",
       items: ["Node.js", "Python", "Docker", "Git", "Vitest", "Playwright"],
     },
-    { icon: "pencil", label: "Design", items: ["Figma", "Penpot"] },
+    { shape: "quarter", label: "Design", items: ["Figma", "Penpot"] },
   ] satisfies SkillGroup[] as SkillGroup[],
   // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
@@ -60,33 +62,41 @@ export const DATA = {
 
   work: [
     {
+      shape: "arch",
       company: "Niche",
       title: "Senior Frontend Software Engineer",
       start: "Mar 2026",
       end: "Aug 2026",
     },
     {
+      shape: "wheel",
       company: "Niche",
       title: "Frontend Software Engineer",
       start: "Nov 2021",
       end: "Mar 2026",
       description:
-        "Built React and TypeScript components for the shared design system, a tracker that guides students through college enrollment, and the form integration behind Direct Admissions.",
+        "Design system components, an enrollment tracker and the form behind Direct Admissions.",
     },
     {
+      shape: "coil",
       company: "Blackhawk Network",
       title: "Software Engineer",
       start: "Mar 2019",
       end: "Nov 2021",
-      description:
-        "Built storefront features in React and Django for branded gift cards, including a card-design carousel and a gift-message composer.",
+      description: "Storefront features for branded gift cards, in React and Django.",
     },
   ] satisfies Job[] as Job[],
   education: [
-    { school: "Coursera", degree: "Google UX Design Professional Certificate", end: "Jul 2024" },
     {
+      shape: "petal",
+      school: "Coursera",
+      degree: "Google UX Design Professional Certificate",
+      end: "Jul 2024",
+    },
+    {
+      shape: "ball",
       school: "University of New Hampshire",
-      degree: "Bachelor of Science in Computer Science",
+      degree: "BS in Computer Science",
       end: "Dec 2019",
     },
   ] satisfies Course[] as Course[],

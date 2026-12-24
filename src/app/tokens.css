@@ -178,6 +178,7 @@
   --section-pad: 96px;
   --strip-height: 8px;
   --row-mark: 64px;
+  --row-mark-sm: 48px;
 }
 
 :root {

@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { AboutBioRow } from "@/components/about/about-bio-row";
-import { CellGrid } from "@/components/cell-grid";
+import { AboutIntro } from "@/components/about/about-intro";
+import { PhotoRow } from "@/components/about/photo-row";
 import { ContentPage } from "@/components/content-page";
-import { HistoryItem } from "@/components/history-item";
-import { PageHeader } from "@/components/page-header";
-import { Section } from "@/components/section";
-import { SkillsList } from "@/components/skills-list";
-import { DATA } from "@/data/resume";
+import { aboutPhotos } from "@/lib/about-photos";
 
 const description = "Background, work experience, education, and skills.";
 
@@ -24,45 +20,11 @@ export const metadata: Metadata = {
   },
 };
 
-const dates = ({ start, end }: { start?: string; end?: string }) =>
-  start ? `${start} – ${end ?? "Now"}` : end;
-
 export default function AboutPage() {
   return (
-    <ContentPage>
-      <PageHeader title="About" texture />
-      <CellGrid>
-        <AboutBioRow />
-        <Section title="Experience">
-          {DATA.work.map((job) => (
-            <HistoryItem
-              key={job.title}
-              icon="work"
-              title={job.title}
-              org={job.company}
-              dates={dates(job)}
-              description={job.description}
-              logo={job.logo}
-            />
-          ))}
-        </Section>
-        <Section title="Education">
-          {DATA.education.map((course) => (
-            <HistoryItem
-              key={course.school}
-              icon="education"
-              title={course.degree}
-              org={course.school}
-              dates={dates(course)}
-              description={course.description}
-              logo={course.logo}
-            />
-          ))}
-        </Section>
-        <Section title="Skills & tools">
-          <SkillsList groups={DATA.skills} />
-        </Section>
-      </CellGrid>
+    <ContentPage lines={false}>
+      <AboutIntro />
+      <PhotoRow photos={aboutPhotos} />
     </ContentPage>
   );
 }

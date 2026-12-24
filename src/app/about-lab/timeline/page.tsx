@@ -1,4 +1,4 @@
-import { AboutBioRow } from "@/components/about/about-bio-row";
+import { AboutIntro } from "@/components/about/about-intro";
 import { facts, intro, timeline } from "../content";
 import { CellLink, Eyebrow, gate, LabBar, labMetadata, TwoTone } from "../parts";
 
@@ -28,9 +28,9 @@ export default function TimelinePage() {
         ))}
       </dl>
 
-      {/* The bio row as built, so this variant only changes what comes after it. */}
+      {/* The intro as built, so this variant only changes what comes after it. */}
       <div className="border-b">
-        <AboutBioRow />
+        <AboutIntro />
       </div>
 
       <section aria-labelledby="log">
@@ -58,7 +58,7 @@ export default function TimelinePage() {
                     <span className="w-16 shrink-0 font-mono text-label text-muted-foreground">
                       {entry.tag}
                     </span>
-                    <span className="text-lead max-w-[640px]">{entry.text}</span>
+                    <span className="max-w-[640px] text-body-lg">{entry.text}</span>
                   </li>
                 ))}
               </ul>
@@ -66,7 +66,7 @@ export default function TimelinePage() {
           ))}
         </ol>
         <div className="flex flex-col items-start gap-6 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-8">
-          <p className="text-lead text-muted-foreground">
+          <p className="text-body-lg text-muted-foreground">
             The next entry is up to you. <span className="text-foreground">Say hello.</span>
           </p>
           <CellLink href="/about#contact">Contact</CellLink>
