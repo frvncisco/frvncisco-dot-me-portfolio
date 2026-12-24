@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="min-h-(--footer-height-mobile) px-4 py-8 md:min-h-(--footer-height) md:px-6 md:py-12">
       <div className="flex flex-wrap items-center justify-between gap-3 md:flex-nowrap md:gap-6">
-        <span className="font-heading text-footer-name italic">{DATA.name}</span>
+        <span className="font-name text-footer-name italic">{DATA.name}</span>
         <nav aria-label="Social links" className="flex gap-1">
           {LINKS.map(({ name, icon, href }) => (
             <a

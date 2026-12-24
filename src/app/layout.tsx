@@ -1,5 +1,4 @@
 import { PageShell } from "@/components/page-shell";
-import { ThemeProvider } from "next-themes";
 import { DATA } from "@/data/resume";
 import { siteUrl } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
@@ -57,21 +56,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       // The font variables must sit on <html>: `@theme inline` in globals.css declares
       // `--font-*: var(--font-geist-*)` on :root, and var() resolves where it is declared.
       className={cn(GeistSans.variable, fraunces.variable, GeistMono.variable)}
     >
       <body className="bg-background font-sans antialiased">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <a
-            href="#content"
-            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-40 focus-visible:rounded-md focus-visible:bg-primary focus-visible:px-4 focus-visible:py-3 focus-visible:text-button-sm focus-visible:text-primary-foreground forced-colors:focus-visible:border"
-          >
-            Skip to content
-          </a>
-          <PageShell>{children}</PageShell>
-        </ThemeProvider>
+        <a
+          href="#content"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-40 focus-visible:rounded-md focus-visible:bg-primary focus-visible:px-4 focus-visible:py-3 focus-visible:text-button-sm focus-visible:text-primary-foreground forced-colors:focus-visible:border"
+        >
+          Skip to content
+        </a>
+        <PageShell>{children}</PageShell>
       </body>
     </html>
   );

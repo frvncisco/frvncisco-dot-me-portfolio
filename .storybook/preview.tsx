@@ -1,4 +1,3 @@
-import { withThemeByClassName } from "@storybook/addon-themes";
 import type { Preview } from "@storybook/nextjs-vite";
 import localFont from "next/font/local";
 import { expect } from "storybook/test";
@@ -56,9 +55,6 @@ const preview: Preview = {
       );
     await expect(small, "touch targets smaller than 44×44px").toEqual([]);
   },
-  // `pnpm test:stories` runs every story once per theme (see vitest.config.mts); otherwise dark.
-  initialGlobals: { theme: process.env.STORY_THEME ?? "dark" },
-  decorators: [withThemeByClassName({ themes: { dark: "dark", light: "" }, defaultTheme: "dark" })],
   parameters: {
     nextjs: { appDirectory: true },
     a11y: {

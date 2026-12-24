@@ -5,9 +5,7 @@ import remarkGfm from "remark-gfm";
 import { z } from "zod";
 
 const shikiOptions: Parameters<typeof rehypeShiki>[0] = {
-  themes: { light: "github-light", dark: "github-dark" },
-  // No default color: globals.css picks --shiki-light or --shiki-dark per theme.
-  defaultColor: false,
+  theme: "github-dark",
   defaultLanguage: "text",
   fallbackLanguage: "text",
   // ```ts title="file.ts" -> data-title on the <pre> (shiki copies meta keys onto it), shown

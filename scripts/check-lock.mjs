@@ -3,6 +3,7 @@
 // destination even if its source pattern matches nothing.
 // Usage: node scripts/check-lock.mjs locked|launched (after building in that state).
 import { spawn } from "node:child_process";
+import { readdirSync } from "node:fs";
 import { createServer } from "node:net";
 
 const mode = process.argv[2];
@@ -25,6 +26,9 @@ const server = spawn(
   ["node_modules/next/dist/bin/next", "start", "-p", `${port}`],
   {
     stdio: "ignore",
+    // The launched build has the page flags off, and /writings reads its flag per request, so a
+    // .env.local must not turn it on here.
+    env: { ...process.env, FEATURE_BLOG: "false", FEATURE_WORK: "false" },
   },
 );
 
@@ -60,6 +64,8 @@ try {
       "/writings",
       "/opengraph-image",
       "/nope",
+      "/fonts/nope",
+      "/robots.txtx",
       "/_next/static/x.js",
     ]) {
       const { res, body } = await get(path);
@@ -103,6 +109,17 @@ try {
     expect(!about.res.headers.get("x-robots-tag"), "responses should not carry X-Robots-Tag");
     expect(robots.includes("Allow: /"), "robots.txt should allow crawling");
     expect(sitemap.includes("<loc>"), "sitemap.xml should list pages");
+    expect(!/\/(work|writings)\b/.test(sitemap), "sitemap.xml should not list hidden pages");
+    const post = `/writings/${readdirSync("content")[0].replace(/\.mdx$/, "")}`;
+    for (const path of [
+      "/work",
+      "/writings",
+      "/writings/opengraph-image",
+      post,
+      `${post}/opengraph-image`,
+    ]) {
+      expect((await get(path)).res.status === 404, `${path} should be hidden`);
+    }
   }
 } catch (error) {
   failures.push(error.message);

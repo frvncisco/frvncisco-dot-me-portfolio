@@ -7,8 +7,7 @@
     <title>Coming soon | Francisco Santana</title>
     <style>
       /* A static file can't read tokens.css, so the tokens it uses are repeated here by hand:
-         colors (dark by default, as on the site), the type scale, the shell and nav sizes, and the
-         hero's ripple colors. `pnpm tokens:check` compares the
+         colors, the type scale, and the shell and nav sizes. `pnpm tokens:check` compares the
          colors with Nightframe; change the rest together with tokens.css. */
       @font-face {
         font-family: Fraunces;
@@ -30,35 +29,19 @@
       }
 
       :root {
-        color-scheme: dark light;
+        color-scheme: dark;
         --background: #121118;
         --foreground: #f4f2f7;
         --muted: #1c1b24;
         --muted-foreground: #aba6b8;
         --border: #45424f;
-        --ripple-1: #4c55a8;
-        --ripple-2: #c6a8ee;
-        --ripple-3: #ef8fba;
-        --ripple-4: #f8bb85;
+        --dusk-indigo: #4c55a8;
+        --dusk-lavender: #c6a8ee;
+        --dusk-rose: #ef8fba;
+        --dusk-amber: #f8bb85;
         --primary: #f4f2f7;
         --primary-foreground: #121118;
         --ring: #c6a8ee;
-      }
-      @media (prefers-color-scheme: light) {
-        :root {
-          --background: #eeebf5;
-          --foreground: #1c1928;
-          --muted: #e3deee;
-          --muted-foreground: #524c63;
-          --border: #b7aecb;
-          --ripple-1: #c2621f;
-          --ripple-2: #b83d78;
-          --ripple-3: #4a55b0;
-          --ripple-4: #6244a8;
-          --primary: #1c1928;
-          --primary-foreground: #eeebf5;
-          --ring: #6244a8;
-        }
       }
 
       * {
@@ -166,27 +149,27 @@
         }
       }
 
-      /* The hero's dither, in CSS: a dot grid in the ripple colors, shown only inside rings that
-         spread out slowly from the bottom right, forever. */
+      /* Ripples in CSS: a dot grid in the dusk colors, shown only inside rings that
+         spread out slowly from the bottom right, then rest. */
       .field {
         --cx: 80%;
         --cy: 70%;
         position: absolute;
         inset: 0;
         z-index: -2;
-        /* One ring per 112px. Across a ring the color follows the hero's ramp, from its faint edge
-           (ripple-1) to its strong core (ripple-4), and both edges fade to nothing, so rings melt
+        /* One ring per 112px. Across a ring the color runs from its faint edge
+           (dusk-indigo) to its strong core (dusk-amber), and both edges fade to nothing, so rings melt
            into the background instead of ending on a line. */
         background: repeating-radial-gradient(
           circle at var(--cx) var(--cy),
           transparent calc(var(--o) + 20px),
-          color-mix(in srgb, var(--ripple-1) 65%, transparent) calc(var(--o) + 32px),
-          var(--ripple-2) calc(var(--o) + 42px),
-          var(--ripple-3) calc(var(--o) + 50px),
-          var(--ripple-4) calc(var(--o) + 56px),
-          var(--ripple-3) calc(var(--o) + 62px),
-          var(--ripple-2) calc(var(--o) + 70px),
-          color-mix(in srgb, var(--ripple-1) 65%, transparent) calc(var(--o) + 80px),
+          color-mix(in srgb, var(--dusk-indigo) 65%, transparent) calc(var(--o) + 32px),
+          var(--dusk-lavender) calc(var(--o) + 42px),
+          var(--dusk-rose) calc(var(--o) + 50px),
+          var(--dusk-amber) calc(var(--o) + 56px),
+          var(--dusk-rose) calc(var(--o) + 62px),
+          var(--dusk-lavender) calc(var(--o) + 70px),
+          color-mix(in srgb, var(--dusk-indigo) 65%, transparent) calc(var(--o) + 80px),
           transparent calc(var(--o) + 92px),
           transparent calc(var(--o) + 132px)
         );
@@ -210,7 +193,7 @@
         mask-composite: intersect;
       }
 
-      /* A soft wash of the ripple colors behind the dots, so the field has color between them. */
+      /* A soft wash of dusk amber behind the dots, so the field has color between them. */
       main::before {
         content: "";
         position: absolute;
@@ -218,12 +201,12 @@
         z-index: -3;
         background: radial-gradient(
           circle at 80% 100%,
-          color-mix(in srgb, var(--ripple-4) 30%, transparent),
+          color-mix(in srgb, var(--dusk-amber) 30%, transparent),
           transparent 55%
         );
       }
 
-      /* Dims the dots behind the words, like HeroShade, but at 80% instead of 62%: the muted
+      /* Dims the dots behind the words. At 80%, because the muted
          subhead needs 4.5:1 against the brightest dot (3.5:1 at 62%). Recheck if it changes. */
       .copy {
         position: relative;
@@ -355,14 +338,14 @@
 
       /* All motion runs only without a reduced-motion preference, like .blur-fade in globals.css:
          the ripple then holds its final frame and the text is simply there. The entrance uses
-         BlurFade's values (400ms, 6px, 6px blur, 40ms steps). The ripple moves one full
-         period (112px) per loop, so the loop is seamless and the still frame is the start. */
+         BlurFade's values (400ms, 6px, 6px blur, 40ms steps). The ripple moves once and
+         rests within 5s (WCAG 2.2.2). */
       @keyframes spread {
         from {
           --o: 0px;
         }
         to {
-          --o: 112px;
+          --o: 40px;
         }
       }
       @keyframes enter {
@@ -374,7 +357,7 @@
       }
       @media (prefers-reduced-motion: no-preference) {
         .field {
-          animation: spread 14s linear infinite;
+          animation: spread 5s ease-out both;
         }
         h1,
         .lede,

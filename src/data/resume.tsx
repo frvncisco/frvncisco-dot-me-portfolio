@@ -16,7 +16,6 @@ type Course = HistoryEntry & { school: string; degree: string };
 // optional fields readable while no entry has them yet.
 export const DATA = {
   name: "Francisco Santana",
-  initials: "FS",
   url: "https://heyfrancisco.sh",
   location: "Atlanta, GA",
   description:
@@ -27,10 +26,13 @@ export const DATA = {
   ],
   avatarUrl: "/me.jpeg",
   hero: {
-    headline:
-      "Hi! I'm Francisco, an Atlanta-based software engineer who builds across the stack and sweats the UI details.",
-    cta: "Get in touch",
+    // Both sentences are one heading. The no-break spaces keep the name whole, "a" off a line's end
+    // and "code" off a line of its own.
+    headline: "I’m Francisco\u00a0Santana, a\u00a0frontend design engineer.",
+    detail: "I take interfaces from first sketch to shipped\u00a0code.",
   },
+  // The button at the top right of every page.
+  cta: { label: "Work with me", href: "/about#contact" },
   skills: [
     { icon: "code", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
     { icon: "grid", label: "Design systems", items: ["Storybook", "Design tokens", "Radix"] },
@@ -41,11 +43,10 @@ export const DATA = {
     },
     { icon: "pencil", label: "Design", items: ["Figma", "Penpot"] },
   ] satisfies SkillGroup[] as SkillGroup[],
+  // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
-    { href: "/", label: "Home", flag: null },
-    { href: "/about", label: "About", flag: null },
     { href: "/work", label: "Work", flag: "work" },
-    { href: "/writings", label: "Writings", flag: "blog" },
+    { href: "/about", label: "About", flag: null },
   ] as const,
   // The holding page (public/coming-soon.html) repeats these by hand.
   contact: {

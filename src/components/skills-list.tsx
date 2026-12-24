@@ -12,7 +12,7 @@ export function SkillsList({ groups }: { groups: readonly SkillGroup[] }) {
         {groups.map(({ icon, label, items }) => (
           <div
             key={label}
-            className="grid items-center gap-3 py-6 sm:grid-cols-[var(--skills-label)_minmax(0,1fr)] sm:gap-6"
+            className="grid items-center gap-3 py-6 sm:grid-cols-[15rem_minmax(0,1fr)] sm:gap-6"
           >
             <dt className="flex items-center gap-4 text-muted-foreground">
               <IconCircle name={icon} />

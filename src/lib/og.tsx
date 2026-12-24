@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { ImageResponse } from "next/og";
 import { DATA } from "@/data/resume";
-import { darkColors } from "@/lib/theme-colors";
+import { themeColors } from "@/lib/theme-colors";
 
 // OG image routes run on the Node.js runtime and read their assets from disk.
 // Fetching them from DATA.url would fail until the production domain is live,
@@ -71,7 +71,7 @@ const styles = {
     width: "100%",
     display: "flex",
     flexDirection: "column",
-    backgroundColor: darkColors.background,
+    backgroundColor: themeColors.background,
     position: "relative",
     padding: "40px",
   },
@@ -80,10 +80,10 @@ const styles = {
     width: "100%",
     display: "flex",
     flexDirection: "column",
-    backgroundColor: darkColors["bg-deep"],
+    backgroundColor: themeColors["bg-deep"],
     position: "relative",
     padding: "40px",
-    border: `1px solid ${darkColors.border}`,
+    border: `1px solid ${themeColors.border}`,
     borderRadius: "8px",
   },
   imageSection: {
@@ -108,7 +108,7 @@ const styles = {
     width: "140px",
     height: "140px",
     borderRadius: "24px",
-    border: `4px solid ${darkColors.border}`,
+    border: `4px solid ${themeColors.border}`,
     objectFit: "cover",
   },
   title: {
@@ -117,7 +117,7 @@ const styles = {
     fontWeight: "400",
     lineHeight: "1.1",
     textAlign: "left",
-    color: darkColors.foreground,
+    color: themeColors.foreground,
     marginBottom: "16px",
     letterSpacing: "-0.02em",
     maxWidth: "900px",
@@ -128,7 +128,7 @@ const styles = {
     lineHeight: "1.5",
     textAlign: "left",
     maxWidth: "800px",
-    color: darkColors["muted-foreground"],
+    color: themeColors["muted-foreground"],
     textWrap: "balance",
   },
   date: {
@@ -136,7 +136,7 @@ const styles = {
     fontWeight: "400",
     lineHeight: "1.5",
     textAlign: "left",
-    color: darkColors["muted-foreground"],
+    color: themeColors["muted-foreground"],
     marginBottom: "32px",
   },
 } as const;

@@ -10,9 +10,8 @@ const isDev = process.env.NODE_ENV === "development";
 const toolbar = isDev || process.env.VERCEL_ENV === "preview";
 const live = toolbar ? " https://vercel.live" : "";
 
-// 'unsafe-inline' scripts: Next.js bootstraps with inline scripts and next-themes injects
-// one to set the theme before paint. Nonces would avoid this, but they force every page
-// to render dynamically. 'unsafe-eval' is only needed by React's dev tooling. Code blocks
+// 'unsafe-inline' scripts: Next.js bootstraps with inline scripts. Nonces would
+// avoid this, but they force every page to render dynamically. 'unsafe-eval' is only needed by React's dev tooling. Code blocks
 // are highlighted at build time, so no WebAssembly runs in the browser.
 // vercel.live (and its Pusher socket) is the Vercel toolbar, which only runs on preview
 // deployments, so only previews and `next dev` allow those hosts. Production and self-hosted builds, where
@@ -91,8 +90,9 @@ const nextConfig = {
     return {
       beforeFiles: [
         {
+          // `$` ends each name, so /robots.txtx and the like are locked too.
           source:
-            "/:path((?!coming-soon\\.html|fonts/|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)",
+            "/:path((?!(?:coming-soon\\.html|favicon\\.ico|robots\\.txt|sitemap\\.xml|fonts/Fraunces-Variable\\.woff2|fonts/Geist-Regular\\.ttf)$).*)",
           destination: "/coming-soon.html",
         },
       ],
