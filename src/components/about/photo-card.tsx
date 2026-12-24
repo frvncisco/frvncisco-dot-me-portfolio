@@ -11,7 +11,7 @@ export function PhotoCard({ className, ...photo }: Photo & { className?: string 
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes="(min-width: 1280px) 400px, 80vw"
+            sizes="(min-width: 500px) 400px, 80vw"
             className="object-cover"
           />
         ) : (

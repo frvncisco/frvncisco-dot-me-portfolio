@@ -19,12 +19,12 @@ export function AboutBioRow() {
           Bio
         </h2>
         {DATA.bio.map((paragraph) => (
-          <p key={paragraph} className="max-w-(--measure) text-lead">
+          <p key={paragraph} className="text-lead max-w-(--measure)">
             {paragraph}
           </p>
         ))}
         {/* Placeholder until the personal note is written; then add it to DATA.bio and drop this. */}
-        <p className="max-w-(--measure) text-lead text-muted-foreground">
+        <p className="text-lead max-w-(--measure) text-muted-foreground">
           [Personal note: how you&apos;d describe yourself to a friend. Hobbies, what you&apos;re
           curious about.]
         </p>

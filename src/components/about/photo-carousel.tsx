@@ -36,20 +36,26 @@ export function PhotoCarousel({ photos, className }: { photos: Photo[]; classNam
   const [api, setApi] = useState<CarouselApi>();
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
-  const [status, setStatus] = useState(describe([0], photos.length));
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     if (!api) return;
+    // Silent until someone moves the photos, so nothing is read out on load.
+    let moved = false;
     const update = () => {
       setCanPrev(api.canScrollPrev());
       setCanNext(api.canScrollNext());
       const shown = api.slidesInView();
-      if (shown.length) setStatus(describe(shown, photos.length));
+      if (moved && shown.length) setStatus(describe(shown, photos.length));
+    };
+    const onSelect = () => {
+      moved = true;
+      update();
     };
     update();
-    api.on("select", update).on("reInit", update).on("slidesInView", update);
+    api.on("select", onSelect).on("reInit", update).on("slidesInView", update);
     return () => {
-      api.off("select", update).off("reInit", update).off("slidesInView", update);
+      api.off("select", onSelect).off("reInit", update).off("slidesInView", update);
     };
   }, [api, photos.length]);
 
@@ -58,7 +64,7 @@ export function PhotoCarousel({ photos, className }: { photos: Photo[]; classNam
   if (photos.length === 1) {
     return (
       <div className={cn("px-5 pt-8 pb-6 md:px-8", className)}>
-        <PhotoCard {...photos[0]} className="w-full" />
+        <PhotoCard {...photos[0]} className="w-full max-w-[400px]" />
       </div>
     );
   }

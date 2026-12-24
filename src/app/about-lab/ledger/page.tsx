@@ -43,7 +43,7 @@ export default function LedgerPage() {
           </h1>
         </div>
         <div className="flex flex-col justify-end gap-8 border-t px-5 py-12 md:px-8 lg:border-t-0">
-          <p className="max-w-[640px] text-lead text-muted-foreground">{bio[0]}</p>
+          <p className="text-lead max-w-[640px] text-muted-foreground">{bio[0]}</p>
           <div className="flex flex-wrap gap-3">
             <CellLink solid href="/about#contact">
               Get in touch
@@ -55,7 +55,7 @@ export default function LedgerPage() {
 
       <section aria-label="Bio and photos" className="flex flex-col border-b xl:flex-row">
         <div className="flex flex-1 flex-col gap-10 px-5 py-8 md:px-8 xl:py-12">
-          <p className="max-w-[640px] text-lead">{bio[1]}</p>
+          <p className="text-lead max-w-[640px]">{bio[1]}</p>
           <div className="max-w-[640px]">
             <Eyebrow className="mb-3">Off the clock</Eyebrow>
             <ul className="border-b">

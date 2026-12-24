@@ -28,7 +28,7 @@ export function ArrowButton({
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onClick}
       className={cn(
-        "relative flex size-11 items-center justify-center text-foreground transition-colors duration-150 ease-out hover:bg-foreground/10 focus-visible:-outline-offset-2 aria-disabled:pointer-events-none aria-disabled:text-border md:size-10 md:after:absolute md:after:inset-x-0 md:after:-inset-y-0.5",
+        "relative flex size-11 items-center justify-center text-foreground transition-colors duration-150 ease-out hover:bg-foreground/10 focus-visible:-outline-offset-2 aria-disabled:pointer-events-none aria-disabled:text-border md:size-10 md:after:absolute md:after:inset-x-0 md:after:-inset-y-0.5 forced-colors:aria-disabled:text-[GrayText]",
         className,
       )}
     >

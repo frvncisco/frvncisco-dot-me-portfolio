@@ -26,7 +26,9 @@ export const StepsThrough: Story = {
   play: async ({ canvas, userEvent }) => {
     const next = canvas.getByRole("button", { name: "Next photo" });
     // The live region is the only position text; there is no visible counter.
-    await expect(canvas.getByText("Photo 1 of 3")).toBeInTheDocument();
+    // It stays empty until someone moves the photos, so nothing is read out on load.
+    await waitFor(() => expect(next).not.toHaveAttribute("aria-disabled"));
+    await expect(canvas.queryByText(/^Photos? \d/)).toBeNull();
     await userEvent.click(next);
     await waitFor(() => expect(canvas.getByText("Photo 2 of 3")).toBeInTheDocument());
     await userEvent.click(next);

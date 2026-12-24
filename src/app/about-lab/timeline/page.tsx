@@ -44,8 +44,10 @@ export default function TimelinePage() {
           {timeline.map((year) => (
             <li key={year.year} className="grid border-b md:grid-cols-[12rem_1fr]">
               <div className="px-5 pt-6 md:border-r md:px-8 md:py-8">
-                {/* Stays in view while its entries scroll past, below the 73px sticky header. */}
-                <h3 className="font-heading text-h2 md:sticky md:top-[97px]">{year.year}</h3>
+                {/* Stays in view while its entries scroll past, below the sticky nav. */}
+                <h3 className="font-heading text-h2 md:sticky md:top-(--nav-offset)">
+                  {year.year}
+                </h3>
               </div>
               <ul className="flex flex-col px-5 pt-2 pb-6 md:px-8 md:py-8">
                 {year.entries.map((entry) => (
@@ -56,7 +58,7 @@ export default function TimelinePage() {
                     <span className="w-16 shrink-0 font-mono text-label text-muted-foreground">
                       {entry.tag}
                     </span>
-                    <span className="max-w-[640px] text-lead">{entry.text}</span>
+                    <span className="text-lead max-w-[640px]">{entry.text}</span>
                   </li>
                 ))}
               </ul>

@@ -22,7 +22,7 @@ export function CarouselControls({
   return (
     <div className={cn("flex border bg-background", className)}>
       <ArrowButton direction="previous" disabled={!canPrev} onClick={onPrev} />
-      <span aria-hidden className="w-px bg-border" />
+      <span aria-hidden className="w-px bg-border forced-colors:bg-[CanvasText]" />
       <ArrowButton direction="next" disabled={!canNext} onClick={onNext} />
       <p aria-live="polite" aria-atomic className="sr-only">
         {status}
