@@ -104,7 +104,8 @@ export const DATA = {
       url: "https://www.niche.com/",
       title: "Senior Frontend Software Engineer",
       end: "2026",
-      description: "Connecting students and schools, from first message to enrollment",
+      description:
+        "Connecting students and schools from first message to enrollment, with upfront college offers and clear next steps",
     },
     {
       logo: "/logos/niche.svg",
