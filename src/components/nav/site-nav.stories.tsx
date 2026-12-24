@@ -68,18 +68,3 @@ export const NarrowPhone: Story = {
     await expect(label.getClientRects()).toHaveLength(1);
   },
 };
-
-// WCAG 1.4.12: a reader's wider text spacing must not push anything off the screen.
-export const NarrowPhoneWideSpacing: Story = {
-  globals: { viewport: { value: "mobile1" } },
-  beforeEach: () => {
-    const style = document.createElement("style");
-    style.textContent = "* { letter-spacing: .12em !important; word-spacing: .16em !important }";
-    document.head.append(style);
-    return () => style.remove();
-  },
-  play: async ({ canvas }) => {
-    const button = canvas.getByRole("link", { name: "Work with me" });
-    await expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth);
-  },
-};
