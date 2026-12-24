@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CellGrid } from "@/components/cell-grid";
 import { ContentPage } from "@/components/content-page";
 import { HistoryItem } from "@/components/history-item";
@@ -6,11 +7,22 @@ import { Section } from "@/components/section";
 import { SkillsList } from "@/components/skills-list";
 import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
-import { pageMetadata } from "@/lib/page-metadata";
 
 const description = "Background, work experience, education, and skills.";
 
-export const metadata = pageMetadata("About", description, "/about");
+export const metadata: Metadata = {
+  title: "About",
+  description,
+  openGraph: {
+    title: "About",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About",
+    description,
+  },
+};
 
 const dates = ({ start, end }: { start?: string; end?: string }) =>
   start && `${start} – ${end ?? "Now"}`;
