@@ -3,10 +3,11 @@ import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/componen
 import { DATA } from "@/data/resume";
 import { RowCard } from "./row-card";
 
-const { email, social } = DATA.contact;
-// Only the email shows its label, so that it stands out.
+const { email, resume, social } = DATA.contact;
+// The first two show their labels, so that they stand out.
 const LINKS = [
   { label: "Email", icon: "email", href: `mailto:${email}`, showLabel: true },
+  { label: "Resume", icon: "resume", href: resume, showLabel: true },
   { label: "LinkedIn", icon: "linkedin", href: social.LinkedIn, showLabel: false },
   { label: "GitHub", icon: "github", href: social.GitHub, showLabel: false },
   { label: "Instagram", icon: "instagram", href: social.Instagram, showLabel: false },
@@ -77,9 +78,13 @@ export function AboutIntro() {
             ))}
           </ul>
         </div>
+        {/* On a phone the labelled links share the first row, and the icons take the second. */}
         <ul id="contact" className="mt-2 flex flex-wrap gap-2">
           {LINKS.map(({ label, icon, href, showLabel }) => (
-            <li key={label}>
+            <li
+              key={label}
+              className={showLabel ? "max-sm:basis-[calc(50%-var(--spacing))]" : undefined}
+            >
               <a
                 href={href}
                 aria-label={showLabel ? undefined : label}
