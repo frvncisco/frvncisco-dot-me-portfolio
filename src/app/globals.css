@@ -56,7 +56,7 @@
 }
 
 /* The frosted strip behind the nav row, as wide as the window, for what scrolls underneath. It has the
-   page's color, so it can't be seen until something does. Its lower edge fades out. */
+   page's color, so it can't be seen until something does. It goes on below the bar, then fades out. */
 @utility nav-frost {
   &::before {
     position: absolute;
@@ -64,7 +64,7 @@
     z-index: -1;
     height: var(--nav-offset);
     background: color-mix(in srgb, var(--background) 70%, transparent);
-    mask-image: linear-gradient(black calc(100% - var(--nav-gap)), transparent);
+    mask-image: linear-gradient(black calc(100% - var(--nav-fade)), transparent);
     backdrop-filter: blur(14px);
     content: "";
     @media (prefers-reduced-transparency: reduce),
@@ -125,13 +125,16 @@
   --nav-gap: --spacing(3);
   /* From the top of the window to the bar's lower edge. */
   --nav-height-now: var(--nav-height-mobile);
-  /* The same plus the gap below the bar: what a jump target must clear. */
-  --nav-offset: calc(var(--nav-height-now) + var(--nav-gap));
+  /* The soft lower edge of the strip behind the bar, which starts after the gap below it. */
+  --nav-fade: --spacing(6);
+  /* To the end of that edge: what a jump target must clear. */
+  --nav-offset: calc(var(--nav-height-now) + var(--nav-gap) + var(--nav-fade));
 }
 
 @media (min-width: 48rem) {
   :root {
     --nav-gap: --spacing(4);
+    --nav-fade: --spacing(8);
     --nav-height-now: var(--nav-height);
   }
 }
