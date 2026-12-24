@@ -123,7 +123,8 @@ export const DATA = {
       title: "Software Engineer",
       start: "2019",
       end: "2021",
-      description: "Making gifting easy and personal, with physical and digital gift cards",
+      description:
+        "Making gifting easy and personal for shoppers, with physical and digital gift cards from the brands they love",
     },
   ] satisfies Job[] as Job[],
   // Newest first, certificates included.
