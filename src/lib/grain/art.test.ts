@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LOOP, PICTURES, quietMask } from "./art.ts";
+import { LOOP, navMask, PICTURES, quietMask } from "./art.ts";
 
 const box = { width: 1200, height: 700 };
 const points = Array.from({ length: 200 }, (_, i) => [(i * 97) % 1200, (i * 61) % 700]);
@@ -30,4 +30,10 @@ test("the band mask dims the words: sideways on a wide screen, downward on a pho
   const phone = quietMask("band", { width: 390, height: 300 }, { right: 370, top: 170 });
   assert.ok(phone(200, 200) < 0.15);
   assert.equal(phone(200, 20), 1);
+});
+
+test("the nav mask dims the nav's text and ends soon after it", () => {
+  const mask = navMask(73);
+  assert.ok(mask(0, 36) < 0.2);
+  assert.equal(mask(0, 160), 1);
 });

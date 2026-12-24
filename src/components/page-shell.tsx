@@ -2,12 +2,13 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { SiteNav } from "@/components/nav/site-nav";
 
 // The frame every page sits in: a column between two side lines, under a sticky nav. Home carries
-// `data-full`, which drops the column and the lines so its hero runs edge to edge.
+// `data-full`: the column, the lines and the nav's bar go, so its hero runs edge to edge and behind
+// the nav. There the nav scrolls away with the hero, so text never passes under it.
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
     // A container, so a page header's art can be as wide as the window without its scrollbar.
-    <div className="@container flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b bg-background page-inset">
+    <div className="group/shell @container flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-30 border-b bg-background page-inset group-has-data-full/shell:relative group-has-data-full/shell:-mb-(--nav-offset) group-has-data-full/shell:border-transparent group-has-data-full/shell:bg-transparent">
         {/* Inside the header: a wrapper around it would break `sticky`. */}
         <BlurFade>
           <SiteNav />

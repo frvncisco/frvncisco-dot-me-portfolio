@@ -1,6 +1,7 @@
 import {
   LOOP,
   PICTURES,
+  navMask,
   quietMask,
   type Center,
   type PictureName,
@@ -17,6 +18,8 @@ export type GrainOptions = {
   quiet: Quiet;
   /** Runs on its own, unless the visitor asked for less motion. */
   moving: boolean;
+  /** Height in CSS pixels of a nav lying over the top of the picture, or 0. */
+  navHeight: number;
   ramp: (shade: number) => Rgb;
 };
 
@@ -185,7 +188,9 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   function startPicture() {
     const box = { width: width / density, height: height / density };
     const shade = picture.shadeAt(time, box, options.center);
-    mask = quietMask(options.quiet, box, words);
+    const behindWords = quietMask(options.quiet, box, words);
+    const behindNav = navMask(options.navHeight);
+    mask = options.navHeight ? (x, y) => behindWords(x, y) * behindNav(x, y) : behindWords;
     shadeAt = (x, y) => shade(x / density, y / density) * mask(x / density, y / density);
     rowAt = [-1, -1, -1];
     row = 0;

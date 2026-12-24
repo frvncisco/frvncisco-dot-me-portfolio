@@ -31,7 +31,7 @@ export function SiteNav() {
           <li key={item.href}>
             <NavLink
               href={item.href}
-              className="flex min-h-(--control-touch) items-center rounded-md px-4 text-body text-muted-foreground transition-colors hover:text-foreground focus-visible:-outline-offset-2 aria-[current=page]:text-foreground motion-reduce:transition-none forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:underline-offset-4"
+              className="flex min-h-(--control-touch) items-center rounded-md px-4 text-body text-muted-foreground transition-colors group-has-data-full/shell:text-foreground hover:text-foreground focus-visible:-outline-offset-2 aria-[current=page]:text-foreground motion-reduce:transition-none forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:underline-offset-4"
             >
               {item.label}
             </NavLink>

@@ -22,6 +22,8 @@ type GrainArtProps = {
   /** How the picture dims behind the words, which are the sibling marked `data-quiet`. */
   quiet: Quiet;
   moving?: boolean;
+  /** The site's nav lies over the top of the picture, which dims there. */
+  underNav?: boolean;
   className?: string;
 };
 
@@ -34,6 +36,7 @@ export function GrainArt({
   phoneCenter = center,
   quiet,
   moving = false,
+  underNav = false,
   className,
 }: GrainArtProps) {
   const host = useRef<HTMLDivElement>(null);
@@ -51,6 +54,7 @@ export function GrainArt({
         picture,
         quiet,
         moving,
+        navHeight: underNav ? (document.querySelector("header")?.offsetHeight ?? 0) : 0,
         center: phone.matches ? [phoneX, phoneY] : [x, y],
         ramp: RAMP,
       });
@@ -61,7 +65,7 @@ export function GrainArt({
       phone.removeEventListener("change", mount);
       stop();
     };
-  }, [picture, quiet, moving, x, y, phoneX, phoneY]);
+  }, [picture, quiet, moving, underNav, x, y, phoneX, phoneY]);
 
   return (
     <div
