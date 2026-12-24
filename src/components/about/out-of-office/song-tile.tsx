@@ -11,7 +11,8 @@ import { Tile, TileCaption } from "./tile";
 const { title, line, href, cover, coverAlt, links } = OUT_OF_OFFICE.song;
 
 // The record slides out of its sleeve on hover. A press keeps it out and turning, and plays Apple's
-// 30-second preview, streamed from Apple, whose terms ask for its badge beside it. Without a `previewUrl` it only turns.
+// 30-second preview, streamed from Apple. Its terms ask for its badge and credit beside a
+// preview, so those take the place of the title while it plays. Without a `previewUrl` it only turns.
 export function SongTile({ previewUrl }: { previewUrl: string | null }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [isOn, setIsOn] = useState(false);
@@ -26,6 +27,7 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
     setIsOn(!isOn);
   }
 
+  const isPlaying = isOn && previewUrl !== null;
   const slide =
     "transition-transform duration-(--duration-slow) ease-spring motion-reduce:transition-none";
   return (
@@ -33,7 +35,7 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
       {previewUrl && (
         <audio ref={audio} src={previewUrl} preload="none" onEnded={() => setIsOn(false)} />
       )}
-      <div className="absolute inset-x-4 top-4 bottom-37 flex scale-90 items-center justify-center @max-[21rem]:bottom-44 @max-[21rem]:scale-76">
+      <div className="absolute inset-x-4 top-4 bottom-26 flex items-center justify-center @max-[21rem]:scale-86">
         <button
           type="button"
           aria-pressed={isOn}
@@ -76,19 +78,28 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
         </button>
       </div>
       <TileCaption
-        title={title}
-        line={isOn && previewUrl ? "Preview courtesy of iTunes" : line}
+        title={
+          isPlaying ? (
+            <OutLink
+              href={href}
+              aria-label={`Listen to ${title} on Apple Music`}
+              className="mb-1 flex h-(--control-touch) w-fit items-center rounded-md"
+            >
+              {/* Apple's own file: don't restyle it. */}
+              <Image src="/apple-music-badge.svg" alt="" width={141} height={41} unoptimized />
+            </OutLink>
+          ) : (
+            <OutLink
+              href={href}
+              className="rounded-sm py-2 underline decoration-1 underline-offset-4"
+            >
+              {title}
+            </OutLink>
+          )
+        }
+        line={isPlaying ? "Preview courtesy of iTunes" : line}
         links={links}
-      >
-        <OutLink
-          href={href}
-          aria-label="Listen on Apple Music"
-          className="mt-3 flex h-(--control-touch) w-fit items-center rounded-md"
-        >
-          {/* Apple's own file: don't restyle it. */}
-          <Image src="/apple-music-badge.svg" alt="" width={141} height={41} unoptimized />
-        </OutLink>
-      </TileCaption>
+      />
     </Tile>
   );
 }
