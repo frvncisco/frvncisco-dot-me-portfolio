@@ -3,6 +3,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Icon } from "@/components/icons";
+import { OutLink } from "@/components/out-link";
 import { DATA } from "@/data/resume";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -124,13 +125,13 @@ export function MobileMenu({
             <ul className="flex flex-wrap gap-2 pt-4">
               {CONTACT.map(({ name, icon, href }) => (
                 <li key={name}>
-                  <a
+                  <OutLink
                     href={href}
                     className="flex min-h-(--control-touch) items-center gap-2 rounded-md bg-muted px-3 text-button-sm transition-colors hover:bg-surface-2 focus-visible:-outline-offset-2 motion-reduce:transition-none forced-colors:border"
                   >
                     <Icon name={icon} className="text-muted-foreground" />
                     {name}
-                  </a>
+                  </OutLink>
                 </li>
               ))}
             </ul>

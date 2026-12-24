@@ -39,10 +39,9 @@ export const Linked: Story = {
     description: "[Certificate]",
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "[School]" })).toHaveAttribute(
-      "href",
-      "https://example.com/",
-    );
+    const link = canvas.getByRole("link", { name: "[School] (opens in a new tab)" });
+    await expect(link).toHaveAttribute("href", "https://example.com/");
+    await expect(link).toHaveAttribute("target", "_blank");
   },
 };
 

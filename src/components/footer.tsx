@@ -1,4 +1,5 @@
 import { Icon } from "@/components/icons";
+import { OutLink } from "@/components/out-link";
 import { DATA } from "@/data/resume";
 
 const LINKS = [
@@ -14,7 +15,7 @@ export function Footer() {
         <span className="font-name text-footer-name italic">{DATA.name}</span>
         <nav aria-label="Social links" className="flex gap-1">
           {LINKS.map(({ name, icon, href }) => (
-            <a
+            <OutLink
               key={name}
               href={href}
               aria-label={name}
@@ -22,7 +23,7 @@ export function Footer() {
               className="flex size-(--control-touch) items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <Icon name={icon} />
-            </a>
+            </OutLink>
           ))}
         </nav>
       </div>

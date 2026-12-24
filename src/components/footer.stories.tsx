@@ -12,9 +12,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    for (const name of ["Email", "GitHub", "LinkedIn"]) {
-      const link = canvas.getByRole("link", { name });
-      await expect(link.getAttribute("href")).toMatch(/^(https:\/\/|mailto:)./);
+    const email = canvas.getByRole("link", { name: "Email" });
+    await expect(email.getAttribute("href")).toMatch(/^mailto:./);
+    await expect(email).not.toHaveAttribute("target");
+    for (const name of ["GitHub", "LinkedIn"]) {
+      const link = canvas.getByRole("link", { name: `${name} (opens in a new tab)` });
+      await expect(link.getAttribute("href")).toMatch(/^https:\/\/./);
+      await expect(link).toHaveAttribute("target", "_blank");
     }
   },
 };

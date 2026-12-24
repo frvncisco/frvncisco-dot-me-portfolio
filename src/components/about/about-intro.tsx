@@ -1,4 +1,5 @@
 import { Icon } from "@/components/icons";
+import { OutLink } from "@/components/out-link";
 import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/components/ui/tabs";
 import { DATA } from "@/data/resume";
 import { RowCard } from "./row-card";
@@ -85,7 +86,7 @@ export function AboutIntro() {
               key={label}
               className={showLabel ? "max-[359px]:basis-[calc(50%-var(--spacing))]" : undefined}
             >
-              <a
+              <OutLink
                 href={href}
                 aria-label={showLabel ? undefined : label}
                 title={showLabel ? undefined : label}
@@ -93,7 +94,7 @@ export function AboutIntro() {
               >
                 <Icon name={icon} />
                 {showLabel && label}
-              </a>
+              </OutLink>
             </li>
           ))}
         </ul>

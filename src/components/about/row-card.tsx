@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { OutLink } from "@/components/out-link";
 import { cn } from "@/lib/utils";
 
 // Stills of Nightframe's grain shapes, in public/shapes.
@@ -17,7 +18,7 @@ export type Mark = {
 type RowCardProps = Mark & {
   /** The company, school, group or tool. */
   title: string;
-  /** Where the title leads. */
+  /** Where the title leads, in a new tab. */
   href?: string;
   /** The job there, after a slash. */
   role?: string;
@@ -64,13 +65,13 @@ export function RowCard({
             {href ? (
               // Underlined like the nav's links. The padding makes it easy to tap and moves nothing.
               // Not draggable, because that would get in the way of dragging a list that moves.
-              <a
+              <OutLink
                 href={href}
                 draggable={false}
-                className="relative -mx-1 px-1 py-3.5 font-medium text-foreground underline decoration-foreground/45 decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-foreground motion-reduce:transition-none"
+                className="-mx-1 px-1 py-3.5 font-medium text-foreground underline decoration-foreground/45 decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-foreground motion-reduce:transition-none"
               >
                 {title}
-              </a>
+              </OutLink>
             ) : (
               <span className="font-medium text-foreground">{title}</span>
             )}

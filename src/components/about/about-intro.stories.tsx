@@ -15,8 +15,11 @@ export const Desktop: Story = {
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole("heading", { level: 1, name: "About Francisco" })).toBeVisible();
     // Email and Resume show their labels, the others only an icon.
-    for (const name of ["Email", "Resume", "LinkedIn", "GitHub"]) {
-      await expect(canvas.getByRole("link", { name })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Email" })).toBeVisible();
+    for (const name of ["Resume", "LinkedIn", "GitHub"]) {
+      await expect(
+        canvas.getByRole("link", { name: `${name} (opens in a new tab)` }),
+      ).toBeVisible();
     }
     // Experience is open first.
     await expect(canvas.getByText("Blackhawk Network")).toBeVisible();
