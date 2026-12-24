@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { cn } from "@/lib/utils";
+
 // Stills of Nightframe's grain shapes, in public/shapes.
 export type ShapeName =
   "arch" | "ball" | "coil" | "petal" | "pinwheel" | "pipe" | "quarter" | "tower" | "wheel";
@@ -8,7 +10,7 @@ export type ShapeName =
 export type Mark = {
   /** Decoration only. Give each card in a list a different one. */
   shape?: ShapeName;
-  /** A square picture in /public, at least 96px, or an SVG with its own margin. */
+  /** A square picture in /public, at least 96px, or an SVG. Its own background fills the square. */
   logo?: string;
 };
 
@@ -26,7 +28,12 @@ type RowCardProps = Mark & {
 export function RowCard({ shape = "ball", logo, title, role, dates, description }: RowCardProps) {
   return (
     <div className="flex items-start gap-4 rounded-lg bg-muted p-4 transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border">
-      <div className="flex size-(--row-mark-sm) shrink-0 items-center justify-center overflow-hidden rounded-md border bg-surface-2">
+      <div
+        className={cn(
+          "flex size-(--row-mark-sm) shrink-0 items-center justify-center overflow-hidden rounded-md",
+          !logo && "border bg-surface-2",
+        )}
+      >
         {logo ? (
           <Image
             src={logo}

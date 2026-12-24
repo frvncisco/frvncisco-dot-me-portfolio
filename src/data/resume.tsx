@@ -55,8 +55,8 @@ export const DATA = {
     },
     { shape: "pipe", label: "Backend", items: ["Node.js", "Python", "PostgreSQL"] },
   ] satisfies SkillGroup[] as SkillGroup[],
-  // Logos are square SVGs with their own margin, from the CC0 sets github.com/gilbarbara/logos and
-  // (Ghostty) github.com/simple-icons/simple-icons.
+  // Logos fill their square like an app icon: the mark on its brand color. The marks come from the
+  // CC0 sets github.com/gilbarbara/logos and github.com/simple-icons/simple-icons.
   tools: [
     { logo: "/logos/figma.svg", name: "Figma", use: "Design" },
     { logo: "/logos/penpot.svg", name: "Penpot", use: "Design" },
@@ -88,13 +88,13 @@ export const DATA = {
 
   work: [
     {
-      logo: "/logos/niche.png",
+      logo: "/logos/niche.webp",
       company: "Niche",
       title: "Senior Frontend Software Engineer",
       end: "2026",
     },
     {
-      logo: "/logos/niche.png",
+      logo: "/logos/niche.webp",
       company: "Niche",
       title: "Frontend Software Engineer",
       start: "2021",
@@ -103,7 +103,7 @@ export const DATA = {
         "Design system components, an enrollment tracker and the form behind Direct Admissions",
     },
     {
-      logo: "/logos/blackhawk-network.png",
+      logo: "/logos/blackhawk-network.webp",
       company: "Blackhawk Network",
       title: "Software Engineer",
       start: "2019",
@@ -132,7 +132,7 @@ export const DATA = {
       end: "2024",
     },
     {
-      logo: "/logos/unh.png",
+      logo: "/logos/unh.webp",
       school: "University of New Hampshire",
       degree: "BS in Computer Science",
       end: "2019",
