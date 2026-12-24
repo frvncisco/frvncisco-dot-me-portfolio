@@ -26,7 +26,7 @@ export function Spacer() {
   return (
     <div
       aria-hidden="true"
-      className="h-(--spacer-band) shrink-0 border-y [[data-cells]+&]:border-t-0"
+      className="h-32 shrink-0 border-y bg-background [[data-cells]+&]:border-t-0"
     />
   );
 }

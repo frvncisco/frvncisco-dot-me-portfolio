@@ -7,13 +7,14 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [
+        "statement",
+        "intro",
         "display",
         "h1",
         "h2",
         "h3",
         "h4",
         "menu",
-        "lead",
         "body-lg",
         "body",
         "small",

@@ -8,7 +8,7 @@ const flagsOn = Object.fromEntries(
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.tsx"],
-  addons: ["@storybook/addon-a11y", "@storybook/addon-themes", "@storybook/addon-vitest"],
+  addons: ["@storybook/addon-a11y", "@storybook/addon-vitest"],
   framework: "@storybook/nextjs-vite",
   staticDirs: ["../public"],
   core: { disableTelemetry: true },

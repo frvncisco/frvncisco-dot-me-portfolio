@@ -6,7 +6,8 @@ const COLORED =
   "bg|text|border(?:-[trblxyse])?|divide|outline|ring|ring-offset|inset-ring|shadow|inset-shadow|drop-shadow|accent|caret|decoration|placeholder|fill|stroke|from|via|to";
 
 const COLOR = "a raw color: use a color token";
-const RADIUS = "a radius Nightframe doesn't have: use rounded-sm, rounded-md or rounded-full";
+const RADIUS =
+  "a radius Nightframe doesn't have: use rounded-sm, rounded-md, rounded-lg or rounded-full";
 const RULES = [
   [/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b(?![-\w])/gi, COLOR],
   [/(?<![-\w])(?:rgb|hsl|hwb|lab|lch|oklab|oklch)a?\(/gi, COLOR],
@@ -16,7 +17,7 @@ const RULES = [
     "a raw type size: use the type scale (text-body, text-small, ...)",
   ],
   [/(?<![-\w])text-\[[\d.]+(?:px|rem|em)\]/g, "a typed-in type size: use the type scale"],
-  [/(?<![-\w])rounded(?:-[trblse]{1,2})?-(?:xs|lg|xl|[2-9]xl)(?![-\w])/g, RADIUS],
+  [/(?<![-\w])rounded(?:-[trblse]{1,2})?-(?:xs|xl|[2-9]xl)(?![-\w])/g, RADIUS],
   [/(?<![-\w])rounded(?:-[trblse]{1,2})?-\[[\d.]+(?:px|rem|em|%)\]/g, RADIUS],
 ];
 

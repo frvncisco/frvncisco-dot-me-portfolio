@@ -16,7 +16,6 @@ type Course = HistoryEntry & { school: string; degree: string };
 // optional fields readable while no entry has them yet.
 export const DATA = {
   name: "Francisco Santana",
-  initials: "FS",
   url: "https://heyfrancisco.sh",
   location: "Atlanta, GA",
   description:
@@ -27,9 +26,10 @@ export const DATA = {
   ],
   avatarUrl: "/me.jpeg",
   hero: {
-    headline:
-      "Hi! I'm Francisco, an Atlanta-based software engineer who builds across the stack and sweats the UI details.",
-    cta: "Get in touch",
+    // The no-break space keeps the last line from being a single word.
+    headline: "I design and build interfaces, from first sketch to shipped\u00a0code.",
+    subtitle: "I’m Francisco, an Atlanta-based frontend engineer.",
+    cta: "Work with me",
   },
   skills: [
     { icon: "code", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
@@ -43,9 +43,8 @@ export const DATA = {
   ] satisfies SkillGroup[] as SkillGroup[],
   navbar: [
     { href: "/", label: "Home", flag: null },
-    { href: "/about", label: "About", flag: null },
     { href: "/work", label: "Work", flag: "work" },
-    { href: "/writings", label: "Writings", flag: "blog" },
+    { href: "/about", label: "About", flag: null },
   ] as const,
   // The holding page (public/coming-soon.html) repeats these by hand.
   contact: {

@@ -8,57 +8,42 @@
 @source not "../../.agents";
 @source not "../../.claude";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* Colors, type scale, radius, easing and sizes are generated from Nightframe into tokens.css. This
    file holds only what a token can't say. */
 
 @theme inline {
   --font-heading: var(--font-fraunces);
-  /* Optical size is pinned at 14; the browser would otherwise follow font size. Nightframe does not
-     set it, so its own previews show large headings slightly narrower. */
-  --font-heading--font-variation-settings: "opsz" 14, "SOFT" 0, "WONK" 0;
+  /* Titles keep the large-size cut of Fraunces at every size; the browser would otherwise follow the
+     font size. */
+  --font-heading--font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0;
+  /* The name in the nav and footer is small, so there the cut does follow the font size. */
+  --font-name: var(--font-fraunces);
+  --font-name--font-variation-settings: "SOFT" 0, "WONK" 0;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@theme {
-  /* The theme toggle's moon. */
-  --animate-rock: rock 600ms ease-in-out;
-  @keyframes rock {
-    25% {
-      rotate: -15deg;
-    }
-    50% {
-      rotate: 12deg;
-    }
-    75% {
-      rotate: -8deg;
-    }
+/* Lines text up with the page column's text, on an element as wide as the window. */
+@utility page-inset {
+  padding-inline: --spacing(5);
+  @media (width >= 48rem) {
+    padding-inline: calc(
+      max(var(--rail-inset-lg), (100% - var(--content-wide)) / 2) + --spacing(8) + var(--line-width)
+    );
   }
 }
 
-/* The theme toggle cross-fades the whole page. It's a color change, not movement, so it stays under
-   reduced motion. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 400ms;
-  animation-timing-function: ease;
-}
-
-.theme-switching *,
-.theme-switching *::before,
-.theme-switching *::after {
-  transition: none !important;
+/* A part of the page box that sits on top of a page header's art, side lines included. */
+@utility over-art {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    calc(-1 * var(--line-width)) 0 0 var(--border),
+    var(--line-width) 0 0 var(--border);
 }
 
 @utility text-label {
   text-transform: uppercase;
-}
-
-/* Nightframe's diagonal lines, for the space either side of the page column. */
-@utility hatched {
-  background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 6px);
 }
 
 :root {
@@ -109,30 +94,17 @@
     overflow-wrap: break-word;
   }
 
-  /* Shiki dual theme support */
-  .shiki,
-  .shiki span {
-    color: var(--shiki-light);
-    background-color: transparent;
-  }
-
-  .dark .shiki,
-  .dark .shiki span {
-    color: var(--shiki-dark);
-    background-color: transparent;
-  }
-
   .prose pre {
     @apply bg-transparent! font-mono! leading-relaxed;
   }
 
   .prose code {
-    @apply m-0! mx-1! rounded-md! border bg-muted/60 px-1.5 py-0.5 font-mono text-meta! text-foreground/90! dark:bg-muted/40;
+    @apply m-0! mx-1! rounded-md! border bg-muted/40 px-1.5 py-0.5 font-mono text-meta! text-foreground/90!;
   }
 
   /* Code inside a <pre> is a block: the highlighter styles it, not the inline-code chip above. */
   .prose pre code {
-    @apply mx-0! rounded-none! border-0 bg-transparent p-0 dark:bg-transparent;
+    @apply mx-0! rounded-none! border-0 bg-transparent p-0;
   }
 
   .prose code::before,

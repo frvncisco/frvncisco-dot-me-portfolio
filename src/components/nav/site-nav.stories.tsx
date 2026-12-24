@@ -22,9 +22,9 @@ export const Desktop: Story = {
   // The links show from md up, so a narrow Storybook canvas would hide them.
   globals: { viewport: { value: "desktop" } },
   play: async ({ canvas }) => {
-    // The flagged pages are on in .storybook/main.ts.
+    // Flagged pages are on in .storybook/main.ts.
     await expect(canvas.getByRole("link", { name: "Work" })).toBeVisible();
-    await expect(canvas.getByRole("link", { name: "Writings" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Francisco Santana, home" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "About" })).toHaveAttribute(
       "aria-current",
       "page",

@@ -145,7 +145,7 @@ export default async function Blog({
               }}
             />
           </div>
-          <article className="prose font-sans leading-relaxed text-pretty text-muted-foreground dark:prose-invert">
+          <article className="prose font-sans leading-relaxed text-pretty text-muted-foreground prose-invert">
             <MDXContent code={post.mdx} components={mdxComponents} />
           </article>
 

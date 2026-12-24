@@ -17,6 +17,11 @@ const PATHS = {
     "M2 9h4v12H2z",
     "M6 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0z",
   ],
+  instagram: [
+    "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z",
+    "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z",
+    "M17.5 6.5h.01",
+  ],
   work: [
     "M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z",
     "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
@@ -58,7 +63,7 @@ export function IconCircle({ name, logo }: { name: IconName; logo?: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-(--icon-circle-sm) shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted text-foreground sm:size-(--icon-circle)"
+      className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted text-foreground sm:size-12"
     >
       {logo ? (
         // eslint-disable-next-line @next/next/no-img-element -- a small local file, already sized
