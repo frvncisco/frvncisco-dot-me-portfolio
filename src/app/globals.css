@@ -55,6 +55,48 @@
   }
 }
 
+/* The frosted strip behind the nav row, as wide as the window, for what scrolls underneath. It has the
+   page's color, so it can't be seen until something does. Its lower edge fades out. */
+@utility nav-frost {
+  &::before {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: var(--nav-offset);
+    background: color-mix(in srgb, var(--background) 70%, transparent);
+    mask-image: linear-gradient(black calc(100% - var(--nav-gap)), transparent);
+    backdrop-filter: blur(14px);
+    content: "";
+    @media (prefers-reduced-transparency: reduce),
+      (prefers-contrast: more),
+      (forced-colors: active) {
+      background: var(--background);
+    }
+  }
+}
+
+/* For a page whose art starts behind the nav: no strip until the page scrolls. Browsers without
+   scroll timelines never show it there. */
+@utility nav-frost-on-scroll {
+  &::before {
+    opacity: 0;
+    @supports (animation-timeline: scroll()) {
+      animation: nav-frost-in linear both;
+      animation-timeline: scroll();
+      animation-range: 0 --spacing(12);
+    }
+  }
+}
+
+@keyframes nav-frost-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Lines text up with the page column's text, on an element as wide as the window. */
 @utility page-inset {
   padding-inline: --spacing(5);
