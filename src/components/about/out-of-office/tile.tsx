@@ -41,6 +41,8 @@ type TileCaptionProps = {
   /** Fades it out and takes its links away. */
   isHidden?: boolean;
   className?: string;
+  /** Goes under the words. */
+  children?: ReactNode;
 };
 
 // The words of a tile, which let presses through to what's behind them, and its icon links.
@@ -53,6 +55,7 @@ export function TileCaption({
   isLive = false,
   isHidden = false,
   className,
+  children,
 }: TileCaptionProps) {
   return (
     <div
@@ -77,6 +80,7 @@ export function TileCaption({
           {title}
         </h3>
         {line && <p className="text-small text-balance text-muted-foreground">{line}</p>}
+        {children}
       </div>
       {links.length > 0 && (
         <div className="flex shrink-0 gap-2">
