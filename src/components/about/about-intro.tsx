@@ -1,14 +1,15 @@
+import { Icon } from "@/components/icons";
 import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/components/ui/tabs";
 import { DATA } from "@/data/resume";
 import { RowCard } from "./row-card";
 
 const { email, social } = DATA.contact;
 const LINKS = [
-  { label: "Email", href: `mailto:${email}` },
-  { label: "LinkedIn", href: social.LinkedIn },
-  { label: "GitHub", href: social.GitHub },
-  { label: "Instagram", href: social.Instagram },
-];
+  { label: "Email", icon: "email", href: `mailto:${email}` },
+  { label: "LinkedIn", icon: "linkedin", href: social.LinkedIn },
+  { label: "GitHub", icon: "github", href: social.GitHub },
+  { label: "Instagram", icon: "instagram", href: social.Instagram },
+] as const;
 
 const dates = ({ start, end }: { start?: string; end?: string }) =>
   start ? `${start} – ${end ?? "Now"}` : end;
@@ -76,13 +77,15 @@ export function AboutIntro() {
           </ul>
         </div>
         <ul id="contact" className="mt-2 flex flex-wrap gap-2">
-          {LINKS.map(({ label, href }) => (
+          {LINKS.map(({ label, icon, href }) => (
             <li key={label}>
               <a
                 href={href}
-                className="flex min-h-(--control-touch) items-center rounded-md bg-muted px-3 text-button-sm transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border"
+                aria-label={label}
+                title={label}
+                className="flex size-(--control-touch) items-center justify-center rounded-md bg-muted transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border"
               >
-                {label}
+                <Icon name={icon} />
               </a>
             </li>
           ))}

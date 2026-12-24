@@ -14,6 +14,10 @@ export const Desktop: Story = {
   globals: { viewport: { value: "desktop" } },
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole("heading", { level: 1, name: "About Francisco" })).toBeVisible();
+    // The links show only an icon.
+    for (const name of ["Email", "LinkedIn", "GitHub", "Instagram"]) {
+      await expect(canvas.getByRole("link", { name })).toBeVisible();
+    }
     // Experience is open first.
     await expect(canvas.getByText("Blackhawk Network")).toBeVisible();
     await userEvent.click(canvas.getByRole("tab", { name: "Education" }));
