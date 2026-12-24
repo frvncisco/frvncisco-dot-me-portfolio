@@ -150,7 +150,7 @@
       }
 
       /* Ripples in CSS: a dot grid in the dusk colors, shown only inside rings that
-         spread out slowly from the bottom right, forever. */
+         spread out slowly from the bottom right, then rest. */
       .field {
         --cx: 80%;
         --cy: 70%;
@@ -338,14 +338,14 @@
 
       /* All motion runs only without a reduced-motion preference, like .blur-fade in globals.css:
          the ripple then holds its final frame and the text is simply there. The entrance uses
-         BlurFade's values (400ms, 6px, 6px blur, 40ms steps). The ripple moves one full
-         period (112px) per loop, so the loop is seamless and the still frame is the start. */
+         BlurFade's values (400ms, 6px, 6px blur, 40ms steps). The ripple moves once and
+         rests within 5s (WCAG 2.2.2). */
       @keyframes spread {
         from {
           --o: 0px;
         }
         to {
-          --o: 112px;
+          --o: 40px;
         }
       }
       @keyframes enter {
@@ -357,7 +357,7 @@
       }
       @media (prefers-reduced-motion: no-preference) {
         .field {
-          animation: spread 14s linear infinite;
+          animation: spread 5s ease-out both;
         }
         h1,
         .lede,
