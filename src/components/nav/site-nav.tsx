@@ -1,52 +1,50 @@
+import BlurFade from "@/components/magicui/blur-fade";
+import { Logo } from "@/components/logo";
 import { DATA } from "@/data/resume";
 import { FEATURE_FLAGS } from "@/lib/flags";
-import { cn } from "@/lib/utils";
-import { navCell, navIconCell } from "./cell";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
-import { ThemeToggle } from "./theme-toggle";
+import { NavRow } from "./nav-row";
 
 // A server component, because the feature flags can only be read on the server.
 export function SiteNav() {
   const items = DATA.navbar
     .filter((item) => item.flag === null || FEATURE_FLAGS[item.flag])
     .map(({ href, label }) => ({ href, label }));
-  // The bar has no Home link; the logo does that job.
-  const links = items.filter((item) => item.href !== "/");
 
   const logo = (
     <NavLink
       href="/"
-      // Starts with the visible initials, so voice control can match it (WCAG 2.5.3).
-      aria-label={`${DATA.initials}, ${DATA.name}, home`}
-      className={cn(navCell, "w-(--nav-bar) shrink-0 font-heading text-wordmark md:w-(--nav-cell)")}
+      aria-label={`${DATA.name}, home`}
+      // Pulled out by the space around the logo, so it starts on the page's text edge.
+      className="-ml-2 flex size-(--control-touch) shrink-0 items-center justify-center rounded-md focus-visible:-outline-offset-2"
     >
-      {DATA.initials}
+      <Logo />
     </NavLink>
   );
 
   return (
-    <nav aria-label="Main" className="flex h-(--nav-bar) bg-muted">
-      {logo}
-      <div className="flex-1 border-l md:min-w-10" />
-      <ThemeToggle className={navIconCell} />
-      {/* The links shrink when four of them don't fit (768 to about 850px). */}
-      <ul className="hidden min-w-0 md:flex">
-        {links.map((item) => (
-          <li key={item.href} className="flex w-(--nav-link) min-w-0 border-l">
-            <NavLink
-              href={item.href}
-              className={cn(
-                navCell,
-                "w-full font-mono text-label aria-[current=page]:shadow-[inset_0_-3px_0_var(--ring)] forced-colors:aria-[current=page]:border-b-3 forced-colors:aria-[current=page]:border-[Highlight]",
-              )}
-            >
-              {item.label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-      <MobileMenu logo={logo} items={items} />
-    </nav>
+    <NavRow>
+      <nav aria-label="Main" className="nav-bar">
+        {/* Inside the bar: on or around it, the fade would switch off the bar's own blur. */}
+        <BlurFade className="flex h-full items-center justify-between gap-4">
+          {logo}
+          {/* Pulled in and out by the links' own padding, so the gaps are measured between words. */}
+          <ul className="-mr-3 -ml-2 hidden gap-1 md:flex">
+            {items.map((item) => (
+              <li key={item.href}>
+                <NavLink
+                  href={item.href}
+                  className="flex min-h-(--control-touch) items-center rounded-md px-3 text-body underline decoration-foreground/45 decoration-1 underline-offset-6 transition-[text-decoration-color] hover:decoration-foreground focus-visible:-outline-offset-2 aria-[current=page]:decoration-ring aria-[current=page]:decoration-2 motion-reduce:transition-none forced-colors:aria-[current=page]:decoration-3"
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <MobileMenu logo={logo} items={items} />
+        </BlurFade>
+      </nav>
+    </NavRow>
   );
 }

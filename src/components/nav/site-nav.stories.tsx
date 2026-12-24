@@ -5,10 +5,11 @@ import { SiteNav } from "./site-nav";
 const meta = {
   component: SiteNav,
   parameters: { layout: "fullscreen", nextjs: { navigation: { pathname: "/about" } } },
-  // The page's <header>, which the mobile menu looks for when handing back focus.
+  // The page's <header>, which the mobile menu looks for when handing back focus. Padded as in
+  // PageShell, so the row has the same room as on the site.
   decorators: [
     (Story) => (
-      <header>
+      <header className="px-3 py-(--nav-gap) md:px-(--rail-inset-lg)">
         <Story />
       </header>
     ),
@@ -22,9 +23,14 @@ export const Desktop: Story = {
   // The links show from md up, so a narrow Storybook canvas would hide them.
   globals: { viewport: { value: "desktop" } },
   play: async ({ canvas }) => {
-    // The flagged pages are on in .storybook/main.ts.
-    await expect(canvas.getByRole("link", { name: "Work" })).toBeVisible();
-    await expect(canvas.getByRole("link", { name: "Writings" })).toBeVisible();
+    // Flagged pages are on in .storybook/main.ts.
+    // The bar fades in from invisible, unless the viewer asks for reduced motion.
+    await waitFor(() => expect(canvas.getByRole("link", { name: "Work" })).toBeVisible());
+    await expect(canvas.getByRole("link", { name: "Francisco Santana, home" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Work with me" })).toHaveAttribute(
+      "href",
+      "/about#contact",
+    );
     await expect(canvas.getByRole("link", { name: "About" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -50,5 +56,16 @@ export const MobileMenu: Story = {
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await expect(trigger).toHaveFocus();
+  },
+};
+
+// The narrowest phone the site supports: 320px, where the button has no room to spare.
+export const NarrowPhone: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  play: async ({ canvas }) => {
+    const label = document.createRange();
+    label.selectNodeContents(canvas.getByRole("link", { name: "Work with me" }).firstChild!);
+    // One box per line of text.
+    await expect(label.getClientRects()).toHaveLength(1);
   },
 };

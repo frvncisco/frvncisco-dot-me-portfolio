@@ -34,7 +34,7 @@ export const VARIANTS = [
   {
     slug: "dusk",
     name: "Dusk",
-    thesis: "Picks up the home page's dither, then shows the craft in cells.",
+    thesis: "Picks up the home page's art, then shows the craft in cells.",
   },
 ] as const;
 
@@ -116,7 +116,7 @@ export function DuskGlow({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_20%_120%,color-mix(in_srgb,var(--dither)_40%,transparent),transparent),radial-gradient(50%_80%_at_85%_125%,color-mix(in_srgb,var(--dusk-amber)_35%,transparent),transparent)] opacity-80",
+        "pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_20%_120%,color-mix(in_srgb,var(--dusk-lavender)_40%,transparent),transparent),radial-gradient(50%_80%_at_85%_125%,color-mix(in_srgb,var(--dusk-amber)_35%,transparent),transparent)] opacity-80",
         className,
       )}
     />

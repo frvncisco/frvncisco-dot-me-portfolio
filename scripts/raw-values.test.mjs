@@ -19,18 +19,18 @@ test("finds colors in every form", () => {
 });
 
 test("finds type sizes and radii outside the scale", () => {
-  const source = '"text-sm md:text-[13px] rounded-lg rounded-t-[10px]"';
+  const source = '"text-sm md:text-[13px] rounded-xl rounded-t-[10px]"';
   assert.deepEqual(values(source).sort(), [
-    "rounded-lg",
     "rounded-t-[10px]",
+    "rounded-xl",
     "text-[13px]",
     "text-sm",
   ]);
 });
 
 test("leaves tokens alone", () => {
-  const source = `"bg-background text-muted-foreground text-body rounded-md rounded-full bg-dusk-rose
-    text-ripple-1 color-mix(in_srgb,var(--background)_62%,transparent) href=#content"`;
+  const source = `"bg-background text-muted-foreground text-body rounded-md rounded-lg rounded-full
+    bg-dusk-rose text-dusk-amber color-mix(in_srgb,var(--background)_62%,transparent) href=#content"`;
   assert.deepEqual(values(source), []);
 });
 

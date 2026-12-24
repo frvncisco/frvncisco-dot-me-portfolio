@@ -25,7 +25,7 @@ const COLOR_NAMES = {
   focus: "ring",
 };
 
-// Type styles, without the `nf-` prefix. nf-nav-label is nf-overline under another name.
+// Type styles, without the `nf-` prefix.
 const TYPE_NAMES = {
   "display-xl": "display",
   "body-sm": "small",
@@ -33,44 +33,42 @@ const TYPE_NAMES = {
   label: "button-sm",
   overline: "label",
 };
-const SAME_STYLE = { "nav-label": "overline" };
 
-// Nightframe styles whose mobile size has a token under a longer or shorter name.
+// Nightframe styles whose mobile tracking has a token under a longer or shorter name.
 const TRACKING = { "display-xl": "tracking-display-mobile" };
 
 const tokens = JSON.parse(readFileSync(SOURCE, "utf8"));
 const list = (family) => tokens[family].tokens;
 const layout = Object.fromEntries(list("layout").map((t) => [t.name, t.value]));
 const colorName = (name) => COLOR_NAMES[name] ?? name;
-const inTheme = (value, theme) => (typeof value === "string" ? value : value[theme]);
+// The site is dark only. A plain string is the same in every theme.
+const dark = (value) => (typeof value === "string" ? value : value.dark);
 const cssValue = (value) => value.replace(/^\{(.+)\}$/, (_, name) => `var(--${colorName(name)})`);
 
-const resolveHex = (name, theme) => {
-  const value = inTheme(list("color").find((t) => t.name === name).value, theme);
-  const alias = /^\{(.+)\}$/.exec(value);
-  return alias ? resolveHex(alias[1], theme) : value;
+const resolveHex = (name) => {
+  const token = list("color").find((t) => t.name === name);
+  if (!token) return undefined;
+  const alias = /^\{(.+)\}$/.exec(dark(token.value));
+  return alias ? resolveHex(alias[1]) : dark(token.value);
 };
 
 function typeScale() {
   const styles = tokens.type.groups.flatMap((group) => group.styles);
   const byName = Object.fromEntries(styles.map((s) => [s.name.replace(/^nf-/, ""), s]));
   const base = [];
+  const tablet = [];
   const desktop = [];
   for (const [name, style] of Object.entries(byName)) {
-    const twin = SAME_STYLE[name];
-    if (twin) {
-      for (const key of ["fontSize", "lineHeight", "fontWeight", "letterSpacing"]) {
-        if (style[key] !== byName[twin][key]) {
-          throw new Error(`nf-${name} no longer matches nf-${twin}: give it its own utility`);
-        }
-      }
-      continue;
-    }
     const token = `--text-${TYPE_NAMES[name] ?? name}`;
     const mobile = {
       "": layout[`size-${name}-mobile`],
       "--line-height": layout[`leading-${name}-mobile`],
       "--letter-spacing": layout[TRACKING[name]],
+    };
+    // The largest styles have a size of their own from md to lg.
+    const middle = {
+      "": layout[`size-${name}-md`],
+      "--line-height": layout[`leading-${name}-md`],
     };
     const full = {
       "": style.fontSize,
@@ -80,10 +78,13 @@ function typeScale() {
     };
     for (const [part, value] of Object.entries(full)) {
       base.push(`${token}${part}: ${mobile[part] ?? value};`);
-      if (mobile[part]) desktop.push(`${token}${part}: ${value};`);
+      if (middle[part]) {
+        tablet.push(`${token}${part}: ${middle[part]};`);
+        desktop.push(`${token}${part}: ${value};`);
+      } else if (mobile[part]) tablet.push(`${token}${part}: ${value};`);
     }
   }
-  return { base, desktop };
+  return { base, tablet, desktop };
 }
 
 function buildCss() {
@@ -94,8 +95,7 @@ function buildCss() {
     if (value !== `${step * 4}px`) throw new Error(`${name} is ${value}, not ${step * 4}px`);
   }
 
-  const theme = (id) =>
-    list("color").map((t) => `--${colorName(t.name)}: ${cssValue(inTheme(t.value, id))};`);
+  const colors = list("color").map((t) => `--${colorName(t.name)}: ${cssValue(dark(t.value))};`);
   const type = typeScale();
   // Sizes and line heights already live in the type scale above.
   const sizes = list("layout").filter((t) => !/^(size|leading|tracking)-/.test(t.name));
@@ -109,7 +109,7 @@ function buildCss() {
     .join("\n")}
 }
 
-/* Mobile values; the md ones are below. Not \`inline\`, so the utilities read these variables at
+/* Mobile values; the md and lg ones are below. Not \`inline\`, so the utilities read these variables at
    runtime and the override takes effect. A --text-* token can't carry a family, so pair it with
    font-heading or font-mono. */
 @theme {
@@ -129,6 +129,12 @@ function buildCss() {
 
 @media (min-width: 48rem) {
   :root {
+    ${type.tablet.join("\n")}
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
     ${type.desktop.join("\n")}
   }
 }
@@ -138,35 +144,22 @@ function buildCss() {
 }
 
 :root {
-  color-scheme: light;
-  ${theme("light").join("\n")}
-}
-
-.dark {
   color-scheme: dark;
-  ${theme("dark").join("\n")}
+  ${colors.join("\n")}
 }
 `;
 }
 
 function buildColors() {
-  const dark = Object.fromEntries(
-    list("color").map((t) => [colorName(t.name), resolveHex(t.name, "dark")]),
-  );
+  const hex = Object.fromEntries(list("color").map((t) => [colorName(t.name), resolveHex(t.name)]));
   return `// Generated by scripts/tokens.mjs from ${SOURCE}. Don't edit.
-// For places that can't read CSS variables, such as the social images.
-export const darkColors = ${JSON.stringify(dark)} as const;
+// For places that can't read CSS variables, such as the social images and the grain art.
+export const themeColors = ${JSON.stringify(hex)} as const;
 `;
 }
 
 // Vendored code, and the prototypes, which production never serves.
-const EXEMPT = [
-  "src/components/magicui/",
-  "src/app/about-lab/",
-  "src/app/dither-lab/",
-  CSS,
-  COLORS_TS,
-];
+const EXEMPT = ["src/components/magicui/", "src/app/about-lab/", CSS, COLORS_TS];
 function rawValues() {
   const found = [];
   for (const entry of readdirSync("src", { recursive: true, withFileTypes: true })) {
@@ -180,21 +173,16 @@ function rawValues() {
   return found;
 }
 
-// The holding page is a static file, so it repeats some colors by hand. Dark first, then light.
+// The holding page is a static file, so it repeats some colors by hand.
 function holdingPageColors() {
   const html = readFileSync("public/coming-soon.html", "utf8");
   const nightframeName = (name) =>
     Object.keys(COLOR_NAMES).find((key) => COLOR_NAMES[key] === name) ?? name;
-  const seen = {};
   const found = [];
   for (const [, name, hex] of html.matchAll(/--([\w-]+): (#[0-9a-f]{6});/gi)) {
-    const theme = seen[name] ? "light" : "dark";
-    seen[name] = true;
-    const expected = resolveHex(nightframeName(name), theme);
+    const expected = resolveHex(nightframeName(name));
     if (hex.toLowerCase() !== expected) {
-      found.push(
-        `public/coming-soon.html --${name} (${theme}) is ${hex}, Nightframe has ${expected}`,
-      );
+      found.push(`public/coming-soon.html --${name} is ${hex}, Nightframe has ${expected}`);
     }
   }
   return found;

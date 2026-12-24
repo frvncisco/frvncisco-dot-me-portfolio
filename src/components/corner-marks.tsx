@@ -9,7 +9,7 @@ export function CornerMarks() {
     <span
       key={position}
       aria-hidden="true"
-      className={`pointer-events-none absolute z-1 size-(--corner-mark) border bg-background ${position}`}
+      className={`pointer-events-none absolute z-1 size-[9px] border bg-background ${position}`}
     />
   ));
 }

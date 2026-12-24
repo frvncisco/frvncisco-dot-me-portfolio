@@ -1,6 +1,5 @@
 import { PhotoCarousel } from "@/components/about/photo-carousel";
-import { HeroDither } from "@/components/hero-dither";
-import { HeroShade } from "@/components/hero-shade";
+import { HeroArt } from "@/components/hero-art";
 import { DATA } from "@/data/resume";
 import type { Photo } from "@/lib/about-photos";
 import { bio } from "../content";
@@ -26,7 +25,7 @@ const SWATCHES = [
   "bg-muted-foreground",
   "bg-border",
   "bg-muted",
-  "bg-dither",
+  "bg-dusk-lavender",
   "bg-dusk-indigo",
   "bg-dusk-rose",
   "bg-dusk-amber",
@@ -59,7 +58,7 @@ const CRAFT = [
   },
   {
     lead: "Tokens over hex codes.",
-    rest: "Every color on this site comes from one small set, in both themes.",
+    rest: "Every color on this site comes from one small set.",
     demo: (
       <span className="flex">
         {SWATCHES.map((swatch) => (
@@ -76,15 +75,13 @@ export default function DuskPage() {
     <main>
       <LabBar current="dusk" />
 
-      {/* The home page's hero, carried over. HeroShade keeps the words at 6.5:1 or better over the
-          brightest dusk color, so everything on the dither is foreground. */}
+      {/* The home page's art. It dims behind the block marked data-quiet, so all words go in there. */}
       <div className="relative isolate flex min-h-[70svh] flex-col justify-end border-b px-5 pb-10 md:px-8">
-        <HeroDither />
-        <div className="relative flex flex-col gap-6">
-          <HeroShade />
+        <HeroArt />
+        <div data-quiet className="relative flex w-fit flex-col gap-6">
           <Eyebrow className="text-foreground">About · {DATA.location}</Eyebrow>
           <h1 className="max-w-[16ch] text-display">Hi, I&apos;m Francisco.</h1>
-          <p className="max-w-[640px] text-lead">{bio[0]}</p>
+          <p className="text-lead max-w-[640px]">{bio[0]}</p>
         </div>
       </div>
 
@@ -96,7 +93,7 @@ export default function DuskPage() {
               rest="Design systems and components that help other engineers build consistent, accessible UI."
             />
           </p>
-          <p className="max-w-[640px] text-lead text-muted-foreground">
+          <p className="text-lead max-w-[640px] text-muted-foreground">
             [Personal note: how you&apos;d describe yourself to a friend.]
           </p>
         </div>
@@ -114,7 +111,7 @@ export default function DuskPage() {
               <div aria-hidden className="flex min-h-48 items-center justify-center px-5 py-10">
                 {cell.demo}
               </div>
-              <p className="px-5 pb-8 text-lead md:px-8">
+              <p className="text-lead px-5 pb-8 md:px-8">
                 <TwoTone lead={cell.lead} rest={cell.rest} />
               </p>
             </li>

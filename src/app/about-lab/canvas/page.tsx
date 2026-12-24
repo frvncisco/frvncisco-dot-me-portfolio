@@ -70,7 +70,7 @@ export default function CanvasPage() {
               <Eyebrow>Hello</Eyebrow>
               <h1 className="text-display">I&apos;m Francisco.</h1>
               {bio.map((line) => (
-                <p key={line} className="max-w-[640px] text-lead text-muted-foreground">
+                <p key={line} className="text-lead max-w-[640px] text-muted-foreground">
                   {line}
                 </p>
               ))}
@@ -101,7 +101,7 @@ export default function CanvasPage() {
                   aria-hidden
                   className="flex size-7 shrink-0 items-center justify-center bg-foreground font-mono text-meta text-background"
                 >
-                  {DATA.initials}
+                  FS
                 </span>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function CanvasPage() {
       {/* Layers panel beside the content, as in a design tool. */}
       <div className="lg:grid lg:grid-cols-[18rem_1fr]">
         <nav aria-label="Layers" className="border-b lg:border-r lg:border-b-0">
-          <div className="lg:sticky lg:top-[73px]">
+          <div className="lg:sticky lg:top-(--nav-offset)">
             <Eyebrow className="px-5 pt-6 pb-3 md:px-8">Layers</Eyebrow>
             <ul className="pb-4 font-mono text-label">
               {LAYERS.map((layer) => (
