@@ -88,6 +88,15 @@ export const DATA = {
     },
   },
 
+  // The empty slot on top of the jobs, while Francisco is looking. Set to null to take it away.
+  nextJob: {
+    shape: "pinwheel",
+    company: "Your company",
+    title: "Frontend Design Engineer",
+    when: "Next",
+    description: "This spot is open, and so is my inbox",
+  } as (Mark & Record<"company" | "title" | "when" | "description", string>) | null,
+
   work: [
     {
       logo: "/logos/niche.svg",

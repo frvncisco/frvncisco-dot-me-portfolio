@@ -25,6 +25,8 @@ type RowCardProps = Mark & {
   dates?: string;
   /** One line under the title. */
   description?: string;
+  /** An empty slot, for a job that is still to come: a dashed outline, and the shape turns on hover. */
+  isOpen?: boolean;
 };
 
 // One job, course, group of skills or tool, all in one type size. Goes inside Tabs.
@@ -36,13 +38,23 @@ export function RowCard({
   role,
   dates,
   description,
+  isOpen = false,
 }: RowCardProps) {
   return (
-    <div className="flex items-start gap-4 rounded-lg bg-muted p-4 transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border">
+    <div
+      className={cn(
+        "group/card flex items-start gap-4 rounded-lg p-4 transition-colors motion-reduce:transition-none forced-colors:border",
+        // The outline sits inside the box, so an open card is as big as the others.
+        isOpen
+          ? "outline-1 -outline-offset-1 outline-muted-foreground/60 outline-dashed hover:bg-muted"
+          : "bg-muted hover:bg-surface-2",
+      )}
+    >
       <div
         className={cn(
           "flex size-(--row-mark-sm) shrink-0 items-center justify-center overflow-hidden rounded-md",
           !logo && "border bg-surface-2",
+          isOpen && "border-dashed border-muted-foreground/60 bg-transparent",
         )}
       >
         {logo ? (
@@ -56,7 +68,17 @@ export function RowCard({
           />
         ) : (
           // Unoptimized: it is already small, and grain doesn't survive being compressed again.
-          <Image src={`/shapes/${shape}.webp`} alt="" width={32} height={32} unoptimized />
+          <Image
+            src={`/shapes/${shape}.webp`}
+            alt=""
+            width={32}
+            height={32}
+            unoptimized
+            className={cn(
+              isOpen &&
+                "transition-transform duration-700 ease-out group-hover/card:rotate-180 motion-reduce:transition-none motion-reduce:group-hover/card:rotate-0",
+            )}
+          />
         )}
       </div>
       <div className="flex min-h-(--row-mark-sm) min-w-0 flex-1 flex-col justify-center gap-0.5 text-small text-muted-foreground">

@@ -45,6 +45,16 @@ export const Linked: Story = {
   },
 };
 
+export const Open: Story = {
+  args: { shape: "pinwheel", href: "mailto:name@example.com", dates: "Next", isOpen: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "[Company]" })).toHaveAttribute(
+      "href",
+      "mailto:name@example.com",
+    );
+  },
+};
+
 export const Skills: Story = {
   args: {
     shape: "tower",

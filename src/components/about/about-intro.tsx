@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/componen
 import { DATA } from "@/data/resume";
 import { RowCard } from "./row-card";
 
+const { nextJob } = DATA;
 const { email, resume, social } = DATA.contact;
 // The first two show their labels, so that they stand out.
 const LINKS = [
@@ -20,15 +21,30 @@ const dates = ({ start, end }: { start?: string; end?: string }) =>
 const TABS = [
   {
     name: "Experience",
-    rows: DATA.work.map((job) => ({
-      shape: job.shape,
-      logo: job.logo,
-      title: job.company,
-      href: job.url,
-      role: job.title,
-      dates: dates(job),
-      description: job.description,
-    })),
+    rows: [
+      ...(nextJob
+        ? [
+            {
+              isOpen: true,
+              shape: nextJob.shape,
+              title: nextJob.company,
+              href: `mailto:${email}`,
+              role: nextJob.title,
+              dates: nextJob.when,
+              description: nextJob.description,
+            },
+          ]
+        : []),
+      ...DATA.work.map((job) => ({
+        shape: job.shape,
+        logo: job.logo,
+        title: job.company,
+        href: job.url,
+        role: job.title,
+        dates: dates(job),
+        description: job.description,
+      })),
+    ],
   },
   {
     name: "Education",
