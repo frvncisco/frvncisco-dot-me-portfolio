@@ -14,7 +14,7 @@ export const Desktop: Story = {
   globals: { viewport: { value: "desktop" } },
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole("heading", { level: 1, name: "About Francisco" })).toBeVisible();
-    // The links show only an icon.
+    // All but the email show only an icon.
     for (const name of ["Email", "LinkedIn", "GitHub", "Instagram"]) {
       await expect(canvas.getByRole("link", { name })).toBeVisible();
     }
