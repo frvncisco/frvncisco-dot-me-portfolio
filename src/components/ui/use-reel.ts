@@ -80,9 +80,9 @@ export function useReel() {
     const measure = () => {
       if (!isActive()) return;
       const fourth = list.children[ROWS - 1];
-      if (fourth && list.children.length > ROWS) {
-        const height = fourth.getBoundingClientRect().bottom - list.getBoundingClientRect().top;
-        setVar("--rows", Math.round(height) + PEEK);
+      if (fourth instanceof HTMLElement && list.children.length > ROWS) {
+        // Offsets, because a row's box moves while it slides in.
+        setVar("--rows", fourth.offsetTop + fourth.offsetHeight - list.offsetTop + PEEK);
       }
       moves = !reduced.matches && list.offsetHeight > panel.clientHeight + 1;
       setLoops(moves);

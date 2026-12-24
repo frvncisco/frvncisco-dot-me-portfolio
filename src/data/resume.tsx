@@ -27,8 +27,6 @@ export const DATA = {
     "I'm a software engineer in Atlanta. I've spent about 7 years building web applications, and these days that mostly means React and TypeScript.",
     "The part I'm most drawn to is the shared layer: design systems and components that help other engineers build consistent, accessible UI.",
   ],
-  // Finishes "Outside of work, I'm:". Text in [brackets] is still to be written.
-  outsideOfWork: ["[something you do]", "[something you’re into]", "[something funny and true]"],
   avatarUrl: "/me.jpeg",
   hero: {
     // Both sentences are one heading. The no-break spaces keep the name whole, "a" off a line's end

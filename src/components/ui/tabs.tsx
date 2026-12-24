@@ -64,7 +64,7 @@ export function TabsContent({
     <li
       key={index}
       style={{ "--row": index } as CSSProperties}
-      className="group-data-[state=active]/panel:motion-safe:animate-row-in"
+      className="group-data-[state=inactive]/panel:nth-[n+5]:hidden group-data-[state=active]/panel:motion-safe:animate-row-in"
     >
       {row}
     </li>
@@ -75,6 +75,8 @@ export function TabsContent({
       forceMount
       data-loops={loops ? "" : undefined}
       className={cn(
+        // A hidden panel holds the height it has when open: four rows and a bit of the fifth.
+        "data-[state=inactive]:has-[li:nth-child(5)]:pb-12",
         "group/panel scrollbar-none flex max-h-(--rows) min-w-0 flex-col gap-2 overflow-y-auto rounded-lg data-dragging:cursor-grabbing! data-loops:cursor-grab data-loops:select-none data-[state=inactive]:invisible max-lg:data-[state=inactive]:hidden",
         // The fades would hide part of the focus ring, which sits inside so that it isn't cut off.
         "mask-[linear-gradient(transparent,black_var(--fade-top,0px),black_calc(100%-var(--fade,0px)),transparent)] focus-visible:mask-none focus-visible:-outline-offset-2",
@@ -90,7 +92,7 @@ export function TabsContent({
         <ul
           aria-hidden="true"
           ref={(copy) => copy?.querySelectorAll("a").forEach((link) => (link.tabIndex = -1))}
-          className="flex shrink-0 flex-col gap-2"
+          className="flex shrink-0 flex-col gap-2 group-data-[state=inactive]/panel:hidden"
         >
           {rows}
         </ul>

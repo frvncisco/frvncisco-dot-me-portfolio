@@ -53,7 +53,7 @@ The design system is **Nightframe**, made in Claude Design: https://claude.ai/ar
 
 - `/work` (behind `FEATURE_WORK`): years in `DATA.projects` are in [brackets]. Cards have no links or images yet.
 - `/about`: there is no résumé link until there is a file. This repo is public, so a résumé file must not show a phone number.
-- `/about`: the bracketed lines in `DATA.outsideOfWork` and the two empty photo slots (`lib/about-photos.ts`; a photo needs `src` and `alt`).
+- `/about`: the two empty photo slots (`lib/about-photos.ts`; a photo needs `src` and `alt`).
 - The blog's sample posts by "John Doe" (behind `FEATURE_BLOG`).
 
 ## Workflow
