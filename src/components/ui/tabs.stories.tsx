@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "./tabs";
 
 const meta = {
@@ -50,6 +50,40 @@ export const Keyboard: Story = {
     // Around to the first.
     await userEvent.keyboard("{ArrowRight}");
     await expect(canvas.getByRole("tab", { name: "One" })).toHaveFocus();
+  },
+};
+
+// More than four rows: the fifth peeks out under the fade, and the rest is a scroll away.
+export const ManyRows: Story = {
+  render: (args) => (
+    <Tabs {...args}>
+      <TabsList aria-label="Example">
+        <TabsTrigger value="One">One</TabsTrigger>
+      </TabsList>
+      <TabsPanels>
+        <TabsContent value="One">
+          {["1", "2", "3", "4", "5", "6", "7"].map((name) => (
+            <p key={name} className="rounded-lg bg-muted p-4">
+              Row {name}
+            </p>
+          ))}
+        </TabsContent>
+      </TabsPanels>
+    </Tabs>
+  ),
+  play: async ({ canvas }) => {
+    const panel = canvas.getByRole("tabpanel");
+    const fade = () => panel.style.getPropertyValue("--fade");
+    const bottom = panel.getBoundingClientRect().bottom;
+    await waitFor(() => expect(fade()).toBe("64px"));
+    await waitFor(() =>
+      expect(panel.getBoundingClientRect().bottom).toBeLessThan(
+        canvas.getByText("Row 5").getBoundingClientRect().bottom,
+      ),
+    );
+    await expect(canvas.getByText("Row 4").getBoundingClientRect().bottom).toBeLessThan(bottom);
+    panel.scrollTop = panel.scrollHeight;
+    await waitFor(() => expect(fade()).toBe("0px"));
   },
 };
 

@@ -79,7 +79,8 @@ export function AboutIntro() {
           ))}
         </ul>
       </div>
-      <Tabs defaultValue={TABS[0].name} className="lg:pt-3">
+      {/* From lg exactly as tall as the words beside it: h-0 keeps it from making the row taller. */}
+      <Tabs defaultValue={TABS[0].name} className="lg:h-0 lg:min-h-full lg:pt-3">
         <TabsList aria-label="Background">
           {TABS.map(({ name }) => (
             <TabsTrigger key={name} value={name}>
@@ -89,7 +90,7 @@ export function AboutIntro() {
         </TabsList>
         <TabsPanels>
           {TABS.map(({ name, rows }) => (
-            <TabsContent key={name} value={name}>
+            <TabsContent key={name} value={name} className="lg:max-h-none">
               {rows.map((row) => (
                 <RowCard key={row.title} {...row} />
               ))}
