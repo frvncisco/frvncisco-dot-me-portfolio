@@ -11,8 +11,7 @@ import { Tile, TileCaption } from "./tile";
 const { title, line, href, cover, coverAlt, links } = OUT_OF_OFFICE.song;
 
 // The record slides out of its sleeve on hover. A press keeps it out and turning, and plays Apple's
-// 30-second preview, streamed from Apple. Its terms ask for its badge and credit beside a
-// preview, so those take the place of the title while it plays. Without a `previewUrl` it only turns.
+// 30-second preview, streamed from Apple. Without a `previewUrl` it only turns.
 export function SongTile({ previewUrl }: { previewUrl: string | null }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [isOn, setIsOn] = useState(false);
@@ -27,7 +26,6 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
     setIsOn(!isOn);
   }
 
-  const isPlaying = isOn && previewUrl !== null;
   const slide =
     "transition-transform duration-(--duration-slow) ease-spring motion-reduce:transition-none";
   return (
@@ -79,25 +77,14 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
       </div>
       <TileCaption
         title={
-          isPlaying ? (
-            <OutLink
-              href={href}
-              aria-label={`Listen to ${title} on Apple Music`}
-              className="mb-1 flex h-(--control-touch) w-fit items-center rounded-md"
-            >
-              {/* Apple's own file: don't restyle it. */}
-              <Image src="/apple-music-badge.svg" alt="" width={141} height={41} unoptimized />
-            </OutLink>
-          ) : (
-            <OutLink
-              href={href}
-              className="rounded-sm py-2 underline decoration-1 underline-offset-4"
-            >
-              {title}
-            </OutLink>
-          )
+          <OutLink
+            href={href}
+            className="rounded-sm py-2 underline decoration-1 underline-offset-4"
+          >
+            {title}
+          </OutLink>
         }
-        line={isPlaying ? "Preview courtesy of iTunes" : line}
+        line={isOn && previewUrl ? "Preview courtesy of iTunes" : line}
         links={links}
       />
     </Tile>
