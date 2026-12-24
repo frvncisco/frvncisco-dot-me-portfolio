@@ -42,8 +42,8 @@ export const DATA = {
     },
     { icon: "pencil", label: "Design", items: ["Figma", "Penpot"] },
   ] satisfies SkillGroup[] as SkillGroup[],
+  // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
-    { href: "/", label: "Home", flag: null },
     { href: "/work", label: "Work", flag: "work" },
     { href: "/about", label: "About", flag: null },
   ] as const,

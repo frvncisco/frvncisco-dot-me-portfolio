@@ -11,8 +11,6 @@ export function SiteNav() {
   const items = DATA.navbar
     .filter((item) => item.flag === null || FEATURE_FLAGS[item.flag])
     .map(({ href, label }) => ({ href, label }));
-  // The bar has no Home link; the logo does that job.
-  const links = items.filter((item) => item.href !== "/");
 
   const logo = (
     <NavLink
@@ -33,7 +31,7 @@ export function SiteNav() {
           {logo}
           {/* Pulled in and out by the links' own padding, so the gaps are measured between words. */}
           <ul className="-mr-3 -ml-2 hidden gap-1 md:flex">
-            {links.map((item) => (
+            {items.map((item) => (
               <li key={item.href}>
                 <NavLink
                   href={item.href}
