@@ -84,7 +84,7 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
             {title}
           </OutLink>
         }
-        line={isOn && previewUrl ? "Preview courtesy of iTunes" : line}
+        line={line}
         links={links}
       />
     </Tile>
