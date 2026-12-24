@@ -37,22 +37,72 @@ export function stop(painter: Painter) {
   live.delete(painter);
 }
 
+// Where each picture that plays on hover stopped. A new theme mounts the picture again in other
+// colors, and it goes on from there instead of jumping back.
+const stopped = new WeakMap<HTMLElement, { picture: string; time: number }>();
+
+export const rememberTime = (host: HTMLElement, picture: string, time: number) => {
+  stopped.set(host, { picture, time });
+};
+export const recallTime = (host: HTMLElement, picture: string) => {
+  const last = stopped.get(host);
+  return last?.picture === picture ? last.time : undefined;
+};
+
+// Areas that had the pointer when their picture was taken down, for the one that takes its place.
+const underPointer = new WeakSet<HTMLElement>();
+
 /**
  * Tells when the pointer or the keyboard focus is on what the art belongs to: the link, button or
- * tile (`data-tile`) around it. Returns the cleanup.
+ * tile (`data-tile`) around it. It can already be there at the start. Returns the cleanup.
  */
 export function watchHover(element: HTMLElement, onChange: (over: boolean) => void): () => void {
   const area = element.closest<HTMLElement>("a, button, [data-tile]") ?? element;
-  const enter = () => onChange(true);
-  const leave = () => onChange(false);
+  let isUnder = underPointer.delete(area);
+  let wasOver = false;
+
+  const update = () => {
+    const isFocused =
+      area.matches(":focus-visible") || area.querySelector(":focus-visible") !== null;
+    const isOver = isUnder || isFocused;
+    if (isOver !== wasOver) onChange(isOver);
+    wasOver = isOver;
+  };
+  const isInside = ({ clientX, clientY }: PointerEvent) => {
+    const box = area.getBoundingClientRect();
+    return clientX >= box.left && clientX < box.right && clientY >= box.top && clientY < box.bottom;
+  };
+  // The fade to another theme covers the page, and the browser then says that the mouse has left,
+  // with no word when it is back. So a mouse that is still inside counts until it moves out.
+  const follow = (event: PointerEvent) => {
+    if (isInside(event)) return;
+    isUnder = false;
+    document.removeEventListener("pointermove", follow);
+    update();
+  };
+  const enter = () => {
+    isUnder = true;
+    document.removeEventListener("pointermove", follow);
+    update();
+  };
+  const leave = (event: PointerEvent) => {
+    isUnder = event.pointerType === "mouse" && isInside(event);
+    if (isUnder) document.addEventListener("pointermove", follow);
+    update();
+  };
+
   area.addEventListener("pointerenter", enter);
   area.addEventListener("pointerleave", leave);
-  area.addEventListener("focusin", enter);
-  area.addEventListener("focusout", leave);
+  area.addEventListener("focusin", update);
+  area.addEventListener("focusout", update);
+  if (isUnder) document.addEventListener("pointermove", follow);
+  update();
   return () => {
+    if (isUnder) underPointer.add(area);
     area.removeEventListener("pointerenter", enter);
     area.removeEventListener("pointerleave", leave);
-    area.removeEventListener("focusin", enter);
-    area.removeEventListener("focusout", leave);
+    area.removeEventListener("focusin", update);
+    area.removeEventListener("focusout", update);
+    document.removeEventListener("pointermove", follow);
   };
 }

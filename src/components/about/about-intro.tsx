@@ -2,11 +2,12 @@ import { Icon } from "@/components/icons";
 import { OutLink } from "@/components/out-link";
 import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/components/ui/tabs";
 import { DATA } from "@/data/resume";
+import { cn } from "@/lib/utils";
 import { RowCard } from "./row-card";
 
 const { nextJob } = DATA;
 const { email, resume, social } = DATA.contact;
-// The first two show their labels, so that they stand out.
+// The first two show their labels, and email is the one to press, so it has the primary color.
 const LINKS = [
   { label: "Email", icon: "email", href: `mailto:${email}`, showLabel: true },
   { label: "Resume", icon: "resume", href: resume, showLabel: true },
@@ -98,7 +99,11 @@ export function AboutIntro() {
                 href={href}
                 aria-label={showLabel ? undefined : label}
                 title={showLabel ? undefined : label}
-                className="flex min-h-(--control-touch) min-w-(--control-touch) items-center justify-center gap-2 rounded-md bg-muted px-3 text-button-sm transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border"
+                className={cn(
+                  "flex min-h-(--control-touch) min-w-(--control-touch) items-center justify-center gap-2 rounded-md bg-muted px-3 text-button-sm transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border",
+                  icon === "email" &&
+                    "bg-primary text-primary-foreground hover:bg-primary-hover forced-colors:border-2",
+                )}
               >
                 <Icon name={icon} />
                 {showLabel && label}

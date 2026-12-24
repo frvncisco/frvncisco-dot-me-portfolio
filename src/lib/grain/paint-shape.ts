@@ -1,5 +1,5 @@
 import { LOOP } from "./art.ts";
-import { run, stop, watchHover, type Painter } from "./clock.ts";
+import { recallTime, rememberTime, run, stop, watchHover, type Painter } from "./clock.ts";
 import type { Rgb } from "./ramp.ts";
 import { coverage, setPointSize, SHAPES, type ShapeName } from "./shapes.ts";
 import { getTile, TILE } from "./speckle.ts";
@@ -45,7 +45,7 @@ export function mountShape(host: HTMLElement, { shape, motion, ramp }: ShapeOpti
   let onScreen = false;
   let over = false;
   let stale = false;
-  let time = STILL;
+  let time = recallTime(host, shape) ?? STILL;
   let lastFrame = 0;
   let row = -1; // the next row to draw; -1 between pictures
   let points: number = POINTS.length;
@@ -134,6 +134,7 @@ export function mountShape(host: HTMLElement, { shape, motion, ramp }: ShapeOpti
 
   return () => {
     stop(painter);
+    if (motion === "hover") rememberTime(host, shape, time);
     unwatch();
     resize.disconnect();
     visibility.disconnect();

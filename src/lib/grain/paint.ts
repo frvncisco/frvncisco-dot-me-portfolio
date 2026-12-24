@@ -11,7 +11,7 @@ import {
   type Shade,
   type Words,
 } from "./art.ts";
-import { run, stop, watchHover, type Painter } from "./clock.ts";
+import { recallTime, rememberTime, run, stop, watchHover, type Painter } from "./clock.ts";
 import type { Rgb } from "./ramp.ts";
 import { getTile, TILE } from "./speckle.ts";
 
@@ -90,7 +90,8 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   let stale = false; // needs a redraw even if nothing moves
   let running = false;
   let coarse = false; // the last picture was the quick version
-  let time = picture.still;
+  const lastTime = motion === "hover" ? recallTime(host, options.picture) : undefined;
+  let time = lastTime ?? picture.still;
   let played = 0; // seconds of movement so far
   let lastFrame = 0;
   let row = -1; // the next row to draw; -1 between pictures
@@ -109,7 +110,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
     !gaveUp &&
     !reduced.matches;
   // Once a picture has moved, it keeps the look it moves with. A sharper redraw would be a flash.
-  const keepsLook = () => motion === "once" || played > 0;
+  const keepsLook = () => motion === "once" || played > 0 || lastTime !== undefined;
 
   function samplesAt(y: number) {
     const slot = Math.ceil(y / block) % 3;
@@ -313,6 +314,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
 
   return () => {
     stop(painter);
+    if (motion === "hover" && keepsLook()) rememberTime(host, options.picture, time);
     unwatch();
     resize.disconnect();
     visibility.disconnect();
