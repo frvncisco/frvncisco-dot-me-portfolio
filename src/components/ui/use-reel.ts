@@ -5,12 +5,12 @@ const PEEK = 48; // How much of the next row shows, gap included.
 const FADE = 64;
 const FADE_TOP = 12;
 const SPEED = 20; // px per second
-const HOVER_SPEED = 10;
 const DRAG_FROM = 4; // px the mouse moves before a press is a drag, so that links can be clicked.
 const HOLD = 800; // How long the list waits after someone scrolls it, in ms.
 
-// Moves a list that is taller than its panel: it drifts upward without end, slows under the pointer,
-// can be dragged with a mouse, and waits while someone scrolls it or focuses it with the keyboard.
+// Moves a list that is taller than its panel: it drifts upward without end, stops under the pointer,
+// where it can be scrolled or dragged, and waits while someone scrolls it or focuses it with the
+// keyboard.
 // The loop needs a second copy of the list right after the first, shown when `loops` is true. With
 // reduced motion there is no drift and no copy, only a list to scroll.
 //
@@ -65,10 +65,10 @@ export function useReel() {
 
     const step = (now: number) => {
       frame = 0;
-      if (!moves || !onScreen || focused || dragging) return;
+      if (!moves || !onScreen || hovered || focused || dragging) return;
       const seconds = last ? Math.min(now - last, 100) / 1000 : 0;
       last = now;
-      if (!touching && now >= heldUntil) moveTo(top + seconds * (hovered ? HOVER_SPEED : SPEED));
+      if (!touching && now >= heldUntil) moveTo(top + seconds * SPEED);
       frame = requestAnimationFrame(step);
     };
     const start = () => {
@@ -103,6 +103,7 @@ export function useReel() {
     };
     const onLeave = () => {
       hovered = false;
+      start();
     };
     // The panel or a link in it.
     const onFocus = ({ target }: FocusEvent) => {
