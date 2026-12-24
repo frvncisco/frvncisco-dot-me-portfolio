@@ -159,7 +159,7 @@ export const themeColors = ${JSON.stringify(hex)} as const;
 }
 
 // Vendored code, and the prototypes, which production never serves.
-const EXEMPT = ["src/components/magicui/", "src/app/about-lab/", CSS, COLORS_TS];
+const EXEMPT = ["src/components/magicui/", CSS, COLORS_TS];
 function rawValues() {
   const found = [];
   for (const entry of readdirSync("src", { recursive: true, withFileTypes: true })) {
