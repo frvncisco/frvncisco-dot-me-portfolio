@@ -104,7 +104,7 @@ export const DATA = {
       url: "https://www.niche.com/",
       title: "Senior Frontend Software Engineer",
       end: "2026",
-      description: "Connecting students and schools, from first message to enrollment",
+      description: "Helping students and schools find each other",
     },
     {
       logo: "/logos/niche.svg",
@@ -113,7 +113,7 @@ export const DATA = {
       title: "Frontend Software Engineer",
       start: "2021",
       end: "2026",
-      description: "Profiles of schools and places to live, and a college majors guide",
+      description: "Guides to schools, majors and places to live",
     },
     {
       logo: "/logos/blackhawk-network.webp",
@@ -122,7 +122,7 @@ export const DATA = {
       title: "Software Engineer",
       start: "2019",
       end: "2021",
-      description: "CashStar, a white-label online gift card store for retailers",
+      description: "White-label gift card shops for retail brands",
     },
   ] satisfies Job[] as Job[],
   // Newest first, certificates included.
