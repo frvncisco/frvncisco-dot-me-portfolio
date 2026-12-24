@@ -113,7 +113,7 @@ export const DATA = {
       title: "Frontend Software Engineer",
       start: "2021",
       end: "2026",
-      description: "Guides to schools, majors and places to live",
+      description: "Helping families choose schools, majors and places to live",
     },
     {
       logo: "/logos/blackhawk-network.webp",
