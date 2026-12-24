@@ -9,7 +9,7 @@ type HistoryEntry = Mark & {
   start?: string;
   end?: string;
   description?: string;
-  /** Where the name leads: the site of the company or school, or the page of the course or certificate. */
+  /** Where the name leads: the site of the company, or the page of the course or certificate. */
   url?: string;
 };
 type Job = HistoryEntry & { company: string; title: string };
@@ -144,7 +144,7 @@ export const DATA = {
     {
       logo: "/logos/unh.svg",
       school: "University of New Hampshire",
-      url: "https://www.unh.edu/",
+      url: "https://www.unh.edu/ceps/computer-science",
       degree: "BS in Computer Science",
       end: "2019",
     },
