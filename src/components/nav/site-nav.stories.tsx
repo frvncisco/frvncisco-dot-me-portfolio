@@ -24,7 +24,8 @@ export const Desktop: Story = {
   globals: { viewport: { value: "desktop" } },
   play: async ({ canvas }) => {
     // Flagged pages are on in .storybook/main.ts.
-    await expect(canvas.getByRole("link", { name: "Work" })).toBeVisible();
+    // The bar fades in from invisible, unless the viewer asks for reduced motion.
+    await waitFor(() => expect(canvas.getByRole("link", { name: "Work" })).toBeVisible());
     await expect(canvas.getByRole("link", { name: "Francisco Santana, home" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Work with me" })).toHaveAttribute(
       "href",
