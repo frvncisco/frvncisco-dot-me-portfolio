@@ -6,9 +6,9 @@ const meta = {
   component: RowCard,
   args: {
     shape: "arch",
-    title: "[Job title]",
-    detail: "[Company]",
-    dates: "2023 – Now",
+    title: "[Company]",
+    role: "[Job title]",
+    dates: "2023–Now",
     description: "[One line on what you built.]",
   },
   decorators: [
@@ -25,7 +25,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Job: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 2, name: "[Job title]" })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "[Company]\u00a0/ [Job title]" }),
+    ).toBeVisible();
   },
 };
 
@@ -33,14 +35,20 @@ export const Skills: Story = {
   args: {
     shape: "tower",
     title: "Design systems",
-    detail: "Storybook, Design tokens",
+    role: undefined,
     dates: undefined,
-    description: undefined,
+    description: "Storybook, Design tokens",
   },
 };
 
 export const WithLogo: Story = {
-  args: { logo: "/logos/figma.svg", title: "Figma", detail: "Design" },
+  args: {
+    logo: "/logos/figma.svg",
+    title: "Figma",
+    role: undefined,
+    dates: undefined,
+    description: "Design",
+  },
 };
 
 export const OnPhone: Story = { globals: { viewport: { value: "mobile1" } } };

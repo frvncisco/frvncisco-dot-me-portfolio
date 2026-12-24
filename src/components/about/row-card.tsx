@@ -13,15 +13,17 @@ export type Mark = {
 };
 
 type RowCardProps = Mark & {
+  /** The company, school, group or tool. */
   title: string;
-  /** Where it was, what is in it, or what it is for. */
-  detail: string;
+  /** The job there, after a slash. */
+  role?: string;
   dates?: string;
+  /** One line under the title. */
   description?: string;
 };
 
-// One job, course, group of skills or tool. Goes inside Tabs, and stacks its date in a narrow one.
-export function RowCard({ shape = "ball", logo, title, detail, dates, description }: RowCardProps) {
+// One job, course, group of skills or tool, all in one type size. Goes inside Tabs.
+export function RowCard({ shape = "ball", logo, title, role, dates, description }: RowCardProps) {
   return (
     <div className="flex items-start gap-4 rounded-lg bg-muted p-4 transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border">
       <div className="flex size-(--row-mark-sm) shrink-0 items-center justify-center overflow-hidden rounded-md border bg-surface-2">
@@ -39,12 +41,14 @@ export function RowCard({ shape = "ball", logo, title, detail, dates, descriptio
           <Image src={`/shapes/${shape}.webp`} alt="" width={32} height={32} unoptimized />
         )}
       </div>
-      <div className="min-w-0 flex-1 space-y-0.5 text-small text-muted-foreground">
-        <div className="flex flex-col justify-between gap-x-4 gap-y-0.5 @lg:flex-row @lg:items-baseline">
-          <h2 className="font-sans text-h4 text-foreground">{title}</h2>
-          {dates && <p className="font-mono text-meta whitespace-nowrap">{dates}</p>}
+      <div className="flex min-h-(--row-mark-sm) min-w-0 flex-1 flex-col justify-center gap-0.5 text-small text-muted-foreground">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="min-w-0 font-sans text-small">
+            <span className="font-medium text-foreground">{title}</span>
+            {role && `\u00a0/ ${role}`}
+          </h2>
+          {dates && <p className="whitespace-nowrap tabular-nums">{dates}</p>}
         </div>
-        <p>{detail}</p>
         {description && <p>{description}</p>}
       </div>
     </div>

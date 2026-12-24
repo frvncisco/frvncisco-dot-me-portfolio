@@ -13,7 +13,7 @@ const LINKS = [
 ] as const;
 
 const dates = ({ start, end }: { start?: string; end?: string }) =>
-  start ? `${start} – ${end ?? "Now"}` : end;
+  start ? `${start}–${end ?? "Now"}` : end;
 
 // The first tab is the open one.
 const TABS = [
@@ -22,8 +22,8 @@ const TABS = [
     rows: DATA.work.map((job) => ({
       shape: job.shape,
       logo: job.logo,
-      title: job.title,
-      detail: job.company,
+      title: job.company,
+      role: job.title,
       dates: dates(job),
       description: job.description,
     })),
@@ -33,10 +33,9 @@ const TABS = [
     rows: DATA.education.map((course) => ({
       shape: course.shape,
       logo: course.logo,
-      title: course.degree,
-      detail: course.school,
+      title: course.school,
       dates: dates(course),
-      description: course.description,
+      description: course.degree,
     })),
   },
   {
@@ -45,7 +44,7 @@ const TABS = [
       shape: group.shape,
       logo: group.logo,
       title: group.label,
-      detail: group.items.join(", "),
+      description: group.items.join(", "),
     })),
   },
   {
@@ -54,7 +53,7 @@ const TABS = [
       shape: tool.shape,
       logo: tool.logo,
       title: tool.name,
-      detail: tool.use,
+      description: tool.use,
     })),
   },
 ];
@@ -109,8 +108,9 @@ export function AboutIntro() {
         <TabsPanels>
           {TABS.map(({ name, rows }) => (
             <TabsContent key={name} value={name} className="lg:max-h-none">
-              {rows.map((row) => (
-                <RowCard key={row.title} {...row} />
+              {rows.map((row, index) => (
+                // The lists never change, and one company can come twice.
+                <RowCard key={index} {...row} />
               ))}
             </TabsContent>
           ))}

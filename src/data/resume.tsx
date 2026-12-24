@@ -4,7 +4,7 @@ import type { Mark } from "@/components/about/row-card";
 // Every row starts with a square: `logo`, a picture in /public, or the shape until there is one.
 type SkillGroup = Mark & { label: string; items: readonly string[] };
 type Tool = Mark & { name: string; use: string };
-// A job or a course. Leave out `start` to show only when it finished.
+// A job or a course, dated in years. Leave out `start` to show one year.
 type HistoryEntry = Mark & {
   start?: string;
   end?: string;
@@ -88,55 +88,54 @@ export const DATA = {
 
   work: [
     {
-      shape: "arch",
+      logo: "/logos/niche.png",
       company: "Niche",
       title: "Senior Frontend Software Engineer",
-      start: "Mar 2026",
-      end: "Aug 2026",
+      end: "2026",
     },
     {
-      shape: "wheel",
+      logo: "/logos/niche.png",
       company: "Niche",
       title: "Frontend Software Engineer",
-      start: "Nov 2021",
-      end: "Mar 2026",
+      start: "2021",
+      end: "2026",
       description:
-        "Design system components, an enrollment tracker and the form behind Direct Admissions.",
+        "Design system components, an enrollment tracker and the form behind Direct Admissions",
     },
     {
-      shape: "coil",
+      logo: "/logos/blackhawk-network.png",
       company: "Blackhawk Network",
       title: "Software Engineer",
-      start: "Mar 2019",
-      end: "Nov 2021",
-      description: "Storefront features for branded gift cards, in React and Django.",
+      start: "2019",
+      end: "2021",
+      description: "Storefront features for branded gift cards, in React and Django",
     },
   ] satisfies Job[] as Job[],
   // Newest first, certificates included.
   education: [
     {
-      shape: "pinwheel",
+      logo: "/logos/coursera.svg",
       school: "Coursera",
       degree: "Google AI Essentials",
-      end: "Nov 2026",
+      end: "2026",
     },
     {
       shape: "arch",
       school: "QTBIPOC Design",
       degree: "UX Bootcamp",
-      end: "Dec 2024",
+      end: "2024",
     },
     {
-      shape: "petal",
+      logo: "/logos/coursera.svg",
       school: "Coursera",
       degree: "Google UX Design Professional Certificate",
-      end: "Jul 2024",
+      end: "2024",
     },
     {
-      shape: "ball",
+      logo: "/logos/unh.png",
       school: "University of New Hampshire",
       degree: "BS in Computer Science",
-      end: "Dec 2019",
+      end: "2019",
     },
   ] satisfies Course[] as Course[],
   // Text in [brackets] is still to be written. /work stays behind FEATURE_WORK until it is.
