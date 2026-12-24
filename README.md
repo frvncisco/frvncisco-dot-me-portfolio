@@ -10,7 +10,6 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | ------------------------------- | ----------------------------------------- | -------------- |
 | `/`                             | Hero                                      | always on      |
 | `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
-| `/dither-lab`                   | Try hero ripple settings                  | `dev` only     |
 | `/about`                        | About, work experience, education, skills | always on      |
 | `/work`                         | Projects                                  | `FEATURE_WORK` |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
@@ -39,13 +38,13 @@ Open <http://localhost:3000>.
 | `pnpm test`                 | Unit tests (Node's built-in runner, pure library code)            |
 | `pnpm storybook`            | Browse components at <http://localhost:6006>                      |
 | `pnpm build-storybook`      | Static Storybook in `storybook-static/`                           |
-| `pnpm test:stories`         | Run stories as tests in both themes (Vitest, in Chromium)         |
-| `pnpm test:stories:watch`   | Same in dark only, re-running on change                           |
-| `pnpm test:stories:changed` | Only the stories your changes affect, dark only                   |
+| `pnpm test:stories`         | Run stories as tests (Vitest, in Chromium)                        |
+| `pnpm test:stories:watch`   | Same, re-running on change                                        |
+| `pnpm test:stories:changed` | Only the stories your changes affect                              |
 
 Before the first `pnpm test:stories`, download the browser with `pnpm exec playwright install chromium`.
 
-The scripts set environment variables the POSIX way (`STORY_THEME=light vitest run`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
+The scripts set environment variables the POSIX way (`FEATURE_WORK=true next build`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
 
 [CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flags off (and probes it too), and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
 
@@ -97,12 +96,12 @@ Colors, type, radius and sizes come from Nightframe, the design system. Change t
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
-    nav/          navbar, mobile menu and theme toggle
+    nav/          navbar and mobile menu
     ui/           shadcn/ui components
-    magicui/      Magic UI components (blur fade, dither)
+    magicui/      Magic UI components (blur fade)
     mdx/          MDX code blocks and media
   data/resume.tsx single content config
-  lib/            feature flags, site URL, post sorting, OG card renderer, helpers
+  lib/            feature flags, site URL, post sorting, OG card renderer, grain art, helpers
 content/          blog posts (MDX)
 design/nightframe/ copy of the design tokens; `pnpm tokens` builds the CSS from it
 .storybook/       Storybook config; stories sit next to their components
