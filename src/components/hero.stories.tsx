@@ -12,7 +12,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(
+      canvas.getByRole("heading", { level: 1, name: /Francisco Santana.*engineer\. I take/ }),
+    ).toBeVisible();
   },
 };
 

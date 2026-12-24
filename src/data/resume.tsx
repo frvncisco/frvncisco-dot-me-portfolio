@@ -26,9 +26,10 @@ export const DATA = {
   ],
   avatarUrl: "/me.jpeg",
   hero: {
-    // The no-break space keeps the last line from being a single word.
-    headline: "I design and build interfaces, from first sketch to shipped\u00a0code.",
-    subtitle: "I’m Francisco, an Atlanta-based frontend engineer.",
+    // Both sentences are one heading. The no-break spaces keep "a" off a line's end and "code" off a
+    // line of its own.
+    headline: "I’m Francisco Santana, a\u00a0frontend design engineer.",
+    detail: "I take interfaces from first sketch to shipped\u00a0code.",
   },
   // The button at the top right of every page.
   cta: { label: "Work with me", href: "/about#contact" },

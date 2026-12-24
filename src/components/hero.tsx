@@ -17,16 +17,12 @@ export function Hero() {
       />
       {/* The art dims behind this box, however tall it gets, so all text goes inside it. */}
       <div data-quiet className="flex flex-col items-start">
-        {/* Below 360px the two largest styles shrink with the screen, or words would be cut off. */}
+        {/* Below 390px the text shrinks with the screen, so the second sentence stays on two lines. */}
         <BlurFade delay={0.04}>
-          <h1 className="-ml-[0.03em] max-w-(--hero-measure-md) text-statement text-pretty max-md:[font-size:min(10vw,var(--text-statement))] lg:max-w-(--hero-measure)">
-            {DATA.hero.headline}
+          <h1 className="-ml-[0.03em] max-w-(--hero-measure-md) text-statement max-md:[font-size:min(8.2vw,var(--text-statement))] lg:max-w-(--hero-measure)">
+            <span className="block text-balance">{DATA.hero.headline}</span>{" "}
+            <span className="block text-balance text-muted-foreground">{DATA.hero.detail}</span>
           </h1>
-        </BlurFade>
-        <BlurFade delay={0.08} className="mt-8 md:mt-10 lg:mt-12">
-          <p className="text-intro text-pretty max-md:[font-size:min(5vw+0.125rem,var(--text-intro))]">
-            {DATA.hero.subtitle}
-          </p>
         </BlurFade>
       </div>
     </div>

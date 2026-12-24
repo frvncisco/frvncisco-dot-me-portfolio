@@ -8,7 +8,6 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: [
         "statement",
-        "intro",
         "display",
         "h1",
         "h2",
