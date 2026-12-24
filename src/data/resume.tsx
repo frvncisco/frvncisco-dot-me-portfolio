@@ -46,7 +46,7 @@ export const DATA = {
     {
       shape: "tower",
       label: "Design",
-      items: ["Design systems", "Web accessibility", "shadcn/ui"],
+      items: ["Design systems", "Design tokens", "Web accessibility", "shadcn/ui"],
     },
     {
       shape: "coil",
