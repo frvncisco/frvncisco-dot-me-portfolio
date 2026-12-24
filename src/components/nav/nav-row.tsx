@@ -7,7 +7,7 @@ import { DATA } from "@/data/resume";
 // those two take clicks; the space around them belongs to the page.
 export function NavRow({ children }: { children: ReactNode }) {
   return (
-    <div className="pointer-events-none mx-auto flex max-w-(--content-wide) justify-between gap-2 *:pointer-events-auto">
+    <div className="pointer-events-none mx-auto flex max-w-(--content-wide) justify-between gap-1 *:pointer-events-auto">
       {children}
       {/* As tall as the bar beside it, with the same corners. */}
       <Button
@@ -15,7 +15,7 @@ export function NavRow({ children }: { children: ReactNode }) {
         variant="primary"
         size="lg"
         arrow
-        className="min-h-0 rounded-lg whitespace-nowrap pointer-coarse:min-h-0"
+        className="min-h-0 rounded-lg pointer-coarse:min-h-0"
       >
         <Link href={DATA.cta.href}>{DATA.cta.label}</Link>
       </Button>

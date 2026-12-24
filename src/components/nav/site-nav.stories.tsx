@@ -5,10 +5,11 @@ import { SiteNav } from "./site-nav";
 const meta = {
   component: SiteNav,
   parameters: { layout: "fullscreen", nextjs: { navigation: { pathname: "/about" } } },
-  // The page's <header>, which the mobile menu looks for when handing back focus.
+  // The page's <header>, which the mobile menu looks for when handing back focus. Padded as in
+  // PageShell, so the row has the same room as on the site.
   decorators: [
     (Story) => (
-      <header>
+      <header className="px-3 py-(--nav-gap) md:px-(--rail-inset-lg)">
         <Story />
       </header>
     ),
@@ -54,5 +55,31 @@ export const MobileMenu: Story = {
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await expect(trigger).toHaveFocus();
+  },
+};
+
+// The narrowest phone the site supports: 320px, where the button has no room to spare.
+export const NarrowPhone: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  play: async ({ canvas }) => {
+    const label = document.createRange();
+    label.selectNodeContents(canvas.getByRole("link", { name: "Work with me" }).firstChild!);
+    // One box per line of text.
+    await expect(label.getClientRects()).toHaveLength(1);
+  },
+};
+
+// WCAG 1.4.12: a reader's wider text spacing must not push anything off the screen.
+export const NarrowPhoneWideSpacing: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  beforeEach: () => {
+    const style = document.createElement("style");
+    style.textContent = "* { letter-spacing: .12em !important; word-spacing: .16em !important }";
+    document.head.append(style);
+    return () => style.remove();
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("link", { name: "Work with me" });
+    await expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth);
   },
 };
