@@ -124,7 +124,7 @@ export default async function Blog({
           <div className="flex items-center justify-start gap-4">
             <Link
               href="/writings"
-              className="group mb-6 inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-small text-muted-foreground transition-colors hover:text-foreground"
+              className="group mb-6 inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-small text-muted-foreground transition-colors hover:text-foreground pointer-coarse:min-h-(--control-touch)"
               aria-label="Back to Writings"
             >
               <ChevronLeft className="size-3 transition-transform group-hover:-translate-x-px" />
