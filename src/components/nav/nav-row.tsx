@@ -1,13 +1,19 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
+import { cn } from "@/lib/utils";
 import { NavLink } from "./nav-link";
 
 // The nav bar on the left of the page column and the one button on the right, over the page. Only
 // those two take clicks; the space around them belongs to the page.
-export function NavRow({ children }: { children: ReactNode }) {
+export function NavRow({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className="pointer-events-none mx-auto flex max-w-(--content-wide) justify-between gap-1 *:pointer-events-auto">
+    <div
+      className={cn(
+        "pointer-events-none mx-auto flex max-w-(--content-wide) justify-between gap-1 *:pointer-events-auto",
+        className,
+      )}
+    >
       {children}
       {/* As tall as the bar beside it, with the same corners. Its clear border stands for the bar's
           faint edge: without it the light button looks taller than the dark bar. */}

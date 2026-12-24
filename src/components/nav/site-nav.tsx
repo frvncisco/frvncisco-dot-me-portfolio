@@ -24,7 +24,8 @@ export function SiteNav() {
   );
 
   return (
-    <NavRow>
+    // The open phone menu draws this row itself, above the dimmed page. Two would show as doubles.
+    <NavRow className="[body:has(#mobile-menu)_&]:invisible">
       <nav aria-label="Main" className="nav-bar">
         {/* Inside the bar: on or around it, the fade would switch off the bar's own blur. */}
         <BlurFade className="flex h-full items-center justify-between gap-4">

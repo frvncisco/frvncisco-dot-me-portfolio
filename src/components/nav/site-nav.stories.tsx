@@ -44,6 +44,11 @@ export const MobileMenuOpen: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Open menu" }));
     await expect(screen.getByRole("button", { name: "Close menu" })).toHaveFocus();
+    // One button, not the page's and the menu's on top of each other.
+    const buttons = screen
+      .getAllByText("Work with me")
+      .filter((el) => el.checkVisibility({ visibilityProperty: true }));
+    await expect(buttons).toHaveLength(1);
   },
 };
 
