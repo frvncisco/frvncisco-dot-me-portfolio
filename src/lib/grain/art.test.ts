@@ -1,14 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LOOP, navMask, PICTURES, quietMask, SETTLE, settle } from "./art.ts";
+import { LOOP, navMask, pickNext, PICTURES, quietMask, SETTLE, settle } from "./art.ts";
 
 const box = { width: 1200, height: 700 };
 const points = Array.from({ length: 200 }, (_, i) => [(i * 97) % 1200, (i * 61) % 700]);
 
 for (const [name, picture] of Object.entries(PICTURES)) {
   test(`${name} stays between 0 and 1 and repeats after one loop`, () => {
-    const start = picture.shadeAt(3, box, [0.7, 0.4]);
-    const later = picture.shadeAt(3 + LOOP, box, [0.7, 0.4]);
+    const at = picture.prepare(box, [0.7, 0.4]);
+    const start = at(3);
+    const later = at(3 + LOOP);
     for (const [x, y] of points) {
       const shade = start(x, y);
       assert.ok(shade >= 0 && shade <= 1, `${shade} at ${x}, ${y}`);
@@ -18,12 +19,24 @@ for (const [name, picture] of Object.entries(PICTURES)) {
 }
 
 test("a moving picture starts at its pace, slows down and rests on its still", () => {
-  const picture = PICTURES.eclipse;
-  const at = (elapsed: number) => settle(picture, elapsed);
-  assert.ok(Math.abs((at(0.01) - at(0)) / 0.01 - picture.pace) < 0.01);
+  const at = (elapsed: number) => settle(6, elapsed);
+  assert.ok(Math.abs((at(0.01) - at(0)) / 0.01 - 0.65) < 0.01);
   assert.ok(at(1) - at(0) > at(11) - at(10));
-  assert.equal(at(SETTLE), picture.still);
-  assert.equal(at(SETTLE + 60), picture.still);
+  assert.equal(at(SETTLE), 6);
+  assert.equal(at(SETTLE + 60), 6);
+});
+
+test("the bloom's kept values match the ones worked out on the spot", () => {
+  const shade = PICTURES.bloom.prepare(box, [0.66, 0.42])(3);
+  for (const [x, y] of points) assert.ok(Math.abs(shade(x, y) - shade(x + 1e-7, y)) < 1e-3);
+});
+
+test("the next picture is never the last one, unless it's the only one", () => {
+  const list = [{ picture: "eclipse" }, { picture: "bloom" }, { picture: "steps" }] as const;
+  assert.equal(pickNext(list, "eclipse", () => 0).picture, "bloom");
+  assert.equal(pickNext(list, "steps", () => 0.99).picture, "bloom");
+  assert.equal(pickNext(list, null, () => 0.99).picture, "steps");
+  assert.equal(pickNext([list[0]], "eclipse").picture, "eclipse");
 });
 
 test("the corner mask dims the words and leaves the far side alone", () => {

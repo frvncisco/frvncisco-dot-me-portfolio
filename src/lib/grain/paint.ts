@@ -105,6 +105,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   let slow = false;
   let strikes = 0;
   let gaveUp = false; // too slow a device: hold the still
+  let picturesAt: (time: number) => Shade = () => () => 0;
   let shadeAt: Shade = () => 0;
   let mask: Shade = () => 1;
 
@@ -190,7 +191,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
 
   function startPicture() {
     const box = { width: width / density, height: height / density };
-    const shade = picture.shadeAt(time, box, options.center);
+    const shade = picturesAt(time);
     const behindWords = quietMask(options.quiet, box, words);
     const behindNav = navMask(options.navHeight);
     mask = options.navHeight ? (x, y) => behindWords(x, y) * behindNav(x, y) : behindWords;
@@ -220,7 +221,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
         const elapsed = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
         lastFrame = now;
         played += elapsed;
-        time = settle(picture, played);
+        time = settle(picture.still, played);
         block = slow ? density * 2 : density;
       } else if (stale) {
         block = density; // a quick pass first
@@ -274,6 +275,10 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
     if (nextWidth && nextHeight && (nextWidth !== width || nextHeight !== height)) {
       width = canvas.width = nextWidth;
       height = canvas.height = nextHeight;
+      picturesAt = picture.prepare(
+        { width: width / density, height: height / density },
+        options.center,
+      );
       image = context!.createImageData(width, height);
       pixels = new Uint32Array(image.data.buffer);
       rows = [0, 1, 2].map(() => new Float32Array(width + 2));

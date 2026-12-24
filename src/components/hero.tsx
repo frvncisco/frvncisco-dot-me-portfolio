@@ -1,4 +1,4 @@
-import { GrainArt } from "@/components/grain-art";
+import { HeroArt } from "@/components/hero-art";
 import BlurFade from "@/components/magicui/blur-fade";
 import { DATA } from "@/data/resume";
 
@@ -7,14 +7,7 @@ import { DATA } from "@/data/resume";
 export function Hero() {
   return (
     <div className="relative isolate flex min-h-[max(480px,100svh)] flex-col justify-end page-inset py-8 md:py-12">
-      <GrainArt
-        picture="eclipse"
-        center={[0.72, 0.36]}
-        phoneCenter={[0.62, 0.3]}
-        quiet="corner"
-        moving
-        underNav
-      />
+      <HeroArt />
       {/* The art dims behind this box, however tall it gets, so all text goes inside it. */}
       <div data-quiet className="flex flex-col items-start">
         {/* Below 390px the text shrinks with the screen, so the second sentence stays on two lines. */}

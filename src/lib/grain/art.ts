@@ -1,4 +1,4 @@
-import { smoothstep } from "./ramp.ts";
+import { clamp, smoothstep } from "./ramp.ts";
 
 // The pictures, copied from Nightframe's patterns. Each is a shade from 0 to 1 for every point, in
 // CSS pixels, and repeats exactly after LOOP seconds.
@@ -10,33 +10,31 @@ export type Box = { width: number; height: number };
 /** Where the picture is centered, as a share of the box. */
 export type Center = readonly [x: number, y: number];
 type Picture = {
-  shadeAt: (time: number, box: Box, center: Center) => Shade;
-  /** How fast it starts. At 1, one loop would take LOOP seconds. */
-  pace: number;
+  /** Sets the picture up for a size, then gives its shades at any moment. */
+  prepare: (box: Box, center: Center) => (time: number) => Shade;
   /** The second in the loop that makes the best still. */
   still: number;
 };
 
 const TURN = Math.PI * 2;
+const fraction = (value: number) => value - Math.floor(value);
 const RING = 152;
 const TILT = -0.5;
 
 // Tilted rings that spread out: each has one hard edge and one grainy fade, and they dim with
 // distance. The first 2% of a ring is blended, so the hard edge isn't jagged.
 const eclipse: Picture = {
-  pace: 0.65,
   still: 6,
-  shadeAt: (time, { width, height }, [cx, cy]) => {
+  prepare: ({ width, height }, [cx, cy]) => {
     const cos = Math.cos(TILT);
     const sin = Math.sin(TILT);
-    return (x, y) => {
+    return (time) => (x, y) => {
       const dx = x - width * cx;
       const dy = y - height * cy;
       const along = (dx * cos - dy * sin) / 1.45;
       const across = dx * sin + dy * cos;
       const ring = Math.sqrt(along * along + across * across) / RING;
-      const phase = ring - time / LOOP;
-      const light = 1 - (phase - Math.floor(phase));
+      const light = 1 - fraction(ring - time / LOOP);
       return (
         (0.05 + 0.95 * light * light * smoothstep(0, 0.02, 1 - light)) *
         (1 - 0.45 * smoothstep(1.2, 4.6, ring))
@@ -47,34 +45,192 @@ const eclipse: Picture = {
 
 // A dark curve with light rising behind it.
 const horizon: Picture = {
-  pace: 1,
   still: 6,
-  shadeAt: (time, { width, height }, [cx, cy]) => {
-    const sway = 0.1 * Math.sin((TURN * time) / LOOP);
+  prepare: ({ width, height }, [cx, cy]) => {
     const radius = Math.max(width * 0.62, height * 0.8);
-    return (x, y) => {
-      const dx = x - width * cx;
-      const dy = y - height * cy - radius;
-      const above = Math.sqrt(dx * dx + dy * dy) - radius;
-      const side = dx / radius - sway;
-      const glow = Math.exp(-side * side * 2.2);
-      return above < 0
-        ? 0.04 + 0.1 * glow * Math.exp(above / (height * 0.12))
-        : 0.05 + 0.93 * glow * Math.exp(-above / (height * 0.2));
+    return (time) => {
+      const sway = 0.1 * Math.sin((TURN * time) / LOOP);
+      return (x, y) => {
+        const dx = x - width * cx;
+        const dy = y - height * cy - radius;
+        const above = Math.sqrt(dx * dx + dy * dy) - radius;
+        const side = dx / radius - sway;
+        const glow = Math.exp(-side * side * 2.2);
+        return above < 0
+          ? 0.04 + 0.1 * glow * Math.exp(above / (height * 0.12))
+          : 0.05 + 0.93 * glow * Math.exp(-above / (height * 0.2));
+      };
     };
   },
 };
 
-export const PICTURES = { eclipse, horizon };
+const UNIT = 120;
+
+// Five parallel lanes that bend twice, with light running along them.
+const bypass: Picture = {
+  still: 6,
+  prepare: ({ width, height }, [cx, cy]) => {
+    const radius = UNIT * 2.7;
+    const lane = UNIT * 0.85;
+    const half = radius * Math.PI;
+    return (time) => (px, py) => {
+      const x = px - width * cx + radius;
+      const y = py - height * cy - radius;
+      let across: number;
+      let along: number;
+      if (y > -radius) {
+        if (x < 0) {
+          across = y;
+          along = x;
+        } else {
+          across = Math.sqrt(x * x + (y + radius) ** 2) - radius;
+          along = radius * Math.atan2(x, y + radius);
+        }
+      } else {
+        const dx = x - 2 * radius;
+        const dy = y + radius;
+        if (dx > 0) {
+          across = dy + radius;
+          along = half + dx;
+        } else {
+          across = radius - Math.sqrt(dx * dx + dy * dy);
+          along = half - radius * Math.atan2(-dx, -dy);
+        }
+      }
+      const position = across / lane + 2.5;
+      if (position < 0 || position >= 5) return 0.04;
+      const index = Math.floor(position);
+      const fade = 1 - (position - index);
+      const wave =
+        0.5 + 0.5 * Math.cos(TURN * (along / (UNIT * 13) - (time * 3) / LOOP + index * 0.09));
+      return 0.05 + 0.9 * fade * fade * (0.55 + 0.45 * wave * wave);
+    };
+  },
+};
+
+const GROWTH = Math.log(1.7); // each ring of petals is 1.7 times the size of the one inside it
+const CORE = UNIT * 0.26;
+const FIRST = UNIT * 0.42;
+
+// One flower whose rings of petals open outward.
+const bloom: Picture = {
+  still: 6,
+  prepare: ({ width, height }, [cx, cy]) => {
+    // Angles and logarithms cost too much for every frame, so whole pixels keep theirs. A row is
+    // worked out when it's first drawn, which spreads the cost.
+    const columns = Math.ceil(width);
+    const known = new Uint8Array(Math.ceil(height));
+    const table = new Float32Array(columns * known.length * 3);
+    const point = new Float32Array(3);
+    // Distance as a logarithm, then the petal shape of the even and the odd rings.
+    const write = (target: Float32Array, at: number, x: number, y: number) => {
+      const dx = x - width * cx;
+      const dy = y - height * cy;
+      const angle = 4 * Math.atan2(dy, dx);
+      target[at] = Math.log(Math.sqrt(dx * dx + dy * dy) + 0.02);
+      target[at + 1] = Math.sqrt(Math.abs(Math.cos(angle)));
+      target[at + 2] = Math.sqrt(Math.abs(Math.sin(angle)));
+    };
+    return (time) => {
+      const opened = time * 0.1;
+      const sizes = Array.from(
+        { length: 40 },
+        (_, i) => FIRST * Math.exp(GROWTH * (i - 20 + opened)),
+      );
+      return (x, y) => {
+        let from = point;
+        let at = 0;
+        if (Number.isInteger(x) && Number.isInteger(y) && x < columns && y < known.length) {
+          from = table;
+          at = (y * columns + x) * 3;
+          if (!known[y]) {
+            known[y] = 1;
+            for (let i = 0; i < columns; i++) write(table, (y * columns + i) * 3, i, y);
+          }
+        } else write(point, 0, x, y);
+        const distance = Math.exp(from[at]);
+        if (distance < CORE) return 0.3 + 0.65 * clamp(distance / CORE);
+        const inner = Math.floor((from[at] - Math.log(FIRST)) / GROWTH - opened);
+        for (let ring = inner; ring < inner + 3; ring++) {
+          const petal = from[at + (ring & 1 ? 2 : 1)];
+          const edge = sizes[ring + 20] * (0.72 + 0.28 * petal);
+          if (distance < edge) {
+            const fade = clamp((distance / edge - 0.4) / 0.6);
+            return 0.05 + 0.9 * fade * fade * (0.35 + 0.65 * petal);
+          }
+        }
+        return 0.05;
+      };
+    };
+  },
+};
+
+const SHELF = 84;
+const SHELF_STARTS = [0.1, 0.55, 0.3, 0.8, 0.2, 0.6, 0.35, 0.7, 0.15];
+// By shelf: where its ball starts, as a share of the width, and which way it rolls.
+const BALLS: Record<number, readonly [start: number, way: 1 | -1]> = {
+  0: [0.78, 1],
+  1: [0.34, -1],
+  2: [0.6, 1],
+  3: [0.9, -1],
+  5: [0.86, 1],
+  7: [0.93, -1],
+};
+
+// Long shelves that fade in turns, with a few balls rolling along them.
+const shelves: Picture = {
+  still: 0,
+  prepare:
+    ({ width }) =>
+    (time) =>
+    (x, y) => {
+      const shelf = Math.floor(y / SHELF);
+      const kind = shelf % SHELF_STARTS.length;
+      const ball = BALLS[kind];
+      if (ball) {
+        const [start, way] = ball;
+        const dx = x - (fraction(start + (way * time) / LOOP + 0.1) * 1.2 - 0.1) * width;
+        const dy = y - (shelf + 0.5) * SHELF;
+        if (dx * dx + dy * dy < SHELF * SHELF * 0.235)
+          return 0.18 + 0.8 * clamp(0.5 + (way * dx) / SHELF);
+      }
+      const fade = fraction((x / width) * 0.8 + SHELF_STARTS[kind]);
+      return 0.1 + 0.62 * (shelf & 1 ? 1 - fade : fade);
+    },
+};
+
+// Rows of long blocks, each row one step further along.
+const steps: Picture = {
+  still: 6,
+  prepare: () => (time) => (x, y) => {
+    const row = Math.floor(y / UNIT);
+    const fade = fraction((x - row * UNIT) / (UNIT * 4) + time / LOOP);
+    return 0.05 + 0.9 * fade * fade;
+  },
+};
+
+export const PICTURES = { eclipse, horizon, bypass, bloom, shelves, steps };
 export type PictureName = keyof typeof PICTURES;
 
 /** A moving picture plays once: it slows down for this many seconds, then rests on its still. */
 export const SETTLE = 15;
+const PACE = 0.65; // how fast it starts; at 1, one loop would take LOOP seconds
 
-/** The moment to show after `elapsed` seconds of movement. */
-export function settle({ pace, still }: Pick<Picture, "pace" | "still">, elapsed: number) {
+/** The moment to show after `elapsed` seconds of movement, for a picture that rests at `still`. */
+export function settle(still: number, elapsed: number) {
   const left = Math.max(0, 1 - elapsed / SETTLE);
-  return still - ((pace * SETTLE) / 2) * left * left;
+  return still - ((PACE * SETTLE) / 2) * left * left;
+}
+
+/** One of the list at random, but never the one shown last. */
+export function pickNext<T extends { picture: PictureName }>(
+  list: readonly T[],
+  last: string | null,
+  random = Math.random,
+): T {
+  const others = list.filter(({ picture }) => picture !== last);
+  const from = others.length > 0 ? others : list;
+  return from[Math.floor(random() * from.length)];
 }
 
 /**
