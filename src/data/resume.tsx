@@ -1,10 +1,11 @@
 import type { Project } from "@/components/project-card";
 import type { ShapeName } from "@/components/about/row-card";
 
-type SkillGroup = { shape: ShapeName; label: string; items: readonly string[] };
+// Every row starts with a square: `logo`, a picture in /public, or the shape until there is one.
+type Mark = { shape: ShapeName; logo?: string };
+type SkillGroup = Mark & { label: string; items: readonly string[] };
 // A job or a course. Leave out `start` to show only when it finished.
-type HistoryEntry = {
-  shape: ShapeName;
+type HistoryEntry = Mark & {
   start?: string;
   end?: string;
   description?: string;

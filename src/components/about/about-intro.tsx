@@ -16,6 +16,7 @@ const dates = ({ start, end }: { start?: string; end?: string }) =>
 // The first tab is the open one.
 const groupRow = (group: (typeof DATA.skills)[number]) => ({
   shape: group.shape,
+  logo: group.logo,
   title: group.label,
   detail: group.items.join(", "),
 });
@@ -25,6 +26,7 @@ const TABS = [
     name: "Experience",
     rows: DATA.work.map((job) => ({
       shape: job.shape,
+      logo: job.logo,
       title: job.title,
       detail: job.company,
       dates: dates(job),
@@ -35,6 +37,7 @@ const TABS = [
     name: "Education",
     rows: DATA.education.map((course) => ({
       shape: course.shape,
+      logo: course.logo,
       title: course.degree,
       detail: course.school,
       dates: dates(course),
