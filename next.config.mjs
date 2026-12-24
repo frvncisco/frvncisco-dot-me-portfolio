@@ -90,8 +90,9 @@ const nextConfig = {
     return {
       beforeFiles: [
         {
+          // `$` ends each name, so /robots.txtx and the like are locked too.
           source:
-            "/:path((?!coming-soon\\.html|fonts/|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)",
+            "/:path((?!(?:coming-soon\\.html|favicon\\.ico|robots\\.txt|sitemap\\.xml|fonts/Fraunces-Variable\\.woff2|fonts/Geist-Regular\\.ttf)$).*)",
           destination: "/coming-soon.html",
         },
       ],
