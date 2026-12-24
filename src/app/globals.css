@@ -16,11 +16,43 @@
   /* Titles keep the large-size cut of Fraunces at every size; the browser would otherwise follow the
      font size. */
   --font-heading--font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0;
-  /* The name in the nav and footer is small, so there the cut does follow the font size. */
+  /* The name in the footer is small, so there the cut does follow the font size. */
   --font-name: var(--font-fraunces);
   --font-name--font-variation-settings: "SOFT" 0, "WONK" 0;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* The frosted bar that holds the nav, floating over the page. From md the logo lines up with
+   the page column's text. */
+@utility nav-bar {
+  position: relative;
+  height: calc(var(--nav-height-now) - var(--nav-gap));
+  padding-inline: --spacing(4);
+  border: var(--line-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--background) 80%, transparent);
+  backdrop-filter: blur(14px);
+  /* The art's grain, as one small still tile. */
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    content: "";
+  }
+  @media (width >= 48rem) {
+    padding-inline: --spacing(8) --spacing(6);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    background: var(--background);
+    &::before {
+      content: none;
+    }
+  }
 }
 
 /* Lines text up with the page column's text, on an element as wide as the window. */
@@ -47,14 +79,18 @@
 }
 
 :root {
-  --nav-bar: var(--nav-height-mobile);
-  /* The sticky nav plus its rule: what a jump target must clear. */
-  --nav-offset: calc(var(--nav-bar) + var(--line-width));
+  /* The gap above the nav bar, and again below it. */
+  --nav-gap: --spacing(3);
+  /* From the top of the window to the bar's lower edge. */
+  --nav-height-now: var(--nav-height-mobile);
+  /* The same plus the gap below the bar: what a jump target must clear. */
+  --nav-offset: calc(var(--nav-height-now) + var(--nav-gap));
 }
 
 @media (min-width: 48rem) {
   :root {
-    --nav-bar: var(--nav-height);
+    --nav-gap: --spacing(4);
+    --nav-height-now: var(--nav-height);
   }
 }
 

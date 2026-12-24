@@ -1,17 +1,8 @@
-import Link from "next/link";
 import { GrainArt } from "@/components/grain-art";
-import { Icon } from "@/components/icons";
 import BlurFade from "@/components/magicui/blur-fade";
-import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 
-const SOCIAL = [
-  { name: "GitHub", icon: "github", href: DATA.contact.social.GitHub },
-  { name: "LinkedIn", icon: "linkedin", href: DATA.contact.social.LinkedIn },
-  { name: "Instagram", icon: "instagram", href: DATA.contact.social.Instagram },
-] as const;
-
-// Home's only section: one screen tall, over moving art that runs edge to edge and behind the nav. A
+// Home's only section: one screen tall, over moving art that runs edge to edge and behind the nav bar. A
 // minimum height, so short screens scroll instead of clipping.
 export function Hero() {
   return (
@@ -36,30 +27,6 @@ export function Hero() {
           <p className="text-intro text-pretty max-md:[font-size:min(5vw+0.125rem,var(--text-intro))]">
             {DATA.hero.subtitle}
           </p>
-        </BlurFade>
-        <BlurFade delay={0.12} className="mt-8 flex items-center gap-2 min-[360px]:gap-3 md:mt-10">
-          <Button
-            asChild
-            variant="primary"
-            size="lg"
-            arrow
-            className="whitespace-nowrap max-[359px]:px-3"
-          >
-            <Link href="/about#contact">{DATA.hero.cta}</Link>
-          </Button>
-          <nav aria-label="Social profiles" className="flex">
-            {SOCIAL.map(({ name, icon, href }) => (
-              <a
-                key={name}
-                href={href}
-                aria-label={name}
-                title={name}
-                className="flex size-(--control-touch) items-center justify-center rounded-md transition-colors hover:bg-foreground/12 focus-visible:-outline-offset-2 motion-reduce:transition-none"
-              >
-                <Icon name={icon} />
-              </a>
-            ))}
-          </nav>
         </BlurFade>
       </div>
     </div>

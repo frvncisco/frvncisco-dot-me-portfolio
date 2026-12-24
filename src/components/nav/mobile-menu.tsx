@@ -5,18 +5,19 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/com
 import { Icon } from "@/components/icons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink } from "./nav-link";
+import { NavRow } from "./nav-row";
 
 const MENU_ID = "mobile-menu";
-// Pulled out by the space around the icon, so the icon ends on the page's text edge.
+// Pulled out by the space around the icon, so the icon ends on the bar's text edge.
 const ICON_BUTTON =
   "-mr-3 flex size-(--control-touch) shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-muted focus-visible:-outline-offset-2 motion-reduce:transition-none";
 const DESKTOP = "(min-width: 48rem)"; // Tailwind's md
 
 export function MobileMenu({
-  name,
+  logo,
   items,
 }: {
-  name: ReactNode;
+  logo: ReactNode;
   items: { href: string; label: string }[];
 }) {
   const [open, setOpen] = useState(false);
@@ -55,7 +56,7 @@ export function MobileMenu({
         onClick={(event) => {
           if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
         }}
-        // Close sits where the menu button was. Radix would pick the name.
+        // Close sits where the menu button was. Radix would pick the logo.
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           closeButton.current?.focus();
@@ -68,11 +69,15 @@ export function MobileMenu({
         }}
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
-        <div className="flex h-(--nav-offset) shrink-0 items-center justify-between border-b px-5">
-          {name}
-          <SheetClose ref={closeButton} aria-label="Close menu" className={ICON_BUTTON}>
-            <Icon name="close" />
-          </SheetClose>
+        <div className="shrink-0 border-b px-3 py-(--nav-gap)">
+          <NavRow>
+            <div className="nav-bar flex items-center justify-between gap-4">
+              {logo}
+              <SheetClose ref={closeButton} aria-label="Close menu" className={ICON_BUTTON}>
+                <Icon name="close" />
+              </SheetClose>
+            </div>
+          </NavRow>
         </div>
         <nav aria-label="Main" className="flex-1 overflow-y-auto">
           <ul>

@@ -25,6 +25,10 @@ export const Desktop: Story = {
     // Flagged pages are on in .storybook/main.ts.
     await expect(canvas.getByRole("link", { name: "Work" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Francisco Santana, home" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Work with me" })).toHaveAttribute(
+      "href",
+      "/about#contact",
+    );
     await expect(canvas.getByRole("link", { name: "About" })).toHaveAttribute(
       "aria-current",
       "page",

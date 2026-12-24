@@ -9,7 +9,7 @@ There are two kinds of automated tests; don't add another framework (or end-to-e
    - The same page in Nightframe (link in `CLAUDE.md`): sizes, spacing and colors match. Nightframe wins.
    - No console errors or failed requests that your change caused.
    - With flags off (default) the gated routes return 404 and render `not-found.tsx`; with flags on they return 200.
-   - For shell or nav changes, check on `/about` that the nav is 64px / 72px with the rule right under it, and on `/` that the art runs behind the nav and the page is exactly one screen tall. Check no horizontal overflow at 768px too.
+   - For shell or nav changes, check on `/about` that the nav bar's lower edge is at 64px / 72px, that the page starts one gap below it and that the bar stays readable over the page on scroll, and on `/` that the art runs behind the bar and the page is exactly one screen tall. Check no horizontal overflow at 768px too.
    - For nav changes, by keyboard: the mobile menu traps focus, closes on Escape, link tap and resize to `md`, and returns focus.
 4. Wait for animated content (`BlurFade`) to finish before screenshots or text checks; it starts blurred.
 

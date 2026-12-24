@@ -29,8 +29,9 @@ export const DATA = {
     // The no-break space keeps the last line from being a single word.
     headline: "I design and build interfaces, from first sketch to shipped\u00a0code.",
     subtitle: "I’m Francisco, an Atlanta-based frontend engineer.",
-    cta: "Work with me",
   },
+  // The button at the top right of every page.
+  cta: { label: "Work with me", href: "/about#contact" },
   skills: [
     { icon: "code", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
     { icon: "grid", label: "Design systems", items: ["Storybook", "Design tokens", "Radix"] },
