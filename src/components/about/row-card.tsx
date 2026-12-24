@@ -34,7 +34,8 @@ type RowCardProps = Mark & {
   dates?: string;
   /** One line under the title. */
   description?: string;
-  /** An empty slot, for a job that is still to come: on grain art, a link all over with `href`. */
+  /** An empty slot, for a job that is still to come: on grain art. With an email
+   * address as `href`, the card is the link and the title is plain text. */
   isOpen?: boolean;
 };
 
@@ -107,18 +108,13 @@ export function RowCard({
       >
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="min-w-0 font-sans text-small">
-            {href ? (
+            {href && !isOpen ? (
               // Underlined like the nav's links. The padding makes it easy to tap and moves nothing.
               // Not draggable, because that would get in the way of dragging a list that moves.
               <OutLink
                 href={href}
                 draggable={false}
-                className={cn(
-                  "-mx-1 px-1 py-3.5 font-medium text-foreground underline decoration-foreground/45 decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-foreground motion-reduce:transition-none",
-                  // Stretched over the card, focus ring included.
-                  isOpen &&
-                    "after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring",
-                )}
+                className="-mx-1 px-1 py-3.5 font-medium text-foreground underline decoration-foreground/45 decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-foreground motion-reduce:transition-none"
               >
                 {title}
               </OutLink>
@@ -131,6 +127,14 @@ export function RowCard({
         </div>
         {description && <p>{description}</p>}
       </div>
+      {isOpen && href && (
+        <OutLink
+          href={href}
+          draggable={false}
+          aria-label="Email me about this open spot"
+          className="absolute inset-0 rounded-lg focus-visible:-outline-offset-2"
+        />
+      )}
     </div>
   );
 }

@@ -48,10 +48,8 @@ export const Linked: Story = {
 export const Open: Story = {
   args: { shape: "flower", href: "mailto:name@example.com", dates: "Next", isOpen: true },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "[Company]" })).toHaveAttribute(
-      "href",
-      "mailto:name@example.com",
-    );
+    const link = canvas.getByRole("link", { name: "Email me about this open spot" });
+    await expect(link).toHaveAttribute("href", "mailto:name@example.com");
   },
 };
 
