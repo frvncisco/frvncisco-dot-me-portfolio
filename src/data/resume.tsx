@@ -9,7 +9,7 @@ type HistoryEntry = Mark & {
   start?: string;
   end?: string;
   description?: string;
-  /** Where the name leads: the site of the company or school, or the certificate. */
+  /** Where the name leads: the site of the company or school, or the page of the course or certificate. */
   url?: string;
 };
 type Job = HistoryEntry & { company: string; title: string };
@@ -129,7 +129,7 @@ export const DATA = {
     {
       logo: "/logos/qtbipoc-design.webp",
       school: "QTBIPOC Design",
-      url: "https://qtbipoc.design/",
+      url: "https://qtbipoc.design/ux-bootcamp",
       degree: "UX Bootcamp",
       end: "2024",
     },
