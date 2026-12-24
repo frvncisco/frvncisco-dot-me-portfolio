@@ -17,6 +17,8 @@ export type Mark = {
 type RowCardProps = Mark & {
   /** The company, school, group or tool. */
   title: string;
+  /** Where the title leads. */
+  href?: string;
   /** The job there, after a slash. */
   role?: string;
   dates?: string;
@@ -25,7 +27,15 @@ type RowCardProps = Mark & {
 };
 
 // One job, course, group of skills or tool, all in one type size. Goes inside Tabs.
-export function RowCard({ shape = "ball", logo, title, role, dates, description }: RowCardProps) {
+export function RowCard({
+  shape = "ball",
+  logo,
+  title,
+  href,
+  role,
+  dates,
+  description,
+}: RowCardProps) {
   return (
     <div className="flex items-start gap-4 rounded-lg bg-muted p-4 transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border">
       <div
@@ -51,7 +61,19 @@ export function RowCard({ shape = "ball", logo, title, role, dates, description 
       <div className="flex min-h-(--row-mark-sm) min-w-0 flex-1 flex-col justify-center gap-0.5 text-small text-muted-foreground">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="min-w-0 font-sans text-small">
-            <span className="font-medium text-foreground">{title}</span>
+            {href ? (
+              // Underlined like the nav's links. The padding makes it easy to tap and moves nothing.
+              // Not draggable, because that would get in the way of dragging a list that moves.
+              <a
+                href={href}
+                draggable={false}
+                className="relative -mx-1 px-1 py-3.5 font-medium text-foreground underline decoration-foreground/45 decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-foreground motion-reduce:transition-none"
+              >
+                {title}
+              </a>
+            ) : (
+              <span className="font-medium text-foreground">{title}</span>
+            )}
             {role && `\u00a0/ ${role}`}
           </h2>
           {dates && <p className="whitespace-nowrap tabular-nums">{dates}</p>}

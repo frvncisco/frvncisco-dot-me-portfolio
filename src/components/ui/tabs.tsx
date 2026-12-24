@@ -86,7 +86,12 @@ export function TabsContent({
         {rows}
       </ul>
       {loops && (
-        <ul aria-hidden="true" inert className="flex shrink-0 flex-col gap-2">
+        // Its links work with a mouse or a finger, and are left out for keyboards and screen readers.
+        <ul
+          aria-hidden="true"
+          ref={(copy) => copy?.querySelectorAll("a").forEach((link) => (link.tabIndex = -1))}
+          className="flex shrink-0 flex-col gap-2"
+        >
           {rows}
         </ul>
       )}

@@ -29,7 +29,7 @@ export const Desktop: Story = {
     await expect(canvas.getByRole("link", { name: "Francisco Santana, home" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Work with me" })).toHaveAttribute(
       "href",
-      "/about#contact",
+      "/about",
     );
     await expect(canvas.getByRole("link", { name: "About" })).toHaveAttribute(
       "aria-current",

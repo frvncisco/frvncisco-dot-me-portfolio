@@ -9,6 +9,8 @@ type HistoryEntry = Mark & {
   start?: string;
   end?: string;
   description?: string;
+  /** Where the name leads: the site of the company or school, or the certificate. */
+  url?: string;
 };
 type Job = HistoryEntry & { company: string; title: string };
 type Course = HistoryEntry & { school: string; degree: string };
@@ -35,7 +37,7 @@ export const DATA = {
     detail: "I take interfaces from first sketch to shipped\u00a0code.",
   },
   // The button at the top right of every page.
-  cta: { label: "Work with me", href: "/about#contact" },
+  cta: { label: "Work with me", href: "/about" },
   // What Francisco knows. The programs used to do it are in `tools`.
   skills: [
     {
@@ -90,12 +92,14 @@ export const DATA = {
     {
       logo: "/logos/niche.svg",
       company: "Niche",
+      url: "https://www.niche.com/",
       title: "Senior Frontend Software Engineer",
       end: "2026",
     },
     {
       logo: "/logos/niche.svg",
       company: "Niche",
+      url: "https://www.niche.com/",
       title: "Frontend Software Engineer",
       start: "2021",
       end: "2026",
@@ -105,6 +109,7 @@ export const DATA = {
     {
       logo: "/logos/blackhawk-network.webp",
       company: "Blackhawk Network",
+      url: "https://blackhawknetwork.com/",
       title: "Software Engineer",
       start: "2019",
       end: "2021",
@@ -116,24 +121,30 @@ export const DATA = {
     {
       logo: "/logos/coursera.svg",
       school: "Coursera",
+      // Placeholder until there is the address of the certificate itself.
+      url: "https://www.coursera.org/",
       degree: "Google AI Essentials",
       end: "2026",
     },
     {
       logo: "/logos/qtbipoc-design.webp",
       school: "QTBIPOC Design",
+      url: "https://qtbipoc.design/",
       degree: "UX Bootcamp",
       end: "2024",
     },
     {
       logo: "/logos/coursera.svg",
       school: "Coursera",
+      // Placeholder until there is the address of the certificate itself.
+      url: "https://www.coursera.org/",
       degree: "Google UX Design Professional Certificate",
       end: "2024",
     },
     {
-      logo: "/logos/unh.webp",
+      logo: "/logos/unh.svg",
       school: "University of New Hampshire",
+      url: "https://www.unh.edu/",
       degree: "BS in Computer Science",
       end: "2019",
     },

@@ -23,6 +23,7 @@ const TABS = [
       shape: job.shape,
       logo: job.logo,
       title: job.company,
+      href: job.url,
       role: job.title,
       dates: dates(job),
       description: job.description,
@@ -34,6 +35,7 @@ const TABS = [
       shape: course.shape,
       logo: course.logo,
       title: course.school,
+      href: course.url,
       dates: dates(course),
       description: course.degree,
     })),
@@ -59,7 +61,7 @@ const TABS = [
 ];
 
 // Opens the About page, title included: who Francisco is on the left, the résumé in tabs on the
-// right. Stacked below lg. There is no Contact page: the nav's button lands on the links.
+// right. Stacked below lg. There is no Contact page: the nav's button leads here.
 export function AboutIntro() {
   return (
     <div className="grid gap-8 px-5 pt-8 pb-10 md:gap-12 md:px-8 md:pt-12 md:pb-16 lg:grid-cols-2 lg:gap-16">

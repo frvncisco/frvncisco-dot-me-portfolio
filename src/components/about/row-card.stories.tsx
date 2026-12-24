@@ -31,6 +31,21 @@ export const Job: Story = {
   },
 };
 
+export const Linked: Story = {
+  args: {
+    title: "[School]",
+    href: "https://example.com/",
+    role: undefined,
+    description: "[Certificate]",
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "[School]" })).toHaveAttribute(
+      "href",
+      "https://example.com/",
+    );
+  },
+};
+
 export const Skills: Story = {
   args: {
     shape: "tower",

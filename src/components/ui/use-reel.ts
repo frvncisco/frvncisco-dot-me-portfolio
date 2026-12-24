@@ -6,6 +6,7 @@ const FADE = 64;
 const FADE_TOP = 12;
 const SPEED = 20; // px per second
 const HOVER_SPEED = 10;
+const DRAG_FROM = 4; // px the mouse moves before a press is a drag, so that links can be clicked.
 const HOLD = 800; // How long the list waits after someone scrolls it, in ms.
 
 // Moves a list that is taller than its panel: it drifts upward without end, slows under the pointer,
@@ -33,7 +34,8 @@ export function useReel() {
     let focused = false;
     let touching = false;
     let heldUntil = 0;
-    let drag: { y: number; top: number } | null = null;
+    let press: { y: number; top: number } | null = null;
+    let dragging = false;
     let top = 0; // Kept here because some browsers round scrollTop.
     let frame = 0;
     let last = 0;
@@ -55,14 +57,15 @@ export function useReel() {
     };
 
     const fade = () => {
-      const left = panel.scrollHeight - panel.clientHeight - panel.scrollTop;
+      // Not scrollHeight: it counts the rows while they are still sliding in.
+      const left = list.offsetHeight - panel.clientHeight - panel.scrollTop;
       setVar("--fade", moves ? FADE : Math.min(Math.max(left, 0), FADE));
       setVar("--fade-top", moves ? FADE_TOP : Math.min(Math.max(panel.scrollTop, 0), FADE_TOP));
     };
 
     const step = (now: number) => {
       frame = 0;
-      if (!moves || !onScreen || focused || drag) return;
+      if (!moves || !onScreen || focused || dragging) return;
       const seconds = last ? Math.min(now - last, 100) / 1000 : 0;
       last = now;
       if (!touching && now >= heldUntil) moveTo(top + seconds * (hovered ? HOVER_SPEED : SPEED));
@@ -89,7 +92,7 @@ export function useReel() {
 
     const onScroll = () => {
       // Anything but our own movement holds the drift, momentum included.
-      if (!drag && Math.abs(panel.scrollTop - top) >= 1) {
+      if (!dragging && Math.abs(panel.scrollTop - top) >= 1) {
         top = panel.scrollTop;
         heldUntil = performance.now() + HOLD;
       }
@@ -101,8 +104,9 @@ export function useReel() {
     const onLeave = () => {
       hovered = false;
     };
-    const onFocus = () => {
-      focused = panel.matches(":focus-visible");
+    // The panel or a link in it.
+    const onFocus = ({ target }: FocusEvent) => {
+      focused = target instanceof Element && target.matches(":focus-visible");
     };
     const onBlur = () => {
       focused = false;
@@ -111,18 +115,27 @@ export function useReel() {
     const onDown = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") touching = true;
       else if (moves && event.button === 0) {
-        drag = { y: event.clientY, top: panel.scrollTop };
-        panel.setPointerCapture(event.pointerId);
-        panel.dataset.dragging = "";
+        press = { y: event.clientY, top: panel.scrollTop };
       }
     };
     const onMove = (event: PointerEvent) => {
-      if (drag) moveTo(drag.top + drag.y - event.clientY);
+      if (!press) return;
+      // Let go outside the panel before the drag began.
+      if (!event.buttons) return onUp();
+      const moved = press.y - event.clientY;
+      if (!dragging && Math.abs(moved) >= DRAG_FROM) {
+        dragging = true;
+        press = { y: event.clientY, top: panel.scrollTop };
+        // From here the press belongs to the panel, so letting go over a link doesn't open it.
+        panel.setPointerCapture(event.pointerId);
+        panel.dataset.dragging = "";
+      } else if (dragging) moveTo(press.top + moved);
     };
     const onUp = () => {
       touching = false;
-      if (!drag) return;
-      drag = null;
+      press = null;
+      if (!dragging) return;
+      dragging = false;
       delete panel.dataset.dragging;
       start();
     };
@@ -149,8 +162,8 @@ export function useReel() {
     panel.addEventListener("scroll", onScroll, { passive: true, signal });
     panel.addEventListener("pointerenter", onEnter, { signal });
     panel.addEventListener("pointerleave", onLeave, { signal });
-    panel.addEventListener("focus", onFocus, { signal });
-    panel.addEventListener("blur", onBlur, { signal });
+    panel.addEventListener("focusin", onFocus, { signal });
+    panel.addEventListener("focusout", onBlur, { signal });
     panel.addEventListener("pointerdown", onDown, { signal });
     panel.addEventListener("pointermove", onMove, { signal });
     panel.addEventListener("pointerup", onUp, { signal });
