@@ -8,7 +8,7 @@ type HeroPicture = { picture: PictureName; center: Center; phoneCenter?: Center 
 
 const PICTURES: HeroPicture[] = [
   { picture: "eclipse", center: [0.72, 0.36], phoneCenter: [0.62, 0.3] },
-  { picture: "bypass", center: [0.5, 0.5] },
+  { picture: "current", center: [0.5, 0.5] },
   { picture: "bloom", center: [0.66, 0.42] },
   { picture: "shelves", center: [0.5, 0.5] },
   { picture: "steps", center: [0.5, 0.5] },

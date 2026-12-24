@@ -27,7 +27,18 @@ export type GrainOptions = {
 const WRAP = TILE - 1;
 const FRAME_MS = 33; // about 30 pictures a second
 const BUDGET_MS = 8; // drawing time per screen refresh, shared by every picture on the page
-const EDGE_STEP = 0.1; // neighbors that differ by more than this have a hard edge between them
+const EDGE_STEP = 0.04; // neighbors that differ by more than this have an edge between them
+// Spread so that an edge at any angle crosses them one by one. In samples.
+const EDGE_POINTS = [
+  [0.09, -0.28],
+  [-0.09, 0.28],
+  [0.47, 0.09],
+  [-0.28, -0.47],
+  [-0.47, 0.47],
+  [-0.66, -0.09],
+  [0.28, 0.66],
+  [0.66, -0.66],
+] as const;
 const MAX_PIXELS = 8e6;
 const SLOW_MS = 40;
 const TOO_SLOW_MS = 64; // under about eight pictures a second looks broken
@@ -123,16 +134,14 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
     return samples;
   }
 
-  // One row of samples, with the hard edges averaged over a few points so they aren't jagged. Only
-  // edges pay for that. Two points are enough while it moves, and a slow device skips it.
+  // One row of samples, with the hard edges averaged over eight points so they aren't jagged. The
+  // points reach a little past the sample, which hides the steps between samples. Only edges pay.
   function smoothRow(y: number) {
     const middle = samplesAt(y);
-    if (slow && block > 1) return middle;
-    const count = Math.ceil(width / block) + 1;
     const up = samplesAt(Math.max(0, y - block));
     const down = samplesAt(Math.min(height - 1, y + block));
-    const near = block * 0.15;
-    const far = block * 0.45;
+    const count = Math.ceil(width / block) + 1;
+    const reach = block > density ? block * 1.35 : block; // wider when samples are far apart
     for (let i = 0; i < count; i++) {
       const value = middle[i];
       const left = i > 0 ? middle[i - 1] : value;
@@ -147,10 +156,9 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
         continue;
       }
       const x = Math.min(i * block, width - 1);
-      const two = shadeAt(x + near, y + far) + shadeAt(x - near, y - far);
-      smoothed[i] = running
-        ? two / 2
-        : (two + shadeAt(x - far, y + near) + shadeAt(x + far, y - near)) / 4;
+      let sum = 0;
+      for (const [dx, dy] of EDGE_POINTS) sum += shadeAt(x + dx * reach, y + dy * reach);
+      smoothed[i] = sum / EDGE_POINTS.length;
     }
     return smoothed;
   }
@@ -221,7 +229,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
         const elapsed = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
         lastFrame = now;
         played += elapsed;
-        time = settle(picture.still, played);
+        time = settle(picture, played);
         block = slow ? density * 2 : density;
       } else if (stale) {
         block = density; // a quick pass first

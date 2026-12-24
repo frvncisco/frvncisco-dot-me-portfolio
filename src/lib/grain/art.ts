@@ -12,6 +12,8 @@ export type Center = readonly [x: number, y: number];
 type Picture = {
   /** Sets the picture up for a size, then gives its shades at any moment. */
   prepare: (box: Box, center: Center) => (time: number) => Shade;
+  /** How fast it starts when it plays. At 1, one loop would take LOOP seconds. */
+  pace: number;
   /** The second in the loop that makes the best still. */
   still: number;
 };
@@ -24,6 +26,7 @@ const TILT = -0.5;
 // Tilted rings that spread out: each has one hard edge and one grainy fade, and they dim with
 // distance. The first 2% of a ring is blended, so the hard edge isn't jagged.
 const eclipse: Picture = {
+  pace: 0.65,
   still: 6,
   prepare: ({ width, height }, [cx, cy]) => {
     const cos = Math.cos(TILT);
@@ -45,6 +48,7 @@ const eclipse: Picture = {
 
 // A dark curve with light rising behind it.
 const horizon: Picture = {
+  pace: 0.65,
   still: 6,
   prepare: ({ width, height }, [cx, cy]) => {
     const radius = Math.max(width * 0.62, height * 0.8);
@@ -66,45 +70,33 @@ const horizon: Picture = {
 
 const UNIT = 120;
 
-// Five parallel lanes that bend twice, with light running along them.
-const bypass: Picture = {
+const RIBBON = UNIT * 2.5; // from one wavy ribbon to the next
+const WAVE = UNIT * 4; // one wave from top to bottom
+const DISC = UNIT * 0.82;
+
+// Wavy ribbons in mirrored pairs, with a disc in each opening between them.
+const current: Picture = {
+  pace: 0.65,
   still: 6,
-  prepare: ({ width, height }, [cx, cy]) => {
-    const radius = UNIT * 2.7;
-    const lane = UNIT * 0.85;
-    const half = radius * Math.PI;
-    return (time) => (px, py) => {
-      const x = px - width * cx + radius;
-      const y = py - height * cy - radius;
-      let across: number;
-      let along: number;
-      if (y > -radius) {
-        if (x < 0) {
-          across = y;
-          along = x;
-        } else {
-          across = Math.sqrt(x * x + (y + radius) ** 2) - radius;
-          along = radius * Math.atan2(x, y + radius);
-        }
-      } else {
-        const dx = x - 2 * radius;
-        const dy = y + radius;
-        if (dx > 0) {
-          across = dy + radius;
-          along = half + dx;
-        } else {
-          across = radius - Math.sqrt(dx * dx + dy * dy);
-          along = half - radius * Math.atan2(-dx, -dy);
-        }
-      }
-      const position = across / lane + 2.5;
-      if (position < 0 || position >= 5) return 0.04;
-      const index = Math.floor(position);
-      const fade = 1 - (position - index);
-      const wave =
-        0.5 + 0.5 * Math.cos(TURN * (along / (UNIT * 13) - (time * 3) / LOOP + index * 0.09));
-      return 0.05 + 0.9 * fade * fade * (0.55 + 0.45 * wave * wave);
-    };
+  prepare: () => (time) => (x, y) => {
+    const down = y / WAVE + time / LOOP;
+    const ribbon = Math.floor(x / RIBBON);
+    const side = ribbon & 1 ? -1 : 1;
+    const middle = (ribbon + 0.5) * RIBBON + side * Math.cos(TURN * down) * UNIT * 0.42;
+    const across = (x - middle) / (UNIT * 0.62);
+    if (across > -1 && across < 1) {
+      const fade = (1 - across) / 2;
+      return 0.05 + 0.9 * fade * fade;
+    }
+    const gap = Math.round(x / RIBBON);
+    const turn = down - (gap & 1 ? 0.5 : 0);
+    const dx = x - gap * RIBBON;
+    const dy = (turn - Math.round(turn)) * WAVE;
+    if (dx * dx + dy * dy < DISC * DISC) {
+      const fade = clamp(0.5 - dy / (DISC * 2));
+      return 0.06 + 0.9 * fade * fade;
+    }
+    return 0.04;
   },
 };
 
@@ -114,6 +106,7 @@ const FIRST = UNIT * 0.42;
 
 // One flower whose rings of petals open outward.
 const bloom: Picture = {
+  pace: 0.2,
   still: 6,
   prepare: ({ width, height }, [cx, cy]) => {
     // Angles and logarithms cost too much for every frame, so whole pixels keep theirs. A row is
@@ -179,6 +172,7 @@ const BALLS: Record<number, readonly [start: number, way: 1 | -1]> = {
 
 // Long shelves that fade in turns, with a few balls rolling along them.
 const shelves: Picture = {
+  pace: 0.15,
   still: 0,
   prepare:
     ({ width }) =>
@@ -201,6 +195,7 @@ const shelves: Picture = {
 
 // Rows of long blocks, each row one step further along.
 const steps: Picture = {
+  pace: 0.65,
   still: 6,
   prepare: () => (time) => (x, y) => {
     const row = Math.floor(y / UNIT);
@@ -209,17 +204,16 @@ const steps: Picture = {
   },
 };
 
-export const PICTURES = { eclipse, horizon, bypass, bloom, shelves, steps };
+export const PICTURES = { eclipse, horizon, current, bloom, shelves, steps };
 export type PictureName = keyof typeof PICTURES;
 
 /** A moving picture plays once: it slows down for this many seconds, then rests on its still. */
 export const SETTLE = 15;
-const PACE = 0.65; // how fast it starts; at 1, one loop would take LOOP seconds
 
-/** The moment to show after `elapsed` seconds of movement, for a picture that rests at `still`. */
-export function settle(still: number, elapsed: number) {
+/** The moment to show after `elapsed` seconds of movement. */
+export function settle({ pace, still }: Pick<Picture, "pace" | "still">, elapsed: number) {
   const left = Math.max(0, 1 - elapsed / SETTLE);
-  return still - ((PACE * SETTLE) / 2) * left * left;
+  return still - ((pace * SETTLE) / 2) * left * left;
 }
 
 /** One of the list at random, but never the one shown last. */

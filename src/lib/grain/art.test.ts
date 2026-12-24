@@ -19,7 +19,7 @@ for (const [name, picture] of Object.entries(PICTURES)) {
 }
 
 test("a moving picture starts at its pace, slows down and rests on its still", () => {
-  const at = (elapsed: number) => settle(6, elapsed);
+  const at = (elapsed: number) => settle({ pace: 0.65, still: 6 }, elapsed);
   assert.ok(Math.abs((at(0.01) - at(0)) / 0.01 - 0.65) < 0.01);
   assert.ok(at(1) - at(0) > at(11) - at(10));
   assert.equal(at(SETTLE), 6);
