@@ -36,21 +36,39 @@ export const DATA = {
   },
   // The button at the top right of every page.
   cta: { label: "Work with me", href: "/about#contact" },
-  // What Francisco knows, apart from the programs used to do it.
+  // What Francisco knows. The programs used to do it are in `tools`.
   skills: [
-    { shape: "pinwheel", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
-    { shape: "tower", label: "Design systems", items: ["Design tokens", "Radix"] },
-    { shape: "pipe", label: "Backend", items: ["Node.js", "Python"] },
+    {
+      shape: "pinwheel",
+      label: "Frontend",
+      items: ["React", "TypeScript", "JavaScript", "Next.js", "HTML", "CSS", "Tailwind CSS"],
+    },
+    {
+      shape: "tower",
+      label: "Design",
+      items: ["Design systems", "Web accessibility", "shadcn/ui"],
+    },
+    {
+      shape: "coil",
+      label: "Testing",
+      items: ["React Testing Library", "Jest", "Vitest", "Playwright"],
+    },
+    { shape: "pipe", label: "Backend", items: ["Node.js", "Python", "PostgreSQL"] },
   ] satisfies SkillGroup[] as SkillGroup[],
-  // Logos are square SVGs with their own margin, from the CC0 set github.com/gilbarbara/logos.
+  // Logos are square SVGs with their own margin, from the CC0 sets github.com/gilbarbara/logos and
+  // (Ghostty) github.com/simple-icons/simple-icons.
   tools: [
     { logo: "/logos/figma.svg", name: "Figma", use: "Design" },
     { logo: "/logos/penpot.svg", name: "Penpot", use: "Design" },
     { logo: "/logos/storybook.svg", name: "Storybook", use: "Component library" },
-    { logo: "/logos/vitest.svg", name: "Vitest", use: "Unit tests" },
-    { logo: "/logos/playwright.svg", name: "Playwright", use: "Browser tests" },
+    { logo: "/logos/claude-code.svg", name: "Claude Code", use: "AI coding" },
+    { logo: "/logos/vscode.svg", name: "VS Code", use: "Code editor" },
+    { logo: "/logos/ghostty.svg", name: "Ghostty", use: "Terminal" },
     { logo: "/logos/git.svg", name: "Git", use: "Version control" },
+    { logo: "/logos/github.svg", name: "GitHub", use: "Code hosting and review" },
+    { logo: "/logos/vercel.svg", name: "Vercel", use: "Hosting" },
     { logo: "/logos/docker.svg", name: "Docker", use: "Containers" },
+    { logo: "/logos/obsidian.svg", name: "Obsidian", use: "Notes" },
   ] satisfies Tool[] as Tool[],
   // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
