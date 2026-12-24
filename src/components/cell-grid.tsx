@@ -20,13 +20,3 @@ export function CellGrid({
     />
   );
 }
-
-// The empty band before the footer. After a grid it skips its top rule, which the grid already has.
-export function Spacer() {
-  return (
-    <div
-      aria-hidden="true"
-      className="h-32 shrink-0 border-y bg-background [[data-cells]+&]:border-t-0"
-    />
-  );
-}

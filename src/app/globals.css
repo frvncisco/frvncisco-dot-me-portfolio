@@ -16,7 +16,7 @@
   /* Titles keep the large-size cut of Fraunces at every size; the browser would otherwise follow the
      font size. */
   --font-heading--font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0;
-  /* The name in the footer is small, so there the cut does follow the font size. */
+  /* The wordmark is small, so there the cut does follow the font size. */
   --font-name: var(--font-fraunces);
   --font-name--font-variation-settings: "SOFT" 0, "WONK" 0;
   --font-sans: var(--font-geist-sans);

@@ -60,10 +60,6 @@
   --text-menu--line-height: 3rem;
   --text-menu--letter-spacing: 0px;
   --text-menu--font-weight: 400;
-  --text-footer-name: 1.375rem;
-  --text-footer-name--line-height: 1.364;
-  --text-footer-name--letter-spacing: 0px;
-  --text-footer-name--font-weight: 400;
   --text-h3: 1.125rem;
   --text-h3--line-height: 1.389;
   --text-h3--letter-spacing: 0px;
@@ -130,8 +126,6 @@
     --text-h2: 2.25rem;
     --text-h2--line-height: 2.75rem;
     --text-wordmark: 1.5rem;
-    --text-footer-name: 1.75rem;
-    --text-footer-name--line-height: 2.25rem;
     --text-h3: 1.25rem;
     --text-h3--line-height: 1.75rem;
     --text-body-lg: 1.25rem;
@@ -172,8 +166,6 @@
   --header-art: 120px;
   --header-art-mobile: 168px;
   --header-overlap: 240px;
-  --footer-height: 420px;
-  --footer-height-mobile: 300px;
   --textarea-min: 120px;
   --section-pad: 96px;
   --strip-height: 8px;

@@ -24,7 +24,6 @@ const twMerge = extendTailwindMerge({
         "meta",
         "code",
         "wordmark",
-        "footer-name",
       ],
     },
   },

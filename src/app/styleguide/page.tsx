@@ -26,7 +26,6 @@ const TYPE = [
   ["meta", "font-mono text-meta", "NICHE · 2024"],
   ["code", "font-mono text-code", "const ui = details;"],
   ["wordmark", "font-name text-wordmark", "Francisco Santana"],
-  ["footer-name", "font-name text-footer-name italic", "Francisco Santana"],
 ];
 
 export default function StyleguidePage() {
