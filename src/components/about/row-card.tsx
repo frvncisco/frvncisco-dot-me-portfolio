@@ -23,10 +23,17 @@ type RowCardProps = Mark & {
 // One job, course, group of skills or tool. Goes inside Tabs, and stacks its date in a narrow one.
 export function RowCard({ shape = "ball", logo, title, detail, dates, description }: RowCardProps) {
   return (
-    <div className="flex items-start gap-4 rounded-lg bg-muted p-4 forced-colors:border">
+    <div className="flex items-start gap-4 rounded-lg bg-muted p-4 transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border">
       <div className="flex size-(--row-mark-sm) shrink-0 items-center justify-center overflow-hidden rounded-md border bg-surface-2">
         {logo ? (
-          <Image src={logo} alt="" width={48} height={48} className="size-full object-cover" />
+          <Image
+            src={logo}
+            alt=""
+            width={48}
+            height={48}
+            draggable={false}
+            className="size-full object-cover"
+          />
         ) : (
           // Unoptimized: it is already small, and grain doesn't survive being compressed again.
           <Image src={`/shapes/${shape}.webp`} alt="" width={32} height={32} unoptimized />

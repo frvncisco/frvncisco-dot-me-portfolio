@@ -53,7 +53,7 @@ export const Keyboard: Story = {
   },
 };
 
-// More than four rows: the fifth peeks out under the fade, and the rest is a scroll away.
+// More than four rows: the fifth peeks out under the fade, and the list drifts and loops.
 export const ManyRows: Story = {
   render: (args) => (
     <Tabs {...args}>
@@ -71,19 +71,24 @@ export const ManyRows: Story = {
       </TabsPanels>
     </Tabs>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent }) => {
     const panel = canvas.getByRole("tabpanel");
-    const fade = () => panel.style.getPropertyValue("--fade");
-    const bottom = panel.getBoundingClientRect().bottom;
-    await waitFor(() => expect(fade()).toBe("64px"));
+    const bottom = (row: string) => canvas.getAllByText(row)[0].getBoundingClientRect().bottom;
     await waitFor(() =>
-      expect(panel.getBoundingClientRect().bottom).toBeLessThan(
-        canvas.getByText("Row 5").getBoundingClientRect().bottom,
-      ),
+      expect(panel.getBoundingClientRect().bottom).toBeLessThan(bottom("Row 5") + panel.scrollTop),
     );
-    await expect(canvas.getByText("Row 4").getBoundingClientRect().bottom).toBeLessThan(bottom);
-    panel.scrollTop = panel.scrollHeight;
-    await waitFor(() => expect(fade()).toBe("0px"));
+    await expect(panel.getBoundingClientRect().bottom).toBeGreaterThan(bottom("Row 4"));
+    // The copy that closes the loop is only for the eyes.
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(7);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    await waitFor(() => expect(panel.scrollTop).toBeGreaterThan(2));
+    // Keyboard focus stops it.
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(panel).toHaveFocus();
+    const stopped = panel.scrollTop;
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await expect(Math.abs(panel.scrollTop - stopped)).toBeLessThan(1);
   },
 };
 

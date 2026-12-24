@@ -13,7 +13,7 @@ type Story = StoryObj<typeof meta>;
 export const Desktop: Story = {
   globals: { viewport: { value: "desktop" } },
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByRole("heading", { level: 1, name: "About" })).toBeVisible();
+    await expect(canvas.getByRole("heading", { level: 1, name: "About Francisco" })).toBeVisible();
     // Experience is open first.
     await expect(canvas.getByText("Blackhawk Network")).toBeVisible();
     await userEvent.click(canvas.getByRole("tab", { name: "Education" }));

@@ -94,6 +94,26 @@
   }
 }
 
+/* Hides the scrollbar where the content itself shows that there is more. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A row of a tab. --row is its place in the list, from 0. */
+@utility animate-row-in {
+  animation: row-in 320ms ease-out calc(var(--row) * 30ms) both;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
 @keyframes blur-fade {
   from {
     opacity: 0;
