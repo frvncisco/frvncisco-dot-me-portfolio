@@ -1,8 +1,9 @@
 import {
-  LOOP,
   PICTURES,
+  SETTLE,
   navMask,
   quietMask,
+  settle,
   type Center,
   type PictureName,
   type Quiet,
@@ -16,7 +17,7 @@ export type GrainOptions = {
   picture: PictureName;
   center: Center;
   quiet: Quiet;
-  /** Runs on its own, unless the visitor asked for less motion. */
+  /** Plays once on its own, unless the visitor asked for less motion. */
   moving: boolean;
   /** Height in CSS pixels of a nav lying over the top of the picture, or 0. */
   navHeight: number;
@@ -96,6 +97,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   let running = false;
   let coarse = false; // the last picture was the quick version
   let time = picture.still;
+  let played = 0; // seconds of movement so far
   let lastFrame = 0;
   let row = -1; // the next row to draw; -1 between pictures
   let block = 1; // canvas pixels per sample
@@ -106,7 +108,8 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   let shadeAt: Shade = () => 0;
   let mask: Shade = () => 1;
 
-  const canMove = () => options.moving && onScreen && !gaveUp && !reduced.matches;
+  const canMove = () =>
+    options.moving && onScreen && played < SETTLE && !gaveUp && !reduced.matches;
 
   function samplesAt(y: number) {
     const slot = Math.ceil(y / block) % 3;
@@ -216,7 +219,8 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
         } else strikes = 0;
         const elapsed = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
         lastFrame = now;
-        time = (time + elapsed * picture.pace) % LOOP;
+        played += elapsed;
+        time = settle(picture, played);
         block = slow ? density * 2 : density;
       } else if (stale) {
         block = density; // a quick pass first
@@ -240,6 +244,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
     cost += performance.now() - started;
     row = -1;
     context?.putImageData(image, 0, 0);
+    if (running && played >= SETTLE) stale = true; // redraw the resting picture as a still
     return true;
   }
 
@@ -252,6 +257,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   };
   const restart = () => {
     time = picture.still;
+    played = 0;
     lastFrame = 0;
     redraw();
   };

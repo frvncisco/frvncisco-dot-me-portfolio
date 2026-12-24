@@ -21,6 +21,7 @@ type GrainArtProps = {
   phoneCenter?: Center;
   /** How the picture dims behind the words, which are the sibling marked `data-quiet`. */
   quiet: Quiet;
+  /** Plays once: slows down for 15 seconds, then rests. */
   moving?: boolean;
   /** The site's nav lies over the top of the picture, which dims there. */
   underNav?: boolean;

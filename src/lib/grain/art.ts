@@ -11,7 +11,7 @@ export type Box = { width: number; height: number };
 export type Center = readonly [x: number, y: number];
 type Picture = {
   shadeAt: (time: number, box: Box, center: Center) => Shade;
-  /** How fast it runs. At 1, one loop takes LOOP seconds. */
+  /** How fast it starts. At 1, one loop would take LOOP seconds. */
   pace: number;
   /** The second in the loop that makes the best still. */
   still: number;
@@ -67,6 +67,15 @@ const horizon: Picture = {
 
 export const PICTURES = { eclipse, horizon };
 export type PictureName = keyof typeof PICTURES;
+
+/** A moving picture plays once: it slows down for this many seconds, then rests on its still. */
+export const SETTLE = 15;
+
+/** The moment to show after `elapsed` seconds of movement. */
+export function settle({ pace, still }: Pick<Picture, "pace" | "still">, elapsed: number) {
+  const left = Math.max(0, 1 - elapsed / SETTLE);
+  return still - ((pace * SETTLE) / 2) * left * left;
+}
 
 /**
  * Where the words sit. `corner` dims the lower left, for a tall picture. `band` is for a short one:

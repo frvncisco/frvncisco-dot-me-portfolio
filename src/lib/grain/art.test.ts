@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LOOP, navMask, PICTURES, quietMask } from "./art.ts";
+import { LOOP, navMask, PICTURES, quietMask, SETTLE, settle } from "./art.ts";
 
 const box = { width: 1200, height: 700 };
 const points = Array.from({ length: 200 }, (_, i) => [(i * 97) % 1200, (i * 61) % 700]);
@@ -16,6 +16,15 @@ for (const [name, picture] of Object.entries(PICTURES)) {
     }
   });
 }
+
+test("a moving picture starts at its pace, slows down and rests on its still", () => {
+  const picture = PICTURES.eclipse;
+  const at = (elapsed: number) => settle(picture, elapsed);
+  assert.ok(Math.abs((at(0.01) - at(0)) / 0.01 - picture.pace) < 0.01);
+  assert.ok(at(1) - at(0) > at(11) - at(10));
+  assert.equal(at(SETTLE), picture.still);
+  assert.equal(at(SETTLE + 60), picture.still);
+});
 
 test("the corner mask dims the words and leaves the far side alone", () => {
   const mask = quietMask("corner", box, { right: 600, top: 400 });
