@@ -4,20 +4,20 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-// shadcn's Tabs in Nightframe's look. The panels are a container, so their cards can follow its width.
+// shadcn's Tabs in Nightframe's look. Four one-word tabs fit a 320px screen. The panels are a container, so their cards can follow its width.
 export function Tabs({ className, ...props }: ComponentProps<typeof TabsPrimitive.Root>) {
   return <TabsPrimitive.Root className={cn("@container min-w-0", className)} {...props} />;
 }
 
 export function TabsList({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>) {
-  return <TabsPrimitive.List className={cn("mb-4 flex gap-1", className)} {...props} />;
+  return <TabsPrimitive.List className={cn("mb-4 flex @sm:gap-1", className)} {...props} />;
 }
 
 export function TabsTrigger({ className, ...props }: ComponentProps<typeof TabsPrimitive.Trigger>) {
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "min-h-(--control-touch) min-w-(--control-touch) cursor-pointer rounded-md px-3 text-button text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-surface-2 data-[state=active]:text-foreground motion-reduce:transition-none @lg:px-4 forced-colors:data-[state=active]:border",
+        "min-h-(--control-touch) min-w-(--control-touch) cursor-pointer rounded-md px-2 text-button-sm text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-surface-2 data-[state=active]:text-foreground motion-reduce:transition-none @sm:px-3 @sm:text-button @lg:px-4 forced-colors:data-[state=active]:border",
         className,
       )}
       // Radix focuses the tab by script on a click, which would show the keyboard's focus ring.

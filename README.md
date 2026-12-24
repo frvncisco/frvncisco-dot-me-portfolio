@@ -6,13 +6,13 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 
 ## Pages
 
-| Route                           | Contents                                  | Gated by       |
-| ------------------------------- | ----------------------------------------- | -------------- |
-| `/`                             | Hero                                      | always on      |
-| `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
-| `/about`                        | About, work experience, education, skills | always on      |
-| `/work`                         | Projects                                  | `FEATURE_WORK` |
-| `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
+| Route                           | Contents                                    | Gated by       |
+| ------------------------------- | ------------------------------------------- | -------------- |
+| `/`                             | Hero                                        | always on      |
+| `/styleguide`                   | Colors and type scale (not indexed)         | always on      |
+| `/about`                        | About, experience, education, skills, tools | always on      |
+| `/work`                         | Projects                                    | `FEATURE_WORK` |
+| `/writings`, `/writings/[slug]` | MDX writings (the blog)                     | `FEATURE_BLOG` |
 
 ## Getting started
 

@@ -35,15 +35,16 @@ export const DATA = {
   },
   // The button at the top right of every page.
   cta: { label: "Work with me", href: "/about#contact" },
+  // What Francisco knows, apart from the programs used to do it.
   skills: [
     { shape: "pinwheel", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
-    { shape: "tower", label: "Design systems", items: ["Storybook", "Design tokens", "Radix"] },
-    {
-      shape: "pipe",
-      label: "Backend and tooling",
-      items: ["Node.js", "Python", "Docker", "Git", "Vitest", "Playwright"],
-    },
+    { shape: "tower", label: "Design systems", items: ["Design tokens", "Radix"] },
+    { shape: "pipe", label: "Backend", items: ["Node.js", "Python"] },
+  ] satisfies SkillGroup[] as SkillGroup[],
+  tools: [
     { shape: "quarter", label: "Design", items: ["Figma", "Penpot"] },
+    { shape: "wheel", label: "Testing", items: ["Storybook", "Vitest", "Playwright"] },
+    { shape: "coil", label: "Development", items: ["Git", "Docker"] },
   ] satisfies SkillGroup[] as SkillGroup[],
   // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
