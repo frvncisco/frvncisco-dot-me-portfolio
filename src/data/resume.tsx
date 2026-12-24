@@ -90,7 +90,7 @@ export const DATA = {
 
   // The empty slot on top of the jobs, while Francisco is looking. Set to null to take it away.
   nextJob: {
-    shape: "pinwheel",
+    shape: "flower",
     company: "Your company",
     title: "Frontend Design Engineer",
     when: "Next",
@@ -147,7 +147,7 @@ export const DATA = {
       school: "Coursera",
       // Placeholder until there is the address of the certificate itself.
       url: "https://www.coursera.org/",
-      degree: "Google UX Design Professional Certificate",
+      degree: "Google UX Design",
       end: "2024",
     },
     {

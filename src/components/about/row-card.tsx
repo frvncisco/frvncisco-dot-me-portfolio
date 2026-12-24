@@ -5,7 +5,16 @@ import { cn } from "@/lib/utils";
 
 // Stills of Nightframe's grain shapes, in public/shapes.
 export type ShapeName =
-  "arch" | "ball" | "coil" | "petal" | "pinwheel" | "pipe" | "quarter" | "tower" | "wheel";
+  | "arch"
+  | "ball"
+  | "coil"
+  | "flower"
+  | "petal"
+  | "pinwheel"
+  | "pipe"
+  | "quarter"
+  | "tower"
+  | "wheel";
 
 /** What fills the square at the start of a card: a logo, or a shape until there is one. */
 export type Mark = {
@@ -25,7 +34,7 @@ type RowCardProps = Mark & {
   dates?: string;
   /** One line under the title. */
   description?: string;
-  /** An empty slot, for a job that is still to come: a dashed outline, and the shape turns on hover. */
+  /** An empty slot, for a job that is still to come: on grain art, a link all over with `href`. */
   isOpen?: boolean;
 };
 
@@ -44,17 +53,26 @@ export function RowCard({
     <div
       className={cn(
         "group/card flex items-start gap-4 rounded-lg p-4 transition-colors motion-reduce:transition-none forced-colors:border",
-        // The outline sits inside the box, so an open card is as big as the others.
-        isOpen
-          ? "outline-1 -outline-offset-1 outline-muted-foreground/60 outline-dashed hover:bg-muted"
-          : "bg-muted hover:bg-surface-2",
+        isOpen ? "relative isolate overflow-hidden bg-muted" : "bg-muted hover:bg-surface-2",
       )}
     >
+      {isOpen && (
+        // Kept at its own size, so the grain stays sharp and the light stays behind the square.
+        <Image
+          src="/open-slot.webp"
+          alt=""
+          width={640}
+          height={200}
+          unoptimized
+          draggable={false}
+          className="absolute top-0 left-0 -z-1 h-50 min-h-full w-160 max-w-none min-w-full object-cover object-left-top contrast-more:opacity-40 forced-colors:hidden"
+        />
+      )}
       <div
         className={cn(
           "flex size-(--row-mark-sm) shrink-0 items-center justify-center overflow-hidden rounded-md",
           !logo && "border bg-surface-2",
-          isOpen && "border-dashed border-muted-foreground/60 bg-transparent",
+          isOpen && "border-0 bg-background",
         )}
       >
         {logo ? (
@@ -81,7 +99,12 @@ export function RowCard({
           />
         )}
       </div>
-      <div className="flex min-h-(--row-mark-sm) min-w-0 flex-1 flex-col justify-center gap-0.5 text-small text-muted-foreground">
+      <div
+        className={cn(
+          "flex min-h-(--row-mark-sm) min-w-0 flex-1 flex-col justify-center gap-0.5 text-small",
+          isOpen ? "text-foreground" : "text-muted-foreground",
+        )}
+      >
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="min-w-0 font-sans text-small">
             {href ? (
@@ -90,7 +113,12 @@ export function RowCard({
               <OutLink
                 href={href}
                 draggable={false}
-                className="-mx-1 px-1 py-3.5 font-medium text-foreground underline decoration-foreground/45 decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-foreground motion-reduce:transition-none"
+                className={cn(
+                  "-mx-1 px-1 py-3.5 font-medium text-foreground underline decoration-foreground/45 decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-foreground motion-reduce:transition-none",
+                  // Stretched over the card, focus ring included.
+                  isOpen &&
+                    "after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring",
+                )}
               >
                 {title}
               </OutLink>
