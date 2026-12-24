@@ -188,8 +188,9 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
       const shade = next;
       next = blend(i);
       const change = (next - shade) / block;
-      // A still also has less grain behind the words. Too costly for every frame of a moving one.
-      const strength = running ? 1 : 0.4 + 0.6 * mask(x / density, y / density);
+      // A still also has less grain behind the words. A moving picture doesn't, not even once it
+      // rests: any change at that moment would show as a flash.
+      const strength = options.moving ? 1 : 0.4 + 0.6 * mask(x / density, y / density);
       for (let step = 0; step < block && x < width; step++, x++) {
         pixels[at++] =
           palette[(shade + change * step + strength * grain[grainRow | (x & WRAP)]) | 0];
@@ -220,8 +221,6 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
         if (cost > SLOW_MS && !stale) {
           if (slow && cost > TOO_SLOW_MS && ++strikes > 3) {
             gaveUp = true;
-            time = picture.still;
-            stale = true;
             return true;
           }
           slow = true;
@@ -232,8 +231,9 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
         time = settle(picture, played);
         block = slow ? density * 2 : density;
       } else if (stale) {
-        block = density; // a quick pass first
-      } else if (coarse) {
+        // A quick pass first. A moving picture keeps the look it moves with.
+        block = slow ? density * 2 : density;
+      } else if (coarse && !options.moving) {
         block = 1; // then the same still in full detail
       } else {
         lastFrame = 0;
@@ -253,7 +253,6 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
     cost += performance.now() - started;
     row = -1;
     context?.putImageData(image, 0, 0);
-    if (running && played >= SETTLE) stale = true; // redraw the resting picture as a still
     return true;
   }
 
