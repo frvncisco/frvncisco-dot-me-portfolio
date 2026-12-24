@@ -1,9 +1,9 @@
 import type { Project } from "@/components/project-card";
-import type { ShapeName } from "@/components/about/row-card";
+import type { Mark } from "@/components/about/row-card";
 
 // Every row starts with a square: `logo`, a picture in /public, or the shape until there is one.
-type Mark = { shape: ShapeName; logo?: string };
 type SkillGroup = Mark & { label: string; items: readonly string[] };
+type Tool = Mark & { name: string; use: string };
 // A job or a course. Leave out `start` to show only when it finished.
 type HistoryEntry = Mark & {
   start?: string;
@@ -42,11 +42,16 @@ export const DATA = {
     { shape: "tower", label: "Design systems", items: ["Design tokens", "Radix"] },
     { shape: "pipe", label: "Backend", items: ["Node.js", "Python"] },
   ] satisfies SkillGroup[] as SkillGroup[],
+  // Logos are square SVGs with their own margin, from the CC0 set github.com/gilbarbara/logos.
   tools: [
-    { shape: "quarter", label: "Design", items: ["Figma", "Penpot"] },
-    { shape: "wheel", label: "Testing", items: ["Storybook", "Vitest", "Playwright"] },
-    { shape: "coil", label: "Development", items: ["Git", "Docker"] },
-  ] satisfies SkillGroup[] as SkillGroup[],
+    { logo: "/logos/figma.svg", name: "Figma", use: "Design" },
+    { logo: "/logos/penpot.svg", name: "Penpot", use: "Design" },
+    { logo: "/logos/storybook.svg", name: "Storybook", use: "Component library" },
+    { logo: "/logos/vitest.svg", name: "Vitest", use: "Unit tests" },
+    { logo: "/logos/playwright.svg", name: "Playwright", use: "Browser tests" },
+    { logo: "/logos/git.svg", name: "Git", use: "Version control" },
+    { logo: "/logos/docker.svg", name: "Docker", use: "Containers" },
+  ] satisfies Tool[] as Tool[],
   // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
     { href: "/work", label: "Work", flag: "work" },
@@ -88,7 +93,20 @@ export const DATA = {
       description: "Storefront features for branded gift cards, in React and Django.",
     },
   ] satisfies Job[] as Job[],
+  // Newest first, certificates included.
   education: [
+    {
+      shape: "pinwheel",
+      school: "Coursera",
+      degree: "Google AI Essentials",
+      end: "Nov 2026",
+    },
+    {
+      shape: "arch",
+      school: "QTBIPOC Design",
+      degree: "UX Bootcamp",
+      end: "Dec 2024",
+    },
     {
       shape: "petal",
       school: "Coursera",

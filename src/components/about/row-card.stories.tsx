@@ -39,6 +39,8 @@ export const Skills: Story = {
   },
 };
 
-export const WithLogo: Story = { args: { logo: "/me.jpeg" } };
+export const WithLogo: Story = {
+  args: { logo: "/logos/figma.svg", title: "Figma", detail: "Design" },
+};
 
 export const OnPhone: Story = { globals: { viewport: { value: "mobile1" } } };

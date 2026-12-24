@@ -4,20 +4,24 @@ import Image from "next/image";
 export type ShapeName =
   "arch" | "ball" | "coil" | "petal" | "pinwheel" | "pipe" | "quarter" | "tower" | "wheel";
 
-type RowCardProps = {
+/** What fills the square at the start of a card: a logo, or a shape until there is one. */
+export type Mark = {
   /** Decoration only. Give each card in a list a different one. */
-  shape: ShapeName;
-  /** A square picture in /public, at least 96px. Fills the square in place of the shape. */
+  shape?: ShapeName;
+  /** A square picture in /public, at least 96px, or an SVG with its own margin. */
   logo?: string;
+};
+
+type RowCardProps = Mark & {
   title: string;
-  /** Where it was, or what is in it. */
+  /** Where it was, what is in it, or what it is for. */
   detail: string;
   dates?: string;
   description?: string;
 };
 
-// One job, course or group of skills. Goes inside Tabs, and stacks its date in a narrow one.
-export function RowCard({ shape, logo, title, detail, dates, description }: RowCardProps) {
+// One job, course, group of skills or tool. Goes inside Tabs, and stacks its date in a narrow one.
+export function RowCard({ shape = "ball", logo, title, detail, dates, description }: RowCardProps) {
   return (
     <div className="flex items-start gap-4 rounded-lg bg-muted p-4 forced-colors:border">
       <div className="flex size-(--row-mark-sm) shrink-0 items-center justify-center overflow-hidden rounded-md border bg-surface-2">

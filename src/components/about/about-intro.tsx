@@ -14,13 +14,6 @@ const dates = ({ start, end }: { start?: string; end?: string }) =>
   start ? `${start} – ${end ?? "Now"}` : end;
 
 // The first tab is the open one.
-const groupRow = (group: (typeof DATA.skills)[number]) => ({
-  shape: group.shape,
-  logo: group.logo,
-  title: group.label,
-  detail: group.items.join(", "),
-});
-
 const TABS = [
   {
     name: "Experience",
@@ -44,8 +37,24 @@ const TABS = [
       description: course.description,
     })),
   },
-  { name: "Skills", rows: DATA.skills.map(groupRow) },
-  { name: "Tools", rows: DATA.tools.map(groupRow) },
+  {
+    name: "Skills",
+    rows: DATA.skills.map((group) => ({
+      shape: group.shape,
+      logo: group.logo,
+      title: group.label,
+      detail: group.items.join(", "),
+    })),
+  },
+  {
+    name: "Tools",
+    rows: DATA.tools.map((tool) => ({
+      shape: tool.shape,
+      logo: tool.logo,
+      title: tool.name,
+      detail: tool.use,
+    })),
+  },
 ];
 
 // Opens the About page, title included: who Francisco is on the left, the résumé in tabs on the
