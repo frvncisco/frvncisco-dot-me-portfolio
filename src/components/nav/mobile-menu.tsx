@@ -12,7 +12,6 @@ import { NavRow } from "./nav-row";
 const CONTACT = [
   { name: "LinkedIn", icon: "linkedin", href: DATA.contact.social.LinkedIn },
   { name: "GitHub", icon: "github", href: DATA.contact.social.GitHub },
-  { name: "Instagram", icon: "instagram", href: DATA.contact.social.Instagram },
   { name: "Email", icon: "email", href: `mailto:${DATA.contact.email}` },
 ] as const;
 

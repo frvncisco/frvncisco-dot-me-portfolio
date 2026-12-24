@@ -23,11 +23,6 @@ const PATHS = {
     "M2 9h4v12H2z",
     "M6 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0z",
   ],
-  instagram: [
-    "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z",
-    "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z",
-    "M17.5 6.5h.01",
-  ],
 } satisfies Record<string, string[]>;
 
 export type IconName = keyof typeof PATHS;

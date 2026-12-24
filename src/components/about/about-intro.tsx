@@ -10,7 +10,6 @@ const LINKS = [
   { label: "Resume", icon: "resume", href: resume, showLabel: true },
   { label: "LinkedIn", icon: "linkedin", href: social.LinkedIn, showLabel: false },
   { label: "GitHub", icon: "github", href: social.GitHub, showLabel: false },
-  { label: "Instagram", icon: "instagram", href: social.Instagram, showLabel: false },
 ] as const;
 
 const dates = ({ start, end }: { start?: string; end?: string }) =>
@@ -78,12 +77,12 @@ export function AboutIntro() {
             ))}
           </ul>
         </div>
-        {/* On a phone the labelled links share the first row, and the icons take the second. */}
+        {/* On the narrowest phones the labelled links share a first row, so no icon is left alone. */}
         <ul id="contact" className="mt-2 flex flex-wrap gap-2">
           {LINKS.map(({ label, icon, href, showLabel }) => (
             <li
               key={label}
-              className={showLabel ? "max-sm:basis-[calc(50%-var(--spacing))]" : undefined}
+              className={showLabel ? "max-[359px]:basis-[calc(50%-var(--spacing))]" : undefined}
             >
               <a
                 href={href}

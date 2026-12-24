@@ -83,7 +83,6 @@ export const DATA = {
     social: {
       GitHub: "https://github.com/frvncisco",
       LinkedIn: "https://www.linkedin.com/in/santanafrancisco/",
-      Instagram: "https://www.instagram.com/heyfrancisco.sh/",
     },
   },
 
