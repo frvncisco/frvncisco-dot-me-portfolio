@@ -104,7 +104,7 @@ export const DATA = {
       url: "https://www.niche.com/",
       title: "Senior Frontend Software Engineer",
       end: "2026",
-      description: "Helping students and schools find each other",
+      description: "Connecting students and schools, from first message to enrollment",
     },
     {
       logo: "/logos/niche.svg",
