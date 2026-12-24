@@ -88,13 +88,13 @@ export const DATA = {
 
   work: [
     {
-      logo: "/logos/niche.webp",
+      logo: "/logos/niche.svg",
       company: "Niche",
       title: "Senior Frontend Software Engineer",
       end: "2026",
     },
     {
-      logo: "/logos/niche.webp",
+      logo: "/logos/niche.svg",
       company: "Niche",
       title: "Frontend Software Engineer",
       start: "2021",
@@ -120,7 +120,7 @@ export const DATA = {
       end: "2026",
     },
     {
-      shape: "arch",
+      logo: "/logos/qtbipoc-design.webp",
       school: "QTBIPOC Design",
       degree: "UX Bootcamp",
       end: "2024",
