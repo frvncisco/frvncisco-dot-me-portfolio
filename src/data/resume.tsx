@@ -26,9 +26,9 @@ export const DATA = {
   ],
   avatarUrl: "/me.jpeg",
   hero: {
-    // Both sentences are one heading. The no-break spaces keep "a" off a line's end and "code" off a
-    // line of its own.
-    headline: "I’m Francisco Santana, a\u00a0frontend design engineer.",
+    // Both sentences are one heading. The no-break spaces keep the name whole, "a" off a line's end
+    // and "code" off a line of its own.
+    headline: "I’m Francisco\u00a0Santana, a\u00a0frontend design engineer.",
     detail: "I take interfaces from first sketch to shipped\u00a0code.",
   },
   // The button at the top right of every page.
