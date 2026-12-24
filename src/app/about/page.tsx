@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { AboutIntro } from "@/components/about/about-intro";
-import { PhotoRow } from "@/components/about/photo-row";
+import { OutOfOffice } from "@/components/about/out-of-office";
 import { ContentPage } from "@/components/content-page";
-import { aboutPhotos } from "@/lib/about-photos";
+import { ThemeScope } from "@/components/theme-scope";
 
 const description = "Background, work experience, education, and skills.";
 
@@ -23,8 +23,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <ContentPage lines={false}>
+      <ThemeScope />
       <AboutIntro />
-      <PhotoRow photos={aboutPhotos} />
+      <OutOfOffice />
     </ContentPage>
   );
 }

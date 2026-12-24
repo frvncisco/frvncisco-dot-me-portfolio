@@ -1,6 +1,7 @@
 import { PageShell } from "@/components/page-shell";
 import { DATA } from "@/data/resume";
 import { siteUrl } from "@/lib/site-url";
+import { themeScript } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -59,7 +60,12 @@ export default function RootLayout({
       // The font variables must sit on <html>: `@theme inline` in globals.css declares
       // `--font-*: var(--font-geist-*)` on :root, and var() resolves where it is declared.
       className={cn(GeistSans.variable, fraunces.variable, GeistMono.variable)}
+      // About sets `data-theme` before React starts (lib/theme-script.ts).
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="bg-background font-sans antialiased">
         <a
           href="#content"

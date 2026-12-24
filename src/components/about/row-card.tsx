@@ -1,20 +1,9 @@
 import Image from "next/image";
 
+import { Grain, Shape } from "@/components/grain";
 import { OutLink } from "@/components/out-link";
+import type { ShapeName } from "@/lib/grain/shapes";
 import { cn } from "@/lib/utils";
-
-// Stills of Nightframe's grain shapes, in public/shapes.
-export type ShapeName =
-  | "arch"
-  | "ball"
-  | "coil"
-  | "flower"
-  | "petal"
-  | "pinwheel"
-  | "pipe"
-  | "quarter"
-  | "tower"
-  | "wheel";
 
 /** What fills the square at the start of a card: a logo, or a shape until there is one. */
 export type Mark = {
@@ -58,15 +47,13 @@ export function RowCard({
       )}
     >
       {isOpen && (
-        // Kept at its own size, so the grain stays sharp and the light stays behind the square.
-        <Image
-          src="/open-slot.webp"
-          alt=""
-          width={640}
-          height={200}
-          unoptimized
-          draggable={false}
-          className="absolute top-0 left-0 -z-1 h-50 min-h-full w-160 max-w-none min-w-full object-cover object-left-top contrast-more:opacity-40 forced-colors:hidden"
+        // Kept at its own size, so that the light stays behind the square.
+        <Grain
+          picture="small-glow"
+          core="tint"
+          accent="tint-2"
+          center={[0, 0.15]}
+          className="absolute top-0 left-0 -z-1 h-50 min-h-full w-160 min-w-full contrast-more:opacity-40 forced-colors:hidden"
         />
       )}
       <div
@@ -86,16 +73,14 @@ export function RowCard({
             className="size-full object-cover"
           />
         ) : (
-          // Unoptimized: it is already small, and grain doesn't survive being compressed again.
-          <Image
-            src={`/shapes/${shape}.webp`}
-            alt=""
-            width={32}
-            height={32}
-            unoptimized
+          <Shape
+            name={shape}
+            core="tint"
+            accent="tint-2"
+            size={32}
             className={cn(
               isOpen &&
-                "transition-transform duration-700 ease-out group-hover/card:rotate-180 motion-reduce:transition-none motion-reduce:group-hover/card:rotate-0",
+                "transition-transform duration-(--duration-slow) ease-standard group-hover/card:rotate-180 motion-reduce:transition-none motion-reduce:group-hover/card:rotate-0",
             )}
           />
         )}

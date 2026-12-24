@@ -5,7 +5,7 @@ import { RowCard } from "./row-card";
 const meta = {
   component: RowCard,
   args: {
-    shape: "arch",
+    shape: "wheel",
     title: "[Company]",
     role: "[Job title]",
     dates: "2023–Now",

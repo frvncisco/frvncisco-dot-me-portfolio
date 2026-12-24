@@ -2,17 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import type { Center, PictureName, Quiet } from "@/lib/grain/art";
+import { rampFor } from "@/lib/grain/colors";
 import { mountGrain } from "@/lib/grain/paint";
-import { createRamp, parseHex, toHex } from "@/lib/grain/ramp";
-import { themeColors } from "@/lib/theme-colors";
+import { toHex } from "@/lib/grain/ramp";
 import { cn } from "@/lib/utils";
 
-const RAMP = createRamp(
-  parseHex(themeColors["dusk-lavender"]),
-  parseHex(themeColors["dusk-amber"]),
-);
-const DARK = toHex(RAMP(0.05));
-const LIGHTER = toHex(RAMP(0.4));
+const RAMP = rampFor({ core: "dusk-lavender", accent: "dusk-amber" }, "dark");
+const LIGHTER = toHex(RAMP.at(0.4));
 
 type GrainArtProps = {
   picture: PictureName;
@@ -54,10 +50,11 @@ export function GrainArt({
       stop = mountGrain(element, {
         picture,
         quiet,
-        moving,
+        motion: moving ? "once" : "still",
+        scale: 1,
         navHeight: underNav ? (document.querySelector("header")?.offsetHeight ?? 0) : 0,
         center: phone.matches ? [phoneX, phoneY] : [x, y],
-        ramp: RAMP,
+        ramp: RAMP.at,
       });
     };
     mount();
@@ -76,7 +73,7 @@ export function GrainArt({
         "pointer-events-none absolute inset-0 -z-1 overflow-hidden contrast-more:opacity-40 forced-colors:hidden",
         className,
       )}
-      style={{ background: `linear-gradient(to top right, ${DARK} 45%, ${LIGHTER})` }}
+      style={{ background: `linear-gradient(to top right, ${RAMP.dark} 45%, ${LIGHTER})` }}
     />
   );
 }

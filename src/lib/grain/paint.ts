@@ -1,4 +1,5 @@
 import {
+  LOOP,
   PICTURES,
   SETTLE,
   navMask,
@@ -10,15 +11,19 @@ import {
   type Shade,
   type Words,
 } from "./art.ts";
+import { run, stop, watchHover, type Painter } from "./clock.ts";
 import type { Rgb } from "./ramp.ts";
 import { getTile, TILE } from "./speckle.ts";
 
 export type GrainOptions = {
   picture: PictureName;
   center: Center;
-  quiet: Quiet;
-  /** Plays once on its own, unless the visitor asked for less motion. */
-  moving: boolean;
+  /** Dims the picture behind the words, which are the sibling marked `data-quiet`. */
+  quiet?: Quiet;
+  /** `once` plays on its own, then rests. `hover` plays under the pointer. Less motion stills both. */
+  motion: "still" | "once" | "hover";
+  /** The size of the forms. At 1 they suit a full-width picture. */
+  scale: number;
   /** Height in CSS pixels of a nav lying over the top of the picture, or 0. */
   navHeight: number;
   ramp: (shade: number) => Rgb;
@@ -26,7 +31,6 @@ export type GrainOptions = {
 
 const WRAP = TILE - 1;
 const FRAME_MS = 33; // about 30 pictures a second
-const BUDGET_MS = 8; // drawing time per screen refresh, shared by every picture on the page
 const EDGE_STEP = 0.04; // neighbors that differ by more than this have an edge between them
 // Spread so that an edge at any angle crosses them one by one. In samples.
 const EDGE_POINTS = [
@@ -45,38 +49,16 @@ const TOO_SLOW_MS = 64; // under about eight pictures a second looks broken
 const GRAIN = 0.35;
 const SPECK = 0.75; // CSS pixels
 
-type Painter = { step: (now: number, deadline: number) => boolean };
-
-// One clock for the page. A picture draws a few rows per refresh, so it never holds up the page.
-const live = new Set<Painter>();
-let request = 0;
-let turn = 0;
-
-function wake() {
-  if (!request && live.size > 0) request = requestAnimationFrame(tick);
-}
-
-function tick(now: number) {
-  request = 0;
-  const deadline = performance.now() + BUDGET_MS;
-  const painters = [...live];
-  turn++;
-  for (let i = 0; i < painters.length && performance.now() < deadline; i++) {
-    const painter = painters[(i + turn) % painters.length];
-    if (!painter.step(now, deadline)) live.delete(painter);
-  }
-  wake();
-}
-
 /**
- * Draws a picture on a canvas inside `host` and keeps it running while it's on screen. The words it
- * must stay quiet behind are the sibling marked `data-quiet`. Returns the cleanup.
+ * Draws a picture on a canvas inside `host` and keeps it running while it's on screen. Returns the
+ * cleanup.
  */
 export function mountGrain(host: HTMLElement, options: GrainOptions): () => void {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
-  const wordsElement = host.parentElement?.querySelector("[data-quiet]");
-  if (!context || !wordsElement) return () => {};
+  const { quiet, motion, scale } = options;
+  const wordsElement = quiet && host.parentElement?.querySelector("[data-quiet]");
+  if (!context || (quiet && !wordsElement)) return () => {};
   canvas.className = "block size-full";
   host.append(canvas);
 
@@ -104,6 +86,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   let below = new Int16Array(0);
 
   let onScreen = false;
+  let over = false; // the pointer or the focus is on it
   let stale = false; // needs a redraw even if nothing moves
   let running = false;
   let coarse = false; // the last picture was the quick version
@@ -121,7 +104,12 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   let mask: Shade = () => 1;
 
   const canMove = () =>
-    options.moving && onScreen && played < SETTLE && !gaveUp && !reduced.matches;
+    (motion === "hover" ? over : motion === "once" && played < SETTLE) &&
+    onScreen &&
+    !gaveUp &&
+    !reduced.matches;
+  // Once a picture has moved, it keeps the look it moves with. A sharper redraw would be a flash.
+  const keepsLook = () => motion === "once" || played > 0;
 
   function samplesAt(y: number) {
     const slot = Math.ceil(y / block) % 3;
@@ -190,7 +178,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
       const change = (next - shade) / block;
       // A still also has less grain behind the words. A moving picture doesn't, not even once it
       // rests: any change at that moment would show as a flash.
-      const strength = options.moving ? 1 : 0.4 + 0.6 * mask(x / density, y / density);
+      const strength = motion !== "still" ? 1 : 0.4 + 0.6 * mask(x / density, y / density);
       for (let step = 0; step < block && x < width; step++, x++) {
         pixels[at++] =
           palette[(shade + change * step + strength * grain[grainRow | (x & WRAP)]) | 0];
@@ -201,17 +189,17 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   function startPicture() {
     const box = { width: width / density, height: height / density };
     const shade = picturesAt(time);
-    const behindWords = quietMask(options.quiet, box, words);
+    const behindWords = quiet ? quietMask(quiet, box, words) : () => 1;
     const behindNav = navMask(options.navHeight);
     mask = options.navHeight ? (x, y) => behindWords(x, y) * behindNav(x, y) : behindWords;
-    shadeAt = (x, y) => shade(x / density, y / density) * mask(x / density, y / density);
+    const unit = density * scale;
+    shadeAt = (x, y) => shade(x / unit, y / unit) * mask(x / density, y / density);
     rowAt = [-1, -1, -1];
     row = 0;
     cost = 0;
     stale = false;
   }
 
-  /** Draws until the deadline. Returns whether there is more to do. */
   function step(now: number, deadline: number) {
     if (!width || !onScreen) return false;
     if (row < 0) {
@@ -228,12 +216,12 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
         const elapsed = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
         lastFrame = now;
         played += elapsed;
-        time = settle(picture, played);
+        time = motion === "once" ? settle(picture, played) : (time + elapsed * picture.pace) % LOOP;
         block = slow ? density * 2 : density;
       } else if (stale) {
-        // A quick pass first. A moving picture keeps the look it moves with.
+        // A quick pass first.
         block = slow ? density * 2 : density;
-      } else if (coarse && !options.moving) {
+      } else if (coarse && !keepsLook()) {
         block = 1; // then the same still in full detail
       } else {
         lastFrame = 0;
@@ -260,8 +248,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   const redraw = () => {
     stale = true;
     row = -1;
-    live.add(painter);
-    wake();
+    run(painter);
   };
   const restart = () => {
     time = picture.still;
@@ -272,8 +259,8 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
 
   function measure() {
     const box = host.getBoundingClientRect();
-    const quiet = wordsElement!.getBoundingClientRect();
-    words = { right: quiet.right - box.left, top: quiet.top - box.top };
+    const inner = wordsElement?.getBoundingClientRect();
+    if (inner) words = { right: inner.right - box.left, top: inner.top - box.top };
 
     density = window.devicePixelRatio >= 1.5 ? 2 : 1;
     if (host.clientWidth * host.clientHeight * density * density > MAX_PIXELS) density = 1;
@@ -283,7 +270,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
       width = canvas.width = nextWidth;
       height = canvas.height = nextHeight;
       picturesAt = picture.prepare(
-        { width: width / density, height: height / density },
+        { width: width / density / scale, height: height / density / scale },
         options.center,
       );
       image = context!.createImageData(width, height);
@@ -304,7 +291,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   // The first call of each observer comes right after observe(), so nothing else starts the picture.
   const resize = new ResizeObserver(measure);
   resize.observe(host);
-  resize.observe(wordsElement);
+  if (wordsElement) resize.observe(wordsElement);
   const visibility = new IntersectionObserver(
     (entries) => {
       onScreen = entries[entries.length - 1].isIntersecting;
@@ -314,10 +301,19 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
     { rootMargin: "100px" },
   );
   visibility.observe(host);
+  const unwatch =
+    motion === "hover"
+      ? watchHover(host, (value) => {
+          over = value;
+          lastFrame = 0;
+          if (over) run(painter);
+        })
+      : () => {};
   reduced.addEventListener("change", restart);
 
   return () => {
-    live.delete(painter);
+    stop(painter);
+    unwatch();
     resize.disconnect();
     visibility.disconnect();
     reduced.removeEventListener("change", restart);

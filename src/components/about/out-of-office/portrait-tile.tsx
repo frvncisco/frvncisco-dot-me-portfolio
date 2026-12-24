@@ -1,0 +1,60 @@
+import Image from "next/image";
+import { Grain } from "@/components/grain";
+import { OUT_OF_OFFICE } from "@/data/out-of-office";
+import { cn } from "@/lib/utils";
+import { Tile, TileCaption } from "./tile";
+
+const { title, line, src, alt } = OUT_OF_OFFICE.portrait;
+
+// Full class names, so Tailwind can see them. The outer two trade heights on hover.
+const HEIGHTS = {
+  low: "h-[30%] group-hover/tile:h-[74%]",
+  middle: "h-[52%]",
+  high: "h-[74%] group-hover/tile:h-[30%]",
+};
+
+function Column({ height }: { height: keyof typeof HEIGHTS }) {
+  return (
+    <span
+      className={cn(
+        "relative w-4.5 shrink-0 overflow-hidden rounded-full transition-[height] duration-(--duration-slow) ease-spring motion-reduce:transition-none",
+        HEIGHTS[height],
+      )}
+    >
+      {/* As tall as the tallest column can get, so it isn't drawn again while the column moves. */}
+      <Grain
+        picture="glow"
+        core="tint"
+        accent="tint-2"
+        center={[0.5, 1]}
+        className="absolute inset-x-0 bottom-0 h-66"
+      />
+    </span>
+  );
+}
+
+// The portrait in a pill between stepped columns, after Art Deco towers.
+export function PortraitTile() {
+  return (
+    <Tile tall>
+      <div className="absolute inset-x-0 top-5.5 flex h-66 origin-top items-end justify-center gap-2 @max-[22.5rem]:scale-84 @max-[18.75rem]:scale-78">
+        <Column height="low" />
+        <Column height="middle" />
+        <Column height="high" />
+        <span className="h-full w-46 shrink-0 rounded-full border-2 border-tint p-2">
+          <Image
+            src={src}
+            alt={alt}
+            width={368}
+            height={528}
+            className="size-full rounded-full object-cover object-[38%_50%]"
+          />
+        </span>
+        <Column height="high" />
+        <Column height="middle" />
+        <Column height="low" />
+      </div>
+      <TileCaption isCentered title={title} line={line} />
+    </Tile>
+  );
+}

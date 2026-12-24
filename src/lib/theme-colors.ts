@@ -21,6 +21,11 @@ export const themeColors = {
   "dusk-indigo": "#4c55a8",
   "dusk-rose": "#ef8fba",
   "dusk-amber": "#f8bb85",
+  tint: "#c6a8ee",
+  "tint-2": "#f8bb85",
+  "art-green": "#8fc45a",
+  "art-leaf": "#5fbf8a",
+  "art-larimar": "#5cc3d6",
   success: "#47b150",
   "success-subtle": "#07300c",
   warning: "#deb200",
@@ -30,3 +35,12 @@ export const themeColors = {
   info: "#5aabff",
   "info-subtle": "#04294c",
 } as const;
+
+// The page themes and the two colors of the art that follows them.
+export const pageThemes = {
+  dark: { label: "Lavender", tint: "#c6a8ee", "tint-2": "#f8bb85" },
+  rose: { label: "Rose", tint: "#ef8fba", "tint-2": "#f8bb85" },
+  amber: { label: "Amber", tint: "#f8bb85", "tint-2": "#ef8fba" },
+  indigo: { label: "Indigo", tint: "#8f9bf5", "tint-2": "#c6a8ee" },
+} as const;
+export type PageTheme = keyof typeof pageThemes;

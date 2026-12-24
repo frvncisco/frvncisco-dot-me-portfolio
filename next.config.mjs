@@ -21,12 +21,13 @@ const live = toolbar ? " https://vercel.live" : "";
 // from it with <MediaContainer>. Add a host here before embedding images from another one, and
 // drop Unsplash once the sample posts are replaced. The toolbar's own images (avatars, screenshots)
 // come from vercel.live and vercel.com, so those two are allowed where the toolbar runs.
+// media-src allows Apple's song previews, for the song on /about (src/lib/song-preview.ts).
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${live}`,
   `style-src 'self' 'unsafe-inline'${live}`,
   `img-src 'self' data: blob: https://images.unsplash.com${toolbar ? " https://vercel.live https://vercel.com" : ""}`,
-  "media-src 'self'",
+  "media-src 'self' https://audio-ssl.itunes.apple.com",
   `font-src 'self' data:${toolbar ? " https://vercel.live https://assets.vercel.com" : ""}`,
   `connect-src 'self'${live}${toolbar ? " wss://*.pusher.com" : ""}${isDev ? " ws:" : ""}`,
   `frame-src ${toolbar ? "https://vercel.live" : "'none'"}`,

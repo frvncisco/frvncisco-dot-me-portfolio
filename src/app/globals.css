@@ -159,6 +159,52 @@
   }
 }
 
+/* A change of page theme fades the whole page (lib/page-theme.ts). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-standard);
+}
+
+/* Artwork that lies on top of other artwork, in a tile. */
+@utility art-shadow {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--bg-deep) 40%, transparent),
+    0 12px 28px color-mix(in srgb, var(--bg-deep) 65%, transparent);
+}
+
+/* The light on a record, which stays still while the record turns. */
+@utility record-gloss {
+  --light: color-mix(in srgb, var(--foreground) 18%, transparent);
+  background: conic-gradient(
+    from 20deg,
+    transparent 0 8%,
+    var(--light) 13%,
+    transparent 18% 58%,
+    var(--light) 63%,
+    transparent 68%
+  );
+  mask-image: radial-gradient(transparent 30px, black 31px);
+}
+
+/* The next picture of a tile, after a press. */
+@utility animate-pop-in {
+  animation: pop-in var(--duration-slow) var(--ease-spring);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+}
+
 @keyframes blur-fade {
   from {
     opacity: 0;
