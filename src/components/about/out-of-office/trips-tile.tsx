@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Grain } from "@/components/grain";
 import { OUT_OF_OFFICE } from "@/data/out-of-office";
+import { durations } from "@/lib/theme-colors";
 import { cn } from "@/lib/utils";
 import { Tile, TileCaption } from "./tile";
 
 const { line, list } = OUT_OF_OFFICE.trips;
 
-const SHADE_MS = 480; // `duration-enter` for the shade to come down, and a moment in the dark
+const SHADE_MS = durations["duration-enter"] + 80; // the shade comes down, then a moment in the dark
 const neighbor =
   "absolute top-11 [--spacing:4px] h-51.5 w-45 rounded-full border-2 border-line-control bg-background opacity-40";
 

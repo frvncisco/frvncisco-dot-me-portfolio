@@ -5,6 +5,7 @@ import { Shape } from "@/components/grain";
 import { Icon } from "@/components/icons";
 import { OUT_OF_OFFICE } from "@/data/out-of-office";
 import { rampFor } from "@/lib/grain/colors";
+import { durations } from "@/lib/theme-colors";
 import { cn } from "@/lib/utils";
 import { JumpGame } from "./jump-game";
 import { Tile, TileCaption } from "./tile";
@@ -12,9 +13,8 @@ import { Tile, TileCaption } from "./tile";
 const { title, line, links } = OUT_OF_OFFICE.games;
 const SCREEN = { width: 0.5, height: 0.29 }; // as shares of the drawing's size
 const SCREEN_COLOR = rampFor({ core: "dusk-indigo" }, "dark").dark;
-const ZOOM_MS = 800; // `duration-scene`
 const zoomTime = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ZOOM_MS;
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : durations["duration-scene"];
 const ZOOM = "duration-(--duration-scene) ease-scene motion-reduce:transition-none";
 
 /** `opening` and `closing` last as long as the zoom. */
