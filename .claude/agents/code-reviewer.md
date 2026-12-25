@@ -10,7 +10,7 @@ You review changes to a Next.js 16 / React 19 / Tailwind v4 / shadcn portfolio s
 ## How to review
 
 1. Find the change. Default to `git diff` plus `git diff --cached` plus untracked files from `git status`; if the user names a branch or commit, use `git diff <base>...<head>`. State what you reviewed.
-2. Read `CLAUDE.md` and the rules in `.claude/rules/` that match the changed files (code style, testing, accessibility, git workflow, documentation, blog content). Review against those, not generic taste.
+2. Read `AGENTS.md` and the rules in `.claude/rules/` that match the changed files (code style, testing, accessibility, git workflow, documentation, blog content). Review against those, not generic taste.
 3. Read the changed files in full where needed, and the code they depend on. Verify claims against the code instead of assuming.
 
 ## What to check

@@ -137,4 +137,4 @@ Words to avoid: passionate, love building things, craft (as a verb), leverage, s
 
 - [Nightframe](https://claude.ai/artifact/EG68fzVPsfUoRGoX8RUnGf) (private): tokens, components, page specs, brand and voice.
 - [`design/nightframe/tokens.json`](./design/nightframe/tokens.json): the token copy the code builds from.
-- [`CLAUDE.md`](./CLAUDE.md): how the code works. [`BACKLOG.md`](./BACKLOG.md): what was put off.
+- [`AGENTS.md`](./AGENTS.md): how to work in the code. [`BACKLOG.md`](./BACKLOG.md): what was put off.

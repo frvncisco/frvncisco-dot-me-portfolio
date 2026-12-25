@@ -1,6 +1,6 @@
 # Architecture
 
-How the site is put together: what owns what, where code runs and how it ships. Why the site exists is in [`PRODUCT.md`](./PRODUCT.md), setup and commands are in [`README.md`](./README.md), and the gotchas for each area are in [`CLAUDE.md`](./CLAUDE.md). Update this file when the structure changes.
+How the site is put together: what owns what, where code runs and how it ships. Why the site exists is in [`PRODUCT.md`](./PRODUCT.md), setup and commands are in [`README.md`](./README.md), and the gotchas for each area are in [`AGENTS.md`](./AGENTS.md). Update this file when the structure changes.
 
 Routes compose components. Content lives in two data files and in MDX. Design values come from Nightframe through a generated token file. There is no database, API route or server action.
 

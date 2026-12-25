@@ -24,12 +24,12 @@ An optional PR number or URL (e.g. `/pr-review 3`). With no argument, use the PR
    - Size and focus: unrelated changes mixed together, or someone's uncommitted personal edits (notably `src/data/resume.tsx`) bundled into an unrelated change.
    - Description: has a summary, what was verified, and what wasn't; lists any dependency pins and why.
    - Commits: logical, clear subjects, no secrets, no `.env*` (except `.env.example`), no `.claude/launch.json`, no generated `.content-collections/`.
-3. **Review the code.** Delegate to the `code-reviewer` subagent, giving it the exact range (`origin/<base>...origin/<head>`) and asking it to cite `path:line`. It is read-only and applies `CLAUDE.md` and the matching `.claude/rules/` files (code style, accessibility, content-blog, documentation, testing). If subagents aren't available, do the same review inline.
+3. **Review the code.** Delegate to the `code-reviewer` subagent, giving it the exact range (`origin/<base>...origin/<head>`) and asking it to cite `path:line`. It is read-only and applies `AGENTS.md` and the matching `.claude/rules/` files (code style, accessibility, content-blog, documentation, testing). If subagents aren't available, do the same review inline.
 4. **Cross-check the gaps a diff hides:**
    - New or changed `/writings` routes (`/work` has no flag): gated with `notFound()`, `.env.example` and `src/lib/flags.ts` in sync.
    - `src/data/resume.tsx` edits: every consumer still type-checks (the whole project is type-checked, including unimported components).
    - Dependency changes: justified, one major at a time; `eslint` stays 9.x and `typescript` 6.0.x; lockfile changes match `package.json`.
-   - Docs: README, `.env.example`, `CLAUDE.md`/rules updated when behavior or conventions changed.
+   - Docs: README, `.env.example`, `AGENTS.md`/rules updated when behavior or conventions changed.
 5. **Verify only what you can.** If the PR head is the checked-out branch and the tree is clean, run the gate from `.claude/rules/testing.md` (`pnpm check`, which includes the flags-on build and the story tests). Don't switch branches or stash someone's work to do it. Say clearly what you ran and what you didn't.
 
 ## Output

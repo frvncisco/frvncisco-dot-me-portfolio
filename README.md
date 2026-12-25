@@ -140,7 +140,7 @@ public/           static assets and OG fonts
 - The CSP's `img-src` allows `'self'`, `data:`, `blob:` and `https://images.unsplash.com` (the sample posts), plus `https://vercel.live` and `https://vercel.com` on previews and in `next dev`, where the Vercel toolbar loads its own images. Add a host in `next.config.mjs` before embedding images from it, or the browser blocks them.
 - The CSP allows the Vercel toolbar hosts (`vercel.live`) only in `next dev` and on Vercel previews (`VERCEL_ENV` is `preview`). Production and self-hosted builds don't.
 - Commits that only reformat are listed in `.git-blame-ignore-revs`. GitHub's blame view skips them automatically. For local `git blame`, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
-- Project guidance for AI coding agents lives in [`CLAUDE.md`](./CLAUDE.md) and [`.claude/`](./.claude).
+- Project guidance for AI coding agents lives in [`AGENTS.md`](./AGENTS.md) (which [`CLAUDE.md`](./CLAUDE.md) imports) and [`.claude/`](./.claude).
 
 ## License
 
