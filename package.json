@@ -20,7 +20,7 @@
     "test:stories": "vitest run",
     "test:stories:watch": "vitest",
     "test:stories:changed": "storybook tools test run --changed",
-    "lighthouse": "VERCEL_ENV= FEATURE_BLOG=false node --run build && node --run lighthouse:mobile && node --run lighthouse:desktop",
+    "lighthouse": "rm -rf lighthouse-reports && VERCEL_ENV= FEATURE_BLOG=false node --run build && node --run lighthouse:mobile && node --run lighthouse:desktop",
     "lighthouse:mobile": "lhci autorun",
     "lighthouse:desktop": "LIGHTHOUSE_PRESET=desktop lhci autorun",
     "tokens": "node scripts/tokens.mjs",
