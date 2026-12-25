@@ -58,7 +58,13 @@ const comingSoon = {
 export const Fill: Story = {
   args: comingSoon,
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 1, name: "Coming soon" })).toBeVisible();
+    const title = canvas.getByRole("heading", { level: 1, name: "Coming soon" });
+    await expect(title).toBeVisible();
+    // The art reaches above the header, where the site's nav is.
+    const header = title.closest(".isolate")!;
+    await expect(header.firstElementChild!.getBoundingClientRect().top).toBeLessThan(
+      header.getBoundingClientRect().top,
+    );
     await expect(canvas.getByRole("link", { name: /See my GitHub/ })).toHaveAttribute(
       "target",
       "_blank",

@@ -18,7 +18,7 @@ type PageHeaderProps = {
   /** Puts grain art behind the header, as wide as the window. */
   texture?: boolean;
   art?: keyof typeof ART;
-  /** Fills the screen below the nav, with a very large title at its foot. */
+  /** Fills the screen, with a very large title at its foot and the art up behind the nav. */
   fill?: boolean;
   /**
    * From md, the art carries on behind what follows, which needs a background and `over-art`. No
@@ -58,7 +58,9 @@ export function PageHeader({
           quiet={fill ? "corner" : "band"}
           className={cn(
             "inset-x-auto left-1/2 w-[100cqw] -translate-x-1/2",
-            fill ? "mask-b-from-70%" : "mask-b-from-35%",
+            fill
+              ? "top-[calc(-1*(var(--nav-height-now)+var(--nav-gap)))] mask-b-from-70%"
+              : "mask-b-from-35%",
             overlap &&
               "md:group-not-last/head:bottom-[calc(-1*var(--header-overlap))] md:group-not-last/head:mask-b-from-45%",
           )}
