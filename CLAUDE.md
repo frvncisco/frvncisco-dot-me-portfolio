@@ -60,4 +60,6 @@ The design system is **Nightframe**, made in Claude Design: https://claude.ai/ar
 
 ## Workflow
 
+Tasks put off on purpose are in `BACKLOG.md`. Check its group before working in an area, and delete an entry when it's done.
+
 Plan first for anything beyond a small fix. Branch flow is feature branch to `dev` (staging) to `main`. See `.claude/rules/git-workflow.md`. Skills: `/commit` (conventional commits) and `/pr-review`. Review diffs with the `code-reviewer` agent. Always pass `-R frvncisco/frvncisco-dot-me-portfolio` to `gh` (extra remotes confuse its default repo).
