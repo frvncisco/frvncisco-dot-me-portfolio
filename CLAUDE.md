@@ -28,6 +28,8 @@ The design system is **Nightframe**, made in Claude Design: https://claude.ai/ar
 
 ## Layout
 
+`ARCHITECTURE.md` maps what owns what, where code runs and how it ships. Update it when the structure changes.
+
 - `src/data/resume.tsx`: the single content config (name, summary, bio, skills, nav, contact, work, education).
 - `src/lib/flags.ts`: feature flags. `src/lib/utils.ts`: `cn`, `formatDate`. `src/lib/og.tsx`: `renderOg`, the shared card for the three `opengraph-image` routes; its fonts and avatar are read from `public/` on disk (Node runtime) so they render without a live domain. `src/lib/posts.ts`: `getSortedPosts`. `src/lib/site-url.ts`: `siteUrl`, the base for every absolute URL (`SITE_URL`, then the preview URL, then localhost in dev, then `DATA.url`). Use it instead of `DATA.url` for links. The rules behind it (and `robots.ts`'s production check) are pure functions in `src/lib/site-env.ts`, with tests.
 - `content/*.mdx`: blog posts, compiled by `content-collections.ts` (schema + `compileMDX`). `.content-collections/` is generated and gitignored; import via the `content-collections` alias.
