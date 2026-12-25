@@ -9,7 +9,6 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | Route                           | Contents                                    | Gated by       |
 | ------------------------------- | ------------------------------------------- | -------------- |
 | `/`                             | Hero                                        | always on      |
-| `/styleguide`                   | Colors and type scale (not indexed)         | always on      |
 | `/about`                        | About, experience, education, skills, tools | always on      |
 | `/work`                         | "Coming soon" for now                       |                |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                     | `FEATURE_BLOG` |

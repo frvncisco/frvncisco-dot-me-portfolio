@@ -34,6 +34,7 @@ const PATHS = {
 } satisfies Record<string, string[]>;
 
 export type IconName = keyof typeof PATHS;
+export const iconNames = Object.keys(PATHS) as IconName[];
 
 // Always decorative: name the link or button around it, or put text beside it.
 export function Icon({ name, ...props }: { name: IconName } & ComponentProps<"svg">) {

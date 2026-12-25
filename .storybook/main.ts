@@ -20,7 +20,10 @@ const config: StorybookConfig = {
   ],
   // The sidebar's order.
   storySorts: [
-    { method: "alphabetical", order: ["Introduction", "UI", "Layout", "Sections", "Patterns"] },
+    {
+      method: "alphabetical",
+      order: ["Introduction", "Assets", "UI", "Layout", "Sections", "Patterns"],
+    },
   ],
   framework: "@storybook/nextjs-vite",
   staticDirs: ["../public"],

@@ -59,7 +59,6 @@ ESLint enforces all of these but the last.
 | `/work`            | Prerendered                    | "Coming soon"                                |
 | `/writings`        | On each request                | Paginated. 404 unless `FEATURE_BLOG` is on   |
 | `/writings/[slug]` | Prerendered                    | One per MDX file when the flag is on         |
-| `/styleguide`      | Prerendered                    | Colors and type, not indexed                 |
 
 Components are server components by default. The client boundaries are the grain art, the interactive tiles, the theme picker and scope, tabs, the mobile menu, the nav links and button, and copy buttons.
 

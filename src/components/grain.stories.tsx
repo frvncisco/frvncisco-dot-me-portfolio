@@ -37,9 +37,12 @@ export const Glow: Story = { decorators: inBox, args: { picture: "glow", center:
 
 export const Shapes: StoryObj = {
   render: () => (
-    <ul className="grid grid-cols-4 gap-4">
+    <ul className="grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-4">
       {(Object.keys(SHAPES) as ShapeName[]).map((name) => (
-        <li key={name} className="text-small">
+        <li
+          key={name}
+          className="flex flex-col items-center gap-3 rounded-md border p-4 text-small"
+        >
           <Shape name={name} core="tint" accent="tint-2" size={96} />
           {name}
         </li>
