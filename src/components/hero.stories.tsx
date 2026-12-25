@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, waitFor } from "storybook/test";
+import { expect } from "storybook/test";
 import { Hero } from "./hero";
 
 const meta = {
@@ -16,8 +16,9 @@ export const Default: Story = {
       level: 1,
       name: /Francisco\u00a0Santana.*engineer\. I take/,
     });
-    // It fades in from invisible, unless the viewer asks for reduced motion (as the test run does).
-    await waitFor(() => expect(heading).toBeVisible());
+    await expect(heading).toBeVisible();
+    // It shows at once, so that it counts as the page's largest paint.
+    await expect(heading.closest(".blur-fade")).toBeNull();
   },
 };
 
