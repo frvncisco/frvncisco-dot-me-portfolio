@@ -1,6 +1,6 @@
 // The grain: a square tile of random values from -0.5 to 0.5 that repeats across the picture.
 
-export const TILE = 512;
+export const TILE = 256;
 const WRAP = TILE - 1;
 
 /** A seeded random number generator (mulberry32), so the grain is the same on every visit. */
