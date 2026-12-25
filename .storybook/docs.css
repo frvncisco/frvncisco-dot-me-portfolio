@@ -1,0 +1,15 @@
+/* Storybook's docs styles, where they read badly on the dark theme. The class is doubled to outrank
+   the ones Storybook injects. Story previews are left alone. */
+.sbdocs.sbdocs table:not(.docs-story *) tr {
+  background: transparent;
+}
+
+.sbdocs.sbdocs a:not(.docs-story *),
+.sbdocs.sbdocs a:not(.docs-story *) code {
+  color: var(--accent-text);
+}
+
+/* Story previews on docs pages follow the toolbar's page theme, like the story view. */
+.sbdocs.sbdocs .docs-story {
+  background: var(--background);
+}

@@ -1,0 +1,17 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as AboutIntroStories from "./about-intro.stories";
+
+<Meta of={AboutIntroStories} />
+
+# AboutIntro
+
+The top of About: the title, bio and contact links, beside the résumé in tabs. Stacked below `lg`. It
+takes no props: everything comes from `src/data/resume.tsx`.
+
+<Canvas of={AboutIntroStories.Desktop} />
+
+## Rules
+
+- Email is the one link in the primary color.
+- There is no Contact page. The nav's button leads here.
+- `nextJob` is the open card on top of Experience. Set it to `null` to remove it.

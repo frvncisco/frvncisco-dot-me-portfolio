@@ -11,6 +11,7 @@ const PATHS = {
 };
 
 export type Brand = keyof typeof PATHS;
+export const brandNames = Object.keys(PATHS) as Brand[];
 
 // Always decorative: name the link around it.
 export function BrandIcon({ name }: { name: Brand }) {

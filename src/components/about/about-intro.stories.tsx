@@ -3,6 +3,7 @@ import { expect } from "storybook/test";
 import { AboutIntro } from "./about-intro";
 
 const meta = {
+  title: "Sections/AboutIntro",
   component: AboutIntro,
   parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof AboutIntro>;

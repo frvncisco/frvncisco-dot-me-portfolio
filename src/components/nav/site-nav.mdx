@@ -1,0 +1,24 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as SiteNavStories from "./site-nav.stories";
+
+<Meta of={SiteNavStories} />
+
+# SiteNav
+
+The floating bar with the logo and page links, with "Work with me" apart at the right. The same on every
+page, placed once by the page shell. It takes no props: the links are `DATA.navbar`.
+
+<Canvas of={SiteNavStories.Desktop} />
+
+## On phones
+
+The bar holds the logo and a menu button. The menu is a panel under the bar, with a tile of art for each
+page and the social links at its foot. Open it in the
+[phone story](?path=/story/layout-sitenav--mobile-menu-open).
+
+## Rules
+
+- Don't add a strip, fade or dimming behind the bar or its button. Art may run under them.
+- No `filter`, `opacity` or `BlurFade` on the bar or around it, which would break its blur.
+- A new page needs its tile at `public/nav/<page>.webp`.
+- "Work with me" turns dark on About, where it leads.

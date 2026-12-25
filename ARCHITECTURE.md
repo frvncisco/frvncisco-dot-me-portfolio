@@ -59,7 +59,6 @@ ESLint enforces all of these but the last.
 | `/work`            | Prerendered                    | "Coming soon"                                |
 | `/writings`        | On each request                | Paginated. 404 unless `FEATURE_BLOG` is on   |
 | `/writings/[slug]` | Prerendered                    | One per MDX file when the flag is on         |
-| `/styleguide`      | Prerendered                    | Colors and type, not indexed                 |
 
 Components are server components by default. The client boundaries are the grain art, the interactive tiles, the theme picker and scope, tabs, the mobile menu, the nav links and button, and copy buttons.
 
@@ -135,6 +134,8 @@ A new host must also be added to the Content Security Policy in `next.config.mjs
 | `pnpm test`              | Pure logic in `lib/` and `scripts/`              | `check`      |
 | Three builds, lock probe | Locked, launched, and all flags on               | `check`      |
 | Story tests              | Components in Chromium, with accessibility rules | `check`      |
+| Coverage                 | A minimum for `src/components`, from the stories | `check`      |
+| Storybook build          | The `.mdx` docs pages                            | `check`      |
 | `pnpm audit`             | Dependency advisories                            | `audit`      |
 | Lighthouse               | `/`, `/about`, `/work`, phone and desktop        | `lighthouse` |
 
@@ -148,7 +149,7 @@ There are no end-to-end tests. `pnpm check` runs everything above except Lightho
 | A post         | One MDX file in `content/`                                                                                         |
 | An About tile  | `data/out-of-office.ts`, a component in `about/out-of-office/`, its place in the grid, then check all three widths |
 | A design value | Nightframe first, then copy the token file and run `pnpm tokens`                                                   |
-| A component    | The component and a story beside it                                                                                |
+| A component    | The component, a story beside it, and a `.mdx` docs page if it has usage rules                                     |
 
 ## Not built yet
 

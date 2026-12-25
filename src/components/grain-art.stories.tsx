@@ -3,7 +3,9 @@ import { expect, waitFor } from "storybook/test";
 import { GrainArt } from "./grain-art";
 
 const meta = {
+  title: "UI/GrainArt",
   component: GrainArt,
+  args: { moving: false },
   parameters: { layout: "fullscreen" },
   decorators: [
     (Story) => (

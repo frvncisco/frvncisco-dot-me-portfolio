@@ -1,0 +1,27 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as OutOfOfficeStories from "./index.stories";
+
+<Meta of={OutOfOfficeStories} />
+
+# Out of office
+
+About's grid of tiles about life outside work. The words and links are in `src/data/out-of-office.ts`,
+with one component for each tile.
+
+<Canvas of={OutOfOfficeStories.Grid} />
+
+## Tiles
+
+Each one is a `Tile`: a plain box with artwork, and a `TileCaption` with a title and one gray line.
+
+- `wide` takes two columns, `tall` two rows.
+- Size artwork by the tile (`@max-[…]`, `cqw`), not the window.
+- Color is in the artwork. The tile's background stays plain.
+- Art keeps its size when text is enlarged: give it `[--spacing:4px]`.
+- Put the caption first, so its title is read before the controls.
+- Leave a link out until it has an address.
+
+## Adding a tile
+
+The order fills every row at three, two and one column, so check all three widths when a tile is added,
+removed or resized.

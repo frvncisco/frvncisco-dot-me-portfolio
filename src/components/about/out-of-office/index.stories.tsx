@@ -4,8 +4,10 @@ import { OUT_OF_OFFICE } from "@/data/out-of-office";
 import { OutOfOfficeGrid } from ".";
 
 const meta = {
+  title: "Sections/OutOfOffice",
   component: OutOfOfficeGrid,
-  parameters: { layout: "fullscreen" },
+  // Its one prop is the address of the song's preview, which stories leave out.
+  parameters: { layout: "fullscreen", controls: { disable: true } },
   args: { previewUrl: null },
 } satisfies Meta<typeof OutOfOfficeGrid>;
 

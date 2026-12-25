@@ -1,0 +1,17 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as SheetStories from "./sheet.stories";
+
+<Meta of={SheetStories} />
+
+# Sheet
+
+A layer over the dimmed page that traps focus, locks scroll and closes on Escape. It is only used by
+the nav's phone menu.
+
+<Canvas of={SheetStories.Closed} />
+
+## Rules
+
+- It has no sides, slide or close button of its own. Draw the panel inside `SheetContent`, and fade it
+  with `group-data-[state=…]/sheet`.
+- Give it a `SheetTitle`, `sr-only` if it shouldn't show, and a `SheetClose`.

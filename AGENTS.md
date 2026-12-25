@@ -39,7 +39,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Fraunces' optical size is pinned at 72 through `--font-heading--font-variation-settings`; `font-name` (the wordmark) leaves it automatic. Social cards need the static `.ttf` files: satori reads neither woff2 nor variable axes.
 - `.storybook/preview.tsx` repeats the font setup from `layout.tsx`. Change both together.
 - Use `--nav-height-now` and `--nav-offset` instead of typing nav sizes. Line text up with the column on full-width elements with `page-inset`.
-- Nothing lies behind the nav bar or its button: no strip, fade or dimmed art.
+- Don't add a strip, fade or dimming behind the nav bar or its button. Art may run under them.
 - Don't put `filter`, `opacity` or `BlurFade` on the nav bar or around it: that breaks its `backdrop-filter`.
 - Page titles have no entrance fade: text that starts invisible drops Lighthouse to the 80s.
 - Keep the scroll lock in `ui/sheet.tsx`'s overlay.
@@ -47,7 +47,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Components
 
-- One `primary` button per view, besides the one in the nav; `secondary` is the default. Use `asChild` with `<a>` or `<Link>` for navigation.
+- A story file sets `title` to `UI/`, `Layout/` or `Sections/`, which groups the sidebar.
+- How to use a component is in its docs page (`*.mdx` beside it), and how components combine in `src/docs/patterns/`. Read it before using one, and update it with the component.
 - There is no Contact page: the nav button goes to `/about`.
 - High contrast mode drops backgrounds and shadows, so anything drawn with them needs a `forced-colors:` rule. Keep it when you change one.
 - A color that should follow About's page theme is `tint`.

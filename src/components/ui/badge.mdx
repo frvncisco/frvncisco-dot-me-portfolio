@@ -1,0 +1,24 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as BadgeStories from "./badge.stories";
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short status or category label. Not used on the site yet.
+
+<Canvas of={BadgeStories.Neutral} />
+
+<Controls of={BadgeStories.Neutral} />
+
+## Tones
+
+| Tone                                   | Use                                    |
+| -------------------------------------- | -------------------------------------- |
+| `neutral`                              | Categories and stages. Plain gray text |
+| `accent`                               | "New" or "selected". Not a status      |
+| `success`, `warning`, `danger`, `info` | A real status                          |
+
+A status tone always comes with a word: color alone never carries the state.
+
+<Canvas of={BadgeStories.Tones} />

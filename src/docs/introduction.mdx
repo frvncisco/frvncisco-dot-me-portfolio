@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Nightframe in code
+
+How to use the components and patterns of [heyfrancisco.sh](https://heyfrancisco.sh).
+
+[Nightframe](https://claude.ai/artifact/EG68fzVPsfUoRGoX8RUnGf) is the source of truth for tokens,
+component specs, brand and voice. These pages document what is built, and follow it. If they
+disagree, Nightframe wins.
+
+## What's here
+
+| In the sidebar | What it holds                                   | Written in                            |
+| -------------- | ----------------------------------------------- | ------------------------------------- |
+| Assets         | Colors, type, shape, logo, icons, art           | `src/docs/assets.mdx`                 |
+| UI             | The building blocks, art included               | `*.stories.tsx` and `*.mdx` beside it |
+| Layout         | What frames a page: the nav and the page header | the same                              |
+| Sections       | The parts one page is made of                   | the same                              |
+| Patterns       | How components combine                          | `src/docs/patterns/*.mdx`             |
+
+A new component's story file sets `title` to one of those three groups.
+
+## Page themes
+
+About has four color themes. The paintbrush in the toolbar previews any story in one of them.

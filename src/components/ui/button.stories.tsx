@@ -4,8 +4,13 @@ import { Icon } from "@/components/icons";
 import { Button } from "./button";
 
 const meta = {
+  title: "UI/Button",
   component: Button,
   args: { children: "View projects" },
+  argTypes: {
+    variant: { control: "inline-radio", options: ["primary", "secondary", "ghost"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg", "icon"] },
+  },
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -14,9 +19,10 @@ type Story = StoryObj<typeof meta>;
 const variants = ["primary", "secondary", "ghost"] as const;
 const sizes = ["sm", "md", "lg"] as const;
 
-export const Playground: Story = {};
+export const Playground: Story = { args: { arrow: false, loading: false, disabled: false } };
 
 export const VariantsAndSizes: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-col gap-4">
       {sizes.map((size) => (
@@ -43,6 +49,8 @@ export const VariantsAndSizes: Story = {
 };
 
 export const LinkWithArrow: Story = {
+  // A link has no disabled or loading state, and its label is inside the <a>.
+  parameters: { controls: { include: ["variant", "size", "arrow"] } },
   args: {
     asChild: true,
     variant: "primary",
@@ -70,4 +78,5 @@ export const Loading: Story = {
 
 export const IconOnly: Story = {
   args: { size: "icon", "aria-label": "Close", children: <Icon name="close" /> },
+  parameters: { controls: { include: ["variant", "disabled"] } },
 };

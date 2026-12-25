@@ -4,7 +4,10 @@ import { applyTheme } from "@/lib/page-theme";
 import { ThemePicker } from "./theme-picker";
 
 const meta = {
+  title: "UI/ThemePicker",
   component: ThemePicker,
+  // It takes no props to try: the toolbar's paintbrush sets the theme.
+  parameters: { controls: { disable: true } },
   decorators: [
     (Story) => (
       <div className="@container flex">
@@ -28,6 +31,18 @@ export const Default: Story = {
     await userEvent.click(rose);
     await expect(rose).toHaveAttribute("aria-pressed", "true");
     await expect(document.documentElement).toHaveAttribute("data-theme", "rose");
+  },
+};
+
+// The toolbar's theme switch, set by a story.
+export const FromToolbar: Story = {
+  globals: { theme: "amber" },
+  play: async ({ canvas }) => {
+    await expect(document.documentElement).toHaveAttribute("data-theme", "amber");
+    await expect(canvas.getByRole("button", { name: "Amber" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   },
 };
 

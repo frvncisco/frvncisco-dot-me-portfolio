@@ -1,0 +1,35 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as GrainArtStories from "./grain-art.stories";
+
+<Meta of={GrainArtStories} />
+
+# GrainArt
+
+Grain art behind a page's words, filling its parent. It is decoration: hidden from screen readers and
+in high contrast mode. Its colors stay plum and amber on every page theme. For art inside a box, use
+[`Grain`](?path=/docs/ui-grain--docs).
+
+<Canvas of={GrainArtStories.Eclipse} />
+
+<Controls of={GrainArtStories.Eclipse} />
+
+## Rules
+
+- The parent needs `relative isolate`.
+- Put all text in a sibling marked `data-quiet`. The art dims behind it, which keeps contrast above
+  4.5:1.
+- `moving` plays once, slows for 15 seconds, then rests. It never loops.
+
+## Pictures
+
+<Canvas of={GrainArtStories.Horizon} />
+
+<Canvas of={GrainArtStories.Sheen} />
+
+<Canvas of={GrainArtStories.Current} />
+
+<Canvas of={GrainArtStories.Bloom} />
+
+<Canvas of={GrainArtStories.Shelves} />
+
+<Canvas of={GrainArtStories.Steps} />

@@ -12,7 +12,9 @@ updates:
       next:
         patterns: ["next", "eslint-config-next"]
       storybook:
-        patterns: ["storybook", "@storybook/*"]
+        patterns: ["storybook", "@storybook/*", "eslint-plugin-storybook"]
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
     ignore:
       # Held back on purpose until their plugins catch up (see README "Tooling notes"); @types/node
       # follows `engines` and .nvmrc.

@@ -6,6 +6,14 @@ import { defineConfig } from "vitest/config";
 // Only runs stories. The unit tests stay on Node's runner (`pnpm test`).
 export default defineConfig({
   test: {
+    // Components only: the unit tests cover the logic in src/lib. The minimums leave a few
+    // points of room, because coverage moves between runs: some tiles animate on a timer.
+    coverage: {
+      include: ["src/components/**/*.{ts,tsx}"],
+      exclude: ["**/*.stories.tsx"],
+      reporter: ["text"],
+      thresholds: { lines: 80, branches: 68 },
+    },
     projects: [
       {
         extends: true,

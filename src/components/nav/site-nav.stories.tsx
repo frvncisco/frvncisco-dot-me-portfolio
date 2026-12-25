@@ -3,6 +3,7 @@ import { expect, screen, waitFor } from "storybook/test";
 import { SiteNav } from "./site-nav";
 
 const meta = {
+  title: "Layout/SiteNav",
   component: SiteNav,
   parameters: { layout: "fullscreen", nextjs: { navigation: { pathname: "/about" } } },
   // The page's <header>, which the mobile menu looks for when handing back focus. Padded as in

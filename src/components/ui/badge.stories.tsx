@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Badge } from "./badge";
 
 const meta = {
+  title: "UI/Badge",
   component: Badge,
   args: { children: "Seedling" },
 } satisfies Meta<typeof Badge>;
@@ -12,6 +13,7 @@ type Story = StoryObj<typeof meta>;
 export const Neutral: Story = {};
 
 export const Tones: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap gap-3">
       <Badge tone="accent">New</Badge>

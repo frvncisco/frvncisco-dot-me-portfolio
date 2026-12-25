@@ -9,7 +9,6 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | Route                           | Contents                                    | Gated by       |
 | ------------------------------- | ------------------------------------------- | -------------- |
 | `/`                             | Hero                                        | always on      |
-| `/styleguide`                   | Colors and type scale (not indexed)         | always on      |
 | `/about`                        | About, experience, education, skills, tools | always on      |
 | `/work`                         | "Coming soon" for now                       |                |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                     | `FEATURE_BLOG` |
@@ -38,9 +37,9 @@ Open <http://localhost:3000>.
 | `pnpm test`                 | Unit tests (Node's built-in runner, pure library code)            |
 | `pnpm lighthouse`           | Build, then audit with Lighthouse as a phone and as a desktop     |
 | `pnpm lighthouse:mobile`    | Audit the existing build as a phone (`lighthouse:desktop` too)    |
-| `pnpm storybook`            | Browse components at <http://localhost:6006>                      |
+| `pnpm storybook`            | Components and their docs at <http://localhost:6006>              |
 | `pnpm build-storybook`      | Static Storybook in `storybook-static/`                           |
-| `pnpm test:stories`         | Run stories as tests (Vitest, in Chromium)                        |
+| `pnpm test:stories`         | Run stories as tests in Chromium, with a coverage minimum         |
 | `pnpm test:stories:watch`   | Same, re-running on change                                        |
 | `pnpm test:stories:changed` | Only the stories your changes affect                              |
 

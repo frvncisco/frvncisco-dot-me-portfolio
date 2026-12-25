@@ -1,0 +1,18 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as HeroStories from "./hero.stories";
+
+<Meta of={HeroStories} />
+
+# Hero
+
+Home's only section: who Francisco is, then what they do, over art that runs edge to edge and behind
+the nav. Home only, once. It takes no props: the words are `DATA.hero` in `src/data/resume.tsx`.
+
+<Canvas of={HeroStories.Default} />
+
+## Rules
+
+- Words only, two sentences. The button is in the nav.
+- Each load picks one of five patterns, not the last one again. It plays once, then rests.
+- No pause button, by choice.
+- The title never fades in.
