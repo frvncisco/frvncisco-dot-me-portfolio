@@ -134,6 +134,7 @@ A new host must also be added to the Content Security Policy in `next.config.mjs
 | `pnpm test`              | Pure logic in `lib/` and `scripts/`              | `check`                    |
 | Three builds, lock probe | Locked, launched, and all flags on               | `check`                    |
 | Story tests              | Components in Chromium, with accessibility rules | `check`                    |
+| Coverage                 | A minimum for `src/components`, from the stories | `check`                    |
 | `pnpm audit`             | Dependency advisories                            | `audit`                    |
 | Lighthouse               | `/`, `/about`, `/work`, phone and desktop        | `lighthouse`, not required |
 

@@ -17,7 +17,7 @@
     "format:check": "prettier --check .",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "test:stories": "vitest run",
+    "test:stories": "vitest run --coverage",
     "test:stories:watch": "vitest",
     "test:stories:changed": "storybook tools test run --changed",
     "lighthouse": "rm -rf lighthouse-reports && VERCEL_ENV= FEATURE_BLOG=false node --run build && node --run lighthouse:mobile && node --run lighthouse:desktop",

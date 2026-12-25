@@ -39,7 +39,7 @@ Open <http://localhost:3000>.
 | `pnpm lighthouse:mobile`    | Audit the existing build as a phone (`lighthouse:desktop` too)    |
 | `pnpm storybook`            | Components and their docs at <http://localhost:6006>              |
 | `pnpm build-storybook`      | Static Storybook in `storybook-static/`                           |
-| `pnpm test:stories`         | Run stories as tests (Vitest, in Chromium)                        |
+| `pnpm test:stories`         | Run stories as tests in Chromium, with a coverage minimum         |
 | `pnpm test:stories:watch`   | Same, re-running on change                                        |
 | `pnpm test:stories:changed` | Only the stories your changes affect                              |
 
