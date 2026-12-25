@@ -2,6 +2,7 @@ import { Container } from "@/components/container";
 import { ContentPage } from "@/components/content-page";
 import BlurFade from "@/components/magicui/blur-fade";
 import { PageHeader } from "@/components/page-header";
+import { Button } from "@/components/ui/button";
 import { FEATURE_FLAGS } from "@/lib/flags";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getSortedPosts } from "@/lib/posts";
@@ -97,34 +98,22 @@ export default async function BlogPage({
                     </div>
                     <div className="flex gap-2 sm:justify-end">
                       {currentPage > 1 ? (
-                        <Link
-                          href={`/writings?page=${currentPage - 1}`}
-                          className="flex h-8 w-fit items-center justify-center rounded-md border border-border px-2 text-small transition-colors hover:bg-muted/50"
-                        >
-                          Previous
-                        </Link>
+                        <Button asChild size="sm">
+                          <Link href={`/writings?page=${currentPage - 1}`}>Previous</Link>
+                        </Button>
                       ) : (
-                        <span
-                          aria-disabled="true"
-                          className="flex h-8 w-fit cursor-not-allowed items-center justify-center rounded-md border border-border px-2 text-small opacity-50"
-                        >
+                        <Button size="sm" disabled>
                           Previous
-                        </span>
+                        </Button>
                       )}
                       {currentPage < totalPages ? (
-                        <Link
-                          href={`/writings?page=${currentPage + 1}`}
-                          className="flex h-8 w-fit items-center justify-center rounded-md border border-border px-2 text-small transition-colors hover:bg-muted/50"
-                        >
-                          Next
-                        </Link>
+                        <Button asChild size="sm">
+                          <Link href={`/writings?page=${currentPage + 1}`}>Next</Link>
+                        </Button>
                       ) : (
-                        <span
-                          aria-disabled="true"
-                          className="flex h-8 w-fit cursor-not-allowed items-center justify-center rounded-md border border-border px-2 text-small opacity-50"
-                        >
+                        <Button size="sm" disabled>
                           Next
-                        </span>
+                        </Button>
                       )}
                     </div>
                   </nav>

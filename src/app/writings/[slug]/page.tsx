@@ -3,6 +3,7 @@ import { siteUrl } from "@/lib/site-url";
 import { absoluteUrl, formatDate } from "@/lib/utils";
 import { Container } from "@/components/container";
 import { ContentPage } from "@/components/content-page";
+import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -121,16 +122,12 @@ export default async function Blog({
               __html: jsonLdContent,
             }}
           />
-          <div className="flex items-center justify-start gap-4">
-            <Link
-              href="/writings"
-              className="group mb-6 inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-small text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Back to Writings"
-            >
-              <ChevronLeft className="size-3 transition-transform group-hover:-translate-x-px" />
+          <Button asChild size="sm" className="mb-6">
+            <Link href="/writings">
+              <ChevronLeft className="size-3" />
               Back to Writings
             </Link>
-          </div>
+          </Button>
           <div className="flex flex-col gap-4">
             <h1 className="text-h1">{post.title}</h1>
             <p className="text-small text-muted-foreground">{formatDate(post.publishedAt)}</p>
