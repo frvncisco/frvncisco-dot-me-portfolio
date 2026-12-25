@@ -1,0 +1,26 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as TabsStories from "./tabs.stories";
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+Short lists that share one space, such as Experience, Education, Skills and Tools on About. Not for
+moving between pages, and not for content people need to compare.
+
+Put `TabsList` and `TabsPanels` inside `Tabs`, a `TabsTrigger` for each tab and a `TabsContent` for
+its panel. Each child of a `TabsContent` is one row.
+
+<Canvas of={TabsStories.Default} />
+
+## Rules
+
+- Two to four tabs, each one word. The first is open, so put what matters most there.
+- Give `TabsList` an `aria-label`.
+
+## Long lists
+
+A panel shows four rows and the top of the fifth. A longer list drifts upward and loops. It stops
+under the pointer, on touch and on keyboard focus. With reduced motion it only scrolls.
+
+<Canvas of={TabsStories.ManyRows} />

@@ -1,0 +1,32 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as RowCardStories from "./row-card.stories";
+
+<Meta of={RowCardStories} />
+
+# RowCard
+
+One job, course, group of skills or tool, as a small card. Goes inside [`Tabs`](?path=/docs/components-ui-tabs--docs).
+
+<Canvas of={RowCardStories.Job} />
+
+<Controls of={RowCardStories.Job} />
+
+## Rules
+
+- Dates are years only. Keep the description to one line.
+- A logo fills its square like an app icon: the mark on its brand color. Until there is one, give each
+  card a different `shape`.
+- With `href`, the title is the link. Leave it out when there is no address.
+
+<Canvas of={RowCardStories.Linked} />
+
+<Canvas of={RowCardStories.WithLogo} />
+
+<Canvas of={RowCardStories.Skills} />
+
+## Open slot
+
+`isOpen` is the job still to come. The whole card is the link, to an email address. One per list, on
+top, only while it is true.
+
+<Canvas of={RowCardStories.Open} />

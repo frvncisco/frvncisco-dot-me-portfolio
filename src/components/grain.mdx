@@ -1,0 +1,30 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as GrainStories from "./grain.stories";
+
+<Meta of={GrainStories} />
+
+# Grain and Shape
+
+`Grain` fills a box with one of Nightframe's patterns or noises. `Shape` is one of its cut-out shapes.
+Both are decoration, and both follow the page theme when colored with `tint`.
+
+<Canvas of={GrainStories.Default} />
+
+<Controls of={GrainStories.Default} />
+
+## Rules
+
+- The box must keep its size. The picture is drawn again when the box changes, which flickers.
+- `scale` suits a small box at `0.5` and a full-width one at `1`.
+- Words over it go in a sibling marked `data-quiet`, with `quiet` set.
+- Pictures are added to `lib/grain/art.ts` only when a page needs one.
+
+<Canvas of={GrainStories.Discs} />
+
+<Canvas of={GrainStories.Glow} />
+
+## Shapes
+
+Decoration only: the words beside a shape say what it is. Give each row in a list a different one.
+
+<Canvas of={GrainStories.Shapes} />

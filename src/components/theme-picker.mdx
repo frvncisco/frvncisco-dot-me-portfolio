@@ -1,0 +1,16 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as ThemePickerStories from "./theme-picker.stories";
+
+<Meta of={ThemePickerStories} />
+
+# ThemePicker
+
+Four buttons that change the color of the whole page: Lavender, Rose, Amber and Indigo. About only.
+
+<Canvas of={ThemePickerStories.Default} />
+
+## Rules
+
+- The page also needs a `ThemeScope`, which restores the choice and clears it on leaving.
+- The choice lasts for the visit. Other pages stay Lavender.
+- Art that should follow the theme is colored `tint` and `tint-2`.
