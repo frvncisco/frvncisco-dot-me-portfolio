@@ -164,7 +164,6 @@
   :root {
     --text-statement: 4rem;
     --text-statement--line-height: 5.25rem;
-    --text-display-2xl: clamp(4rem, 6.2vw, 5rem);
   }
 }
 
