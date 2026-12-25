@@ -20,7 +20,7 @@ module.exports = {
         "categories:best-practices": ["error", { minScore: 0.9 }],
         "categories:seo": ["error", { minScore: 0.9 }],
         // A warning only: shared CI runners are too uneven to fail a build on speed.
-        "categories:performance": ["warn", { minScore: 0.9 }],
+        "categories:performance": ["warn", { minScore: 1 }],
       },
     },
     // Reports stay on disk. LHCI's public storage would publish them.
