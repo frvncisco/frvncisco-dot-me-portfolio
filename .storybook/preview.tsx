@@ -2,6 +2,8 @@ import type { Preview } from "@storybook/nextjs-vite";
 import localFont from "next/font/local";
 import { expect } from "storybook/test";
 import "../src/app/globals.css";
+import "./docs.css";
+import theme from "./theme.ts";
 
 // Mirrors src/app/layout.tsx, which stories don't render. Geist is loaded from the package's files,
 // because its own next/font calls aren't rewritten inside node_modules.
@@ -57,6 +59,7 @@ const preview: Preview = {
   },
   parameters: {
     nextjs: { appDirectory: true },
+    docs: { theme },
     a11y: {
       test: "error",
       // axe leaves its WCAG 2.2 AA target-size check (24px) off by default.
