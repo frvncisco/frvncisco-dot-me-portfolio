@@ -48,6 +48,10 @@ The scripts set environment variables the POSIX way (`FEATURE_BLOG=true next bui
 
 [CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flag off (and probes it too), and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
 
+## Analytics
+
+Page views are counted by [Vercel Web Analytics](https://vercel.com/docs/analytics), turned on in the Vercel project. The component is in [`src/app/layout.tsx`](./src/app/layout.tsx) and renders only in builds made on Vercel. The [holding page](#launch-lock) is a static file without it, so a locked site records nothing.
+
 ## Feature flags
 
 `/writings` is hidden by default: it returns a 404. Set its variable to `true` to turn it on (see [`.env.example`](./.env.example)):
