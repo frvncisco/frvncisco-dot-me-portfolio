@@ -207,8 +207,8 @@ export function StampsTile() {
         title={title}
         line={
           <>
-            <span className="pointer-coarse:hidden">{mouseLine}</span>
-            <span className="hidden pointer-coarse:inline">{line}</span>
+            <span className="@max-[21rem]:hidden pointer-coarse:hidden">{mouseLine}</span>
+            <span className="hidden @max-[21rem]:inline pointer-coarse:inline">{line}</span>
           </>
         }
       />

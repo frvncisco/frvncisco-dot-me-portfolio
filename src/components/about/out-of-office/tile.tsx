@@ -13,13 +13,14 @@ type TileProps = ComponentProps<"div"> & {
 
 // Nightframe's Tile: a plain box with artwork, and a <TileCaption> at the bottom. It's a container,
 // so size what's inside by the tile and not by the window. Art inside plays while the pointer is on
-// the tile (`data-tile`).
+// the tile (`data-tile`). It clips, because `overflow-hidden` lets Safari scroll the tile sideways to a
+// focused button.
 export function Tile({ wide = false, tall = false, className, ...props }: TileProps) {
   return (
     <div
       data-tile
       className={cn(
-        "group/tile [container-type:size] relative isolate overflow-hidden rounded-lg bg-muted forced-colors:border",
+        "group/tile [container-type:size] relative isolate overflow-clip rounded-lg bg-muted forced-colors:border",
         wide && "md:col-span-2",
         tall && "row-span-2",
         className,

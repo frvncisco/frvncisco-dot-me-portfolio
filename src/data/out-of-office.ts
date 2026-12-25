@@ -132,7 +132,7 @@ export const OUT_OF_OFFICE = {
   stamps: {
     title: "Leave a stamp",
     line: "Press anywhere",
-    /** With a mouse, which can also paint. */
+    /** With a mouse, which can also paint. A narrow tile has no room for it. */
     mouseLine: "Press or drag anywhere",
     // They come in this order, round and round.
     list: [
