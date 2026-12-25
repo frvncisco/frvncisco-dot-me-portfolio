@@ -122,6 +122,7 @@ public/           static assets and OG fonts
 
 ## Tooling notes
 
+- The repo's own rules (import boundaries, outside links, `siteUrl`) are in `eslint.config.mjs`, and `pnpm lint` fails on warnings too. In Claude Code, a hook (`.claude/settings.json`) also formats and lints each file Claude edits.
 - ESLint is pinned to 9.x and TypeScript to 6.0.x until `eslint-plugin-react` and `typescript-eslint` support the newer majors (checked 2026-12-22: `eslint-plugin-react` 7.37.5 still stops at ESLint 9, and `typescript-eslint` 8.77 and `eslint-config-next` still need TypeScript below 6.1). Dependabot skips those majors; its weekly PRs group `next` with `eslint-config-next` and `storybook` with `@storybook/*`, which must move together.
 - `pnpm.overrides` in `package.json` fixes security advisories in four transitive dependencies. Each override is keyed on the vulnerable version range, so it applies to any parent that pulls in an affected version:
   - `postcss-selector-parser` <6.1.5, today through `@tailwindcss/typography`

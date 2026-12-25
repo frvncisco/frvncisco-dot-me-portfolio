@@ -48,7 +48,7 @@ public/                Images, logos, fonts, résumé, holding page
 | `data/` takes only types from components and `lib/`             | Content stays plain data                |
 | Content for Home, nav and About lives in `data/`                | One place to edit copy                  |
 
-These are conventions. ESLint doesn't enforce them.
+ESLint enforces all of these but the last.
 
 ## Pages and rendering
 

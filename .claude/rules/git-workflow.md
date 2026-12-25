@@ -8,7 +8,7 @@
 - **Hooks:** no Husky/lint-staged hooks are installed, so the verification gate in `testing.md` is the check, and CI (`.github/workflows/ci.yml`) runs it on every pull request and on pushes to `dev` and `main`. The "Require CI" ruleset makes the `check` job required to merge into `dev` or `main`. The `audit` job is not required, so a new advisory never blocks a deploy; a red audit job means a new advisory, so fix it in its own PR, as with any advisory. Don't use `--no-verify` to hide a failing gate.
 - **Check `git status` before committing.** The user edits files (notably `src/data/resume.tsx`) outside of Claude sessions. Stage specific paths (`git add <path>`), not `git add -A`, and never fold their uncommitted edits into an unrelated commit without asking.
 - `AGENTS.md` is rewritten by `next dev`; commit it with related work so the tree stays clean.
-- Never force-push, reset or delete shared branches without explicit approval. Don't commit `.env*` (except `.env.example`), `.claude/launch.json`, or generated `.content-collections/`.
+- Never force-push, reset or delete shared branches without explicit approval.
 - PR descriptions: summary, what was verified, anything not verified or left unresolved. Keep pinned dependencies and their reason in the PR.
 - **`gh` commands must name the repo:** this clone has `upstream` (leerob/next-mdx-blog) and `magicui` remotes, so bare `gh pr ...` can resolve to the wrong repository. Always pass `-R frvncisco/frvncisco-dot-me-portfolio`.
 - **PR review:** use the `pr-review` skill (`/pr-review <n>`). It reports findings locally and doesn't post to GitHub unless asked.

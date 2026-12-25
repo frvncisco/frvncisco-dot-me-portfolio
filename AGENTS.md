@@ -2,7 +2,7 @@
 
 Instructions for AI coding agents working in this repository. `CLAUDE.md` imports this file and holds the map of which doc has what, for any agent. Read that map before looking for information.
 
-Only rules and traps live here. Descriptions live in the docs on the map.
+Only rules and traps that no tool checks live here. Lint, tests and the other checks enforce the rest, and their messages say what to do. Descriptions live in the docs on the map.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -17,8 +17,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Nightframe
 
 - **Nightframe wins** over this code, Penpot and every older handoff. Penpot follows it. If the code and Nightframe disagree, fix the code; if Nightframe is wrong or silent, change Nightframe first.
-- To change a value: change it in Nightframe, copy its `project/tokens.json` over `design/nightframe/tokens.json`, run `pnpm tokens`. No CSS by hand, and never edit `src/app/tokens.css` or `src/lib/theme-colors.ts`. A new type style also needs its name in `cn()` (`src/lib/utils.ts`; a test fails until it has one).
-- The site keeps shadcn's names for nine colors (the map is at the top of `scripts/tokens.mjs`). shadcn's `accent`, `card`, `popover`, `secondary`, `input` and `destructive` don't exist, so swap them for tokens when you add one of its components.
+- To change a value: change it in Nightframe, copy its `project/tokens.json` over `design/nightframe/tokens.json`, run `pnpm tokens`.
+- The site keeps shadcn's names for nine colors (the map is at the top of `scripts/tokens.mjs`).
 
 ## Before calling work done
 
@@ -26,15 +26,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Put Node 24 on PATH first. Without the `packageManager` pin, corepack falls back to pnpm 12, which the corepack in Node 24.2 can't run.
 - Open pull requests against `dev`. Never push to `dev` or `main`.
 - Check the group in `BACKLOG.md` before working in an area, and delete an entry when it's done.
-- The repository is public. Never commit secrets, `.env*` files (except `.env.example`) or a phone number, including inside `public/resume.pdf`.
+- The repository is public. Never commit secrets or a phone number, including inside `public/resume.pdf`.
 
 ## Traps
 
-### Flags, URLs and the launch lock
+### Launch lock
 
-- With `FEATURE_BLOG` off, hidden posts must not leak titles: post `generateMetadata` returns nothing, and the writings `opengraph-image` routes call `notFound()` before `renderOg`, whose `try`/`catch` would turn it into a 500.
-- A flag's variable must be `FEATURE_<KEY>`: `.storybook/main.ts` turns on every flag by name.
-- Build absolute links from `siteUrl` (`src/lib/site-url.ts`), not `DATA.url`.
 - `public/coming-soon.html` repeats the theme colors, type scale, shell and nav sizes, dusk colors, email and social links by hand. Change it with `tokens.css` and `resume.tsx` (the check covers only the colors).
 
 ### Type and layout
@@ -52,10 +49,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ### Components
 
 - One `primary` button per view, besides the one in the nav; `secondary` is the default. Use `asChild` with `<a>` or `<Link>` for navigation.
-- No link points at `#`: leave out what has no destination yet.
-- Every link that leaves the site is an `OutLink`. There is no Contact page: the nav button goes to `/about`.
+- There is no Contact page: the nav button goes to `/about`.
 - High contrast mode drops backgrounds and shadows, so anything drawn with them needs a `forced-colors:` rule. Keep it when you change one.
-- Dark only: no toggle, `.dark` class or `dark:` variant. A color that should follow About's page theme is `tint`.
+- A color that should follow About's page theme is `tint`.
 - Put all text on grain art inside the sibling marked `data-quiet`; it keeps contrast above 4.5:1. Port another pattern into `lib/grain/art.ts` only when a page needs it.
 - Home's art has no pause button, and the song preview has no Apple badge or credit line. Both are Francisco's choice: don't add them.
 
