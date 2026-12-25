@@ -21,7 +21,7 @@ export type Stamp = { shape: ShapeName; colors: ArtColors; size: number };
 
 export const OUT_OF_OFFICE = {
   title: "Out of office",
-  subtitle: "I’m away from my desk. For anything urgent, try the movies.",
+  subtitle: "Back soon. Feel free to touch everything.",
 
   // At least 480 x 600 each, cropped to about 5:6.
   photos: {
