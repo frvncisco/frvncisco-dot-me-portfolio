@@ -101,13 +101,6 @@ const seal: Moment = (time) => (x, y) => {
   return 0.3 + 0.5 * clamp((edge - distance) / 0.17) * (0.7 + 0.3 * clamp(0.5 - (x + y) * 0.4));
 };
 
-const spiral: Moment = (time) => (x, y) => {
-  const distance = Math.sqrt(x * x + y * y);
-  if (!cut(distance - 0.94)) return 0;
-  const fade = fraction(distance * 3.1 - Math.atan2(y, x) / TURN + (2 * time) / LOOP);
-  return 0.06 + 0.92 * fade * fade;
-};
-
 const globe: Moment = (time) => (x, y) => {
   if (!cut(Math.sqrt(x * x + y * y) - 0.94)) return 0;
   const half = Math.sqrt(Math.max(0, 0.94 * 0.94 - y * y));
@@ -287,7 +280,6 @@ export const SHAPES = {
   moon,
   petal,
   seal,
-  spiral,
   globe,
   coil,
   pipe,
