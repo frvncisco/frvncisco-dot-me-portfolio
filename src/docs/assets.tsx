@@ -1,4 +1,3 @@
-/// <reference types="vite/client" />
 // The galleries of the Assets docs page. Storybook only: nothing on the site imports this.
 import { BrandIcon, brandNames } from "@/components/brand-icon";
 import { Grain, Shape } from "@/components/grain";
@@ -7,11 +6,6 @@ import { Logo } from "@/components/logo";
 import { PICTURES, type PictureName } from "@/lib/grain/art";
 import { SHAPES, type ShapeName } from "@/lib/grain/shapes";
 import { themeColors } from "@/lib/theme-colors";
-
-// Only the file names are read. The files are served from public/ (staticDirs).
-const IMAGES = Object.keys(import.meta.glob("../../public/{logos,films,nav}/*")).map((path) =>
-  path.replace("../../public", ""),
-);
 
 // Full class names, so Tailwind can see them.
 const TYPE = [
@@ -130,20 +124,6 @@ export function CutOuts() {
         <li key={name} className="flex flex-col items-center gap-3 rounded-md border p-6">
           <Shape name={name} core="dusk-lavender" accent="dusk-amber" size={96} />
           <span className={NAME}>{name}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function Images() {
-  return (
-    <ul className={GRID}>
-      {IMAGES.map((src) => (
-        <li key={src} className="flex flex-col gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element -- shows the file as it is */}
-          <img src={src} alt="" className="h-24 rounded-md border object-contain p-2" />
-          <span className={`${NAME} break-all`}>{src}</span>
         </li>
       ))}
     </ul>
