@@ -48,7 +48,7 @@ Before the first `pnpm test:stories`, download the browser with `pnpm exec playw
 
 The scripts set environment variables the POSIX way (`FEATURE_BLOG=true next build`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
 
-[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flag off (and probes it too), and with every flag on, because a deploy can run any of them. A third job runs [Lighthouse](#lighthouse) and isn't required to merge. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
+[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flag off (and probes it too), and with every flag on, because a deploy can run any of them. A third job runs [Lighthouse](#lighthouse). Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
 
 ## Lighthouse
 
@@ -122,6 +122,7 @@ public/           static assets and OG fonts
 
 ## Tooling notes
 
+- The repo's own rules (import boundaries, outside links, `siteUrl`) are in `eslint.config.mjs`, and `pnpm lint` fails on warnings too. In Claude Code, a hook (`.claude/settings.json`) also formats and lints each file Claude edits.
 - ESLint is pinned to 9.x and TypeScript to 6.0.x until `eslint-plugin-react` and `typescript-eslint` support the newer majors (checked 2026-12-22: `eslint-plugin-react` 7.37.5 still stops at ESLint 9, and `typescript-eslint` 8.77 and `eslint-config-next` still need TypeScript below 6.1). Dependabot skips those majors; its weekly PRs group `next` with `eslint-config-next` and `storybook` with `@storybook/*`, which must move together.
 - `pnpm.overrides` in `package.json` fixes security advisories in four transitive dependencies. Each override is keyed on the vulnerable version range, so it applies to any parent that pulls in an affected version:
   - `postcss-selector-parser` <6.1.5, today through `@tailwindcss/typography`
@@ -140,7 +141,7 @@ public/           static assets and OG fonts
 - The CSP's `img-src` allows `'self'`, `data:`, `blob:` and `https://images.unsplash.com` (the sample posts), plus `https://vercel.live` and `https://vercel.com` on previews and in `next dev`, where the Vercel toolbar loads its own images. Add a host in `next.config.mjs` before embedding images from it, or the browser blocks them.
 - The CSP allows the Vercel toolbar hosts (`vercel.live`) only in `next dev` and on Vercel previews (`VERCEL_ENV` is `preview`). Production and self-hosted builds don't.
 - Commits that only reformat are listed in `.git-blame-ignore-revs`. GitHub's blame view skips them automatically. For local `git blame`, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
-- Project guidance for AI coding agents lives in [`CLAUDE.md`](./CLAUDE.md) and [`.claude/`](./.claude).
+- Project guidance for AI coding agents lives in [`AGENTS.md`](./AGENTS.md) (which [`CLAUDE.md`](./CLAUDE.md) imports) and [`.claude/`](./.claude).
 
 ## License
 

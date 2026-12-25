@@ -8,7 +8,15 @@ const COLORED =
 const COLOR = "a raw color: use a color token";
 const RADIUS =
   "a radius Nightframe doesn't have: use rounded-sm, rounded-md, rounded-lg or rounded-full";
+// shadcn's color names that have no token here, so Tailwind would silently draw nothing.
+const MISSING = "accent|card|popover|secondary|input|destructive";
 const RULES = [
+  [
+    new RegExp(`(?<![-\\w])(?:${COLORED})-(?:${MISSING})(?:-foreground)?(?![-\\w])`, "g"),
+    "a shadcn color this site doesn't have: use a token",
+  ],
+  [/(?<![-\w])dark:(?=[-a-z[!*])/g, "a dark: variant: the site is dark only"],
+  [/(?<![-\w])\.dark(?![-\w])(?=\s*[{,:)])/g, "a .dark class: the site is dark only"],
   [/#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b(?![-\w])/gi, COLOR],
   [/(?<![-\w])(?:rgb|hsl|hwb|lab|lch|oklab|oklch)a?\(/gi, COLOR],
   [new RegExp(`(?<![-\\w])(?:${COLORED})-(?:${PALETTE})(?:-\\d{2,3})?(?![-\\w])`, "g"), COLOR],

@@ -124,6 +124,10 @@ try {
     ]) {
       expect((await get(path)).res.status === 404, `${path} should be hidden`);
     }
+    const title = readFileSync(`content/${readdirSync("content")[0]}`, "utf8").match(
+      /^title:\s*["']?(.+?)["']?\s*$/m,
+    )[1];
+    expect(!(await get(post)).body.includes(title), `${post} should not leak its title`);
   }
 } catch (error) {
   failures.push(error.message);

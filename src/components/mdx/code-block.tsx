@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, type ComponentProps } from "react";
 import { Copy, Check } from "lucide-react";
-import { Button } from "../ui/button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 // The code is highlighted at build time (rehype-shiki in content-collections.ts), which also sets

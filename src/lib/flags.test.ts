@@ -10,3 +10,10 @@ test("each flag is read from FEATURE_<KEY>", () => {
     assert.match(source, new RegExp(`${key}: process\\.env\\.FEATURE_${key.toUpperCase()} ===`));
   }
 });
+
+test(".env.example lists every flag", () => {
+  const example = readFileSync(new URL("../../.env.example", import.meta.url), "utf8");
+  for (const key of Object.keys(FEATURE_FLAGS)) {
+    assert.match(example, new RegExp(`^FEATURE_${key.toUpperCase()}=`, "m"));
+  }
+});

@@ -44,3 +44,15 @@ const a = "https://example.com"; const b = "#fff";`;
     [[4, "#fff"]],
   );
 });
+
+test("finds shadcn colors that have no token, and dark mode", () => {
+  assert.deepEqual(values('"bg-accent text-card-foreground border-input"'), [
+    "bg-accent",
+    "text-card-foreground",
+    "border-input",
+  ]);
+  assert.deepEqual(values('"dark:bg-muted"'), ["dark:"]);
+  assert.deepEqual(values(".dark { color: red }"), [".dark"]);
+  // Real tokens, variant names and object keys stay allowed.
+  assert.deepEqual(values('"text-accent-text bg-muted" variant="secondary" { dark: value }'), []);
+});
