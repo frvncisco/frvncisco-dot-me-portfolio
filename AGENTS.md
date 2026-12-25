@@ -24,7 +24,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Run `pnpm check` with `next dev` stopped. The steps are in `.claude/rules/testing.md`.
 - Put Node 24 on PATH first. Without the `packageManager` pin, corepack falls back to pnpm 12, which the corepack in Node 24.2 can't run.
-- Open pull requests against `dev`. Never push to `dev` or `main`.
 - Check the group in `BACKLOG.md` before working in an area, and delete an entry when it's done.
 - The repository is public. Never commit secrets or a phone number, including inside `public/resume.pdf`.
 
