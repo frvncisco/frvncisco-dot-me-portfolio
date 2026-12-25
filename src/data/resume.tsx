@@ -79,8 +79,8 @@ export const DATA = {
   // The holding page (public/coming-soon.html) repeats these by hand.
   contact: {
     email: "santana.francisco@pm.me",
-    // Placeholder: it only points back at the links. Use a PDF without a phone number.
-    resume: "/about#contact",
+    // In `public`. The repo is public too, so keep the phone number out of the PDF.
+    resume: "/resume.pdf",
     social: {
       GitHub: "https://github.com/frvncisco",
       LinkedIn: "https://www.linkedin.com/in/santanafrancisco/",
