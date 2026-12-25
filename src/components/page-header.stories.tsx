@@ -76,14 +76,3 @@ export const FillOnPhone: Story = {
   args: comingSoon,
   globals: { viewport: { value: "mobile1" } },
 };
-
-// The art carries on behind what follows from md.
-export const Overlap: Story = {
-  args: { ...WithSubtitle.args, overlap: true },
-  render: (args) => (
-    <>
-      <PageHeader {...args} />
-      <div className="over-art bg-background p-8">Page content</div>
-    </>
-  ),
-};

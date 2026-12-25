@@ -20,16 +20,11 @@ type PageHeaderProps = {
   art?: keyof typeof ART;
   /** Fills the screen, with a very large title at its foot and the art up behind the nav. */
   fill?: boolean;
-  /**
-   * From md, the art carries on behind what follows, which needs a background and `over-art`. No
-   * effect when nothing follows.
-   */
-  overlap?: boolean;
   /** Buttons under the title. */
   actions?: ReactNode;
 };
 
-// Has no rule of its own: the grid or spacer after it draws one. The art's width needs PageShell's
+// Has no rule of its own: what follows draws one. The art's width needs PageShell's
 // container.
 export function PageHeader({
   title,
@@ -38,13 +33,12 @@ export function PageHeader({
   texture,
   art = "horizon",
   fill,
-  overlap,
   actions,
 }: PageHeaderProps) {
   return (
     <div
       className={cn(
-        "group/head relative isolate px-5 py-8 md:px-8 md:py-12",
+        "relative isolate px-5 py-8 md:px-8 md:py-12",
         texture && !fill && "pt-(--header-art-mobile) md:pt-(--header-art)",
         fill &&
           "flex min-h-[max(480px,calc(100svh-var(--nav-height-now)-var(--nav-gap)))] flex-col justify-end",
@@ -61,8 +55,6 @@ export function PageHeader({
             fill
               ? "top-[calc(-1*(var(--nav-height-now)+var(--nav-gap)))] mask-b-from-70%"
               : "mask-b-from-35%",
-            overlap &&
-              "md:group-not-last/head:bottom-[calc(-1*var(--header-overlap))] md:group-not-last/head:mask-b-from-45%",
           )}
         />
       )}

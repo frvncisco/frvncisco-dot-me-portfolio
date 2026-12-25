@@ -65,15 +65,6 @@
   }
 }
 
-/* A part of the page box that sits on top of a page header's art, side lines included. */
-@utility over-art {
-  position: relative;
-  z-index: 1;
-  box-shadow:
-    calc(-1 * var(--line-width)) 0 0 var(--border),
-    var(--line-width) 0 0 var(--border);
-}
-
 @utility text-label {
   text-transform: uppercase;
 }
