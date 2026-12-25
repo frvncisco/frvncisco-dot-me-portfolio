@@ -1,16 +1,12 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { Logo } from "@/components/logo";
 import { DATA } from "@/data/resume";
-import { FEATURE_FLAGS } from "@/lib/flags";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { NavRow } from "./nav-row";
 
-// A server component, because the feature flags can only be read on the server.
 export function SiteNav() {
-  const items = DATA.navbar
-    .filter((item) => item.flag === null || FEATURE_FLAGS[item.flag])
-    .map(({ href, label }) => ({ href, label }));
+  const items = DATA.navbar;
 
   const logo = (
     <NavLink

@@ -85,7 +85,7 @@ Colors, type, radius and sizes come from Nightframe, the design system. Change t
 
 ## Editing content
 
-- **Site content** (name, hero copy, summary, skills, work, education, projects, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
+- **Site content** (name, hero copy, summary, skills, work, education, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
 - **Logos and images** go in `public/`.
 - **Blog posts** are MDX files in [`content/`](./content). The file name is the URL slug. Frontmatter: `title`, `publishedAt`, `summary` (required) and `updatedAt`, `author`, `image` (optional; `image` is a site-relative path). Dates are `YYYY-MM-DD`; a malformed date fails the build. Start headings at `##`, because the page renders the title.
 
