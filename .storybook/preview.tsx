@@ -2,6 +2,8 @@ import type { Preview } from "@storybook/nextjs-vite";
 import localFont from "next/font/local";
 import { expect } from "storybook/test";
 import "../src/app/globals.css";
+import { applyTheme } from "../src/lib/page-theme.ts";
+import { pageThemes, type PageTheme } from "../src/lib/theme-colors.ts";
 import "./docs.css";
 import theme from "./theme.ts";
 
@@ -37,6 +39,22 @@ const inSentence = (el: HTMLElement) =>
   );
 
 const preview: Preview = {
+  // About's page themes, in the toolbar, for any story.
+  globalTypes: {
+    theme: {
+      description: "Page theme",
+      toolbar: {
+        icon: "paintbrush",
+        dynamicTitle: true,
+        items: Object.entries(pageThemes).map(([value, { label }]) => ({ value, title: label })),
+      },
+    },
+  },
+  initialGlobals: { theme: "dark" },
+  beforeEach: ({ globals }) => {
+    applyTheme(globals.theme as PageTheme);
+    return () => applyTheme("dark");
+  },
   // Our accessibility rules ask for 44×44px touch targets on mobile; axe stops at WCAG's 24px.
   // Checked in the page as the story leaves it, portals such as the menu included. Runs whenever a
   // phone viewport is active (set by the story or the toolbar), not for any narrow window:

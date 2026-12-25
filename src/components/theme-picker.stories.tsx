@@ -31,4 +31,16 @@ export const Default: Story = {
   },
 };
 
+// The toolbar's theme switch, set by a story.
+export const FromToolbar: Story = {
+  globals: { theme: "amber" },
+  play: async ({ canvas }) => {
+    await expect(document.documentElement).toHaveAttribute("data-theme", "amber");
+    await expect(canvas.getByRole("button", { name: "Amber" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  },
+};
+
 export const OnPhone: Story = { globals: { viewport: { value: "mobile1" } } };

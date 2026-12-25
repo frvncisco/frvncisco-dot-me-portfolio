@@ -8,3 +8,8 @@
 .sbdocs.sbdocs a:not(.docs-story *) code {
   color: var(--accent-text);
 }
+
+/* Story previews on docs pages follow the toolbar's page theme, like the story view. */
+.sbdocs.sbdocs .docs-story {
+  background: var(--background);
+}
