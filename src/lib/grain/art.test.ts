@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LOOP, navMask, pickNext, PICTURES, quietMask, SETTLE, settle } from "./art.ts";
+import { LOOP, pickNext, PICTURES, quietMask, SETTLE, settle } from "./art.ts";
 
 const box = { width: 1200, height: 700 };
 const points = Array.from({ length: 200 }, (_, i) => [(i * 97) % 1200, (i * 61) % 700]);
@@ -59,10 +59,4 @@ test("the spot mask dims a few words and leaves the rest of the picture alone", 
   assert.ok(mask(16, 70) < 0.15);
   assert.ok(mask(156, 98) < 0.15);
   assert.equal(mask(300, 90), 1);
-});
-
-test("the nav mask dims the nav's text and ends soon after it", () => {
-  const mask = navMask(73);
-  assert.ok(mask(0, 36) < 0.2);
-  assert.equal(mask(0, 160), 1);
 });

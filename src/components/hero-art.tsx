@@ -36,5 +36,5 @@ export function HeroArt() {
     } catch {}
   }, [art]);
 
-  return <GrainArt {...art} quiet="corner" moving underNav />;
+  return <GrainArt {...art} quiet="corner" moving />;
 }

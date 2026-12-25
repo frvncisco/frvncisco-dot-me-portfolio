@@ -46,7 +46,6 @@ export function Grain({
       quiet,
       motion: playOnHover ? "hover" : "still",
       scale,
-      navHeight: 0,
       ramp: ramp.at,
     });
   }, [picture, x, y, playOnHover, quiet, scale, ramp]);

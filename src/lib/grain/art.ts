@@ -340,9 +340,3 @@ export function quietMask(quiet: Quiet, { width, height }: Box, words: Words): S
   const side = Math.max(width * 0.583, right);
   return (x, y) => 1 - down(y) * (1 - smoothstep(side, side + width * 0.234, x));
 }
-
-/** The same for a nav lying over the top of the picture, by the nav's height. */
-export const navMask =
-  (height: number): Shade =>
-  (_, y) =>
-    0.16 + 0.84 * smoothstep(height * 0.55, height * 2.1, y);
