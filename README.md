@@ -36,6 +36,8 @@ Open <http://localhost:3000>.
 | `pnpm tokens`               | Rebuild the CSS from the design tokens (`pnpm tokens:check` too)  |
 | `pnpm check`                | The whole gate in one command (`check:code` plus `pnpm audit`)    |
 | `pnpm test`                 | Unit tests (Node's built-in runner, pure library code)            |
+| `pnpm lighthouse`           | Build, then audit with Lighthouse as a phone and as a desktop     |
+| `pnpm lighthouse:mobile`    | Audit the existing build as a phone (`lighthouse:desktop` too)    |
 | `pnpm storybook`            | Browse components at <http://localhost:6006>                      |
 | `pnpm build-storybook`      | Static Storybook in `storybook-static/`                           |
 | `pnpm test:stories`         | Run stories as tests (Vitest, in Chromium)                        |
@@ -46,7 +48,13 @@ Before the first `pnpm test:stories`, download the browser with `pnpm exec playw
 
 The scripts set environment variables the POSIX way (`FEATURE_BLOG=true next build`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
 
-[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flag off (and probes it too), and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
+[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flag off (and probes it too), and with every flag on, because a deploy can run any of them. A third job runs [Lighthouse](#lighthouse) and isn't required to merge. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
+
+## Lighthouse
+
+`pnpm lighthouse` builds the site and runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) on `/`, `/about` and `/work`, three times each as a phone and as a desktop. It needs Chrome installed (or `CHROME_PATH` set to a Chromium). Accessibility below 100, or best practices or SEO below 90, fails the run; performance below 90 only warns. Settings are in [`lighthouserc.cjs`](./lighthouserc.cjs).
+
+Reports land in `lighthouse-reports/` (open the `.html` files), which `pnpm lighthouse` empties first; CI attaches them to the run. They are not uploaded to Lighthouse CI's public storage. It isn't part of `pnpm check`.
 
 ## Feature flags
 

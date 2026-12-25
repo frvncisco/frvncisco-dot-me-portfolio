@@ -52,3 +52,7 @@ CLAUDE.local.md
 # storybook
 /storybook-static
 *storybook.log
+
+# lighthouse
+/.lighthouseci
+/lighthouse-reports
