@@ -16,6 +16,9 @@ const TYPE = [
   ["h3", "text-h3", "Frontend Software Engineer"],
   ["h4", "text-h4", "What I built"],
   ["menu", "font-heading text-menu", "About"],
+  ["tile-lead", "font-heading text-tile-lead", "One more photo, then we can go."],
+  ["tile-title", "font-heading text-tile-title", "Window seat, always"],
+  ["tile-figure", "font-heading text-tile-figure", "6:12"],
   ["body-lg", "text-body-lg", "Tinkering with my homelab."],
   ["body", "text-body", "Frontend on the admissions team."],
   ["small", "text-small", "I reply within two days."],
@@ -26,7 +29,6 @@ const TYPE = [
   ["meta", "font-mono text-meta", "NICHE · 2024"],
   ["code", "font-mono text-code", "const ui = details;"],
   ["wordmark", "font-name text-wordmark", "Francisco Santana"],
-  ["footer-name", "font-name text-footer-name italic", "Francisco Santana"],
 ];
 
 export default function StyleguidePage() {

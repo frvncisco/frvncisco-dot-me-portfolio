@@ -4,8 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentProps } from "react";
 
-// Marks the current page. How that looks is up to the caller (aria-[current=page]: classes).
+// Always opens a page from the top, and marks the current one. How that looks is up to the caller (aria-[current=page]: classes).
 export function NavLink({ href, ...props }: ComponentProps<typeof Link> & { href: string }) {
   const pathname = usePathname();
-  return <Link href={href} aria-current={pathname === href ? "page" : undefined} {...props} />;
+  const isCurrent = pathname === href;
+  return (
+    <Link
+      href={href}
+      aria-current={isCurrent ? "page" : undefined}
+      // Next stays where it is when a link leads to the page it is on.
+      onNavigate={() => {
+        if (isCurrent) window.scrollTo(0, 0);
+      }}
+      {...props}
+    />
+  );
 }

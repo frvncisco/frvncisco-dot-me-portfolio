@@ -54,6 +54,13 @@ test("the band mask dims the words: sideways on a wide screen, downward on a pho
   assert.equal(phone(200, 20), 1);
 });
 
+test("the spot mask dims a few words and leaves the rest of the picture alone", () => {
+  const mask = quietMask("spot", { width: 350, height: 180 }, { right: 156, top: 70 });
+  assert.ok(mask(16, 70) < 0.15);
+  assert.ok(mask(156, 98) < 0.15);
+  assert.equal(mask(300, 90), 1);
+});
+
 test("the nav mask dims the nav's text and ends soon after it", () => {
   const mask = navMask(73);
   assert.ok(mask(0, 36) < 0.2);

@@ -9,6 +9,8 @@ export default defineConfig({
     projects: [
       {
         extends: true,
+        // Vite finds this one late, and its reload then breaks the first run on a fresh checkout.
+        optimizeDeps: { include: ["react-dom"] },
         plugins: [storybookTest({ configDir: path.join(import.meta.dirname, ".storybook") })],
         test: {
           name: "storybook",

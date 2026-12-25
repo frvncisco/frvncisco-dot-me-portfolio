@@ -9,6 +9,7 @@ const twMerge = extendTailwindMerge({
       text: [
         "statement",
         "display",
+        "display-2xl",
         "h1",
         "h2",
         "h3",
@@ -24,7 +25,9 @@ const twMerge = extendTailwindMerge({
         "meta",
         "code",
         "wordmark",
-        "footer-name",
+        "tile-title",
+        "tile-lead",
+        "tile-figure",
       ],
     },
   },

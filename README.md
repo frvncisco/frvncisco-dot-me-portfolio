@@ -6,13 +6,13 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 
 ## Pages
 
-| Route                           | Contents                                  | Gated by       |
-| ------------------------------- | ----------------------------------------- | -------------- |
-| `/`                             | Hero                                      | always on      |
-| `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
-| `/about`                        | About, work experience, education, skills | always on      |
-| `/work`                         | Projects                                  | `FEATURE_WORK` |
-| `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
+| Route                           | Contents                                    | Gated by       |
+| ------------------------------- | ------------------------------------------- | -------------- |
+| `/`                             | Hero                                        | always on      |
+| `/styleguide`                   | Colors and type scale (not indexed)         | always on      |
+| `/about`                        | About, experience, education, skills, tools | always on      |
+| `/work`                         | Projects                                    | `FEATURE_WORK` |
+| `/writings`, `/writings/[slug]` | MDX writings (the blog)                     | `FEATURE_BLOG` |
 
 ## Getting started
 
@@ -96,12 +96,13 @@ Colors, type, radius and sizes come from Nightframe, the design system. Change t
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
+    about/        About page intro, row cards and the "Out of office" grid
     nav/          navbar and mobile menu
     ui/           shadcn/ui components
     magicui/      Magic UI components (blur fade)
     mdx/          MDX code blocks and media
-  data/resume.tsx single content config
-  lib/            feature flags, site URL, post sorting, OG card renderer, grain art, helpers
+  data/           resume.tsx (single content config), out-of-office.ts (the grid on About)
+  lib/            feature flags, site URL, post sorting, OG card renderer, page themes, song preview, grain art, helpers
 content/          blog posts (MDX)
 design/nightframe/ copy of the design tokens; `pnpm tokens` builds the CSS from it
 .storybook/       Storybook config; stories sit next to their components

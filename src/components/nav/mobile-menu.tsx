@@ -3,6 +3,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Icon } from "@/components/icons";
+import { OutLink } from "@/components/out-link";
 import { DATA } from "@/data/resume";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -12,7 +13,6 @@ import { NavRow } from "./nav-row";
 const CONTACT = [
   { name: "LinkedIn", icon: "linkedin", href: DATA.contact.social.LinkedIn },
   { name: "GitHub", icon: "github", href: DATA.contact.social.GitHub },
-  { name: "Instagram", icon: "instagram", href: DATA.contact.social.Instagram },
   { name: "Email", icon: "email", href: `mailto:${DATA.contact.email}` },
 ] as const;
 
@@ -60,7 +60,8 @@ export function MobileMenu({
 
       <SheetContent
         id={MENU_ID}
-        className="px-3 py-(--nav-gap)"
+        // Radix hides the page's scrollbar, so the row leaves room for it, or it would shift.
+        className="py-(--nav-gap) pr-[calc(--spacing(3)+var(--removed-body-scroll-bar-size,0px))] pl-3"
         aria-describedby={undefined}
         // Any link closes the menu, including the one for the page you're on, and so does a tap beside
         // the panel. The content spans the window, so Radix sees no tap outside it.
@@ -81,7 +82,7 @@ export function MobileMenu({
         }}
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
-        {/* The same row as on the page, in the same place, so only the icon changes. */}
+        {/* Takes the place of the page's row, which SiteNav hides meanwhile, so only the icon changes. */}
         <div className="mb-(--nav-gap) shrink-0">
           <NavRow>
             <div className="nav-bar flex items-center justify-between gap-4">
@@ -92,7 +93,7 @@ export function MobileMenu({
             </div>
           </NavRow>
         </div>
-        <div className="overflow-y-auto overscroll-contain rounded-lg border bg-background px-4 pb-4">
+        <div className="overflow-y-auto overscroll-contain rounded-lg border bg-background px-4 pb-4 duration-150 fill-mode-forwards group-data-[state=closed]/sheet:animate-out group-data-[state=closed]/sheet:fade-out-0 group-data-[state=open]/sheet:animate-in group-data-[state=open]/sheet:fade-in-0">
           <nav aria-label="Main">
             <ul>
               {items.map((item, index) => (
@@ -125,13 +126,13 @@ export function MobileMenu({
             <ul className="flex flex-wrap gap-2 pt-4">
               {CONTACT.map(({ name, icon, href }) => (
                 <li key={name}>
-                  <a
+                  <OutLink
                     href={href}
                     className="flex min-h-(--control-touch) items-center gap-2 rounded-md bg-muted px-3 text-button-sm transition-colors hover:bg-surface-2 focus-visible:-outline-offset-2 motion-reduce:transition-none forced-colors:border"
                   >
                     <Icon name={icon} className="text-muted-foreground" />
                     {name}
-                  </a>
+                  </OutLink>
                 </li>
               ))}
             </ul>

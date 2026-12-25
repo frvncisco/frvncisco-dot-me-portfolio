@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
-import { Spacer } from "@/components/cell-grid";
-import { Footer } from "@/components/footer";
+
+type ContentPageProps = {
+  children: ReactNode;
+  /** `false` hides the side lines. The content stays put. */
+  lines?: boolean;
+};
 
 // Every page but Home.
-export function ContentPage({ children }: { children: ReactNode }) {
+export function ContentPage({ children, lines = true }: ContentPageProps) {
   return (
-    <div className="flex flex-1 flex-col">
-      <main>
-        {children}
-        <Spacer />
-      </main>
-      <Footer />
-    </div>
+    <main data-no-lines={lines ? undefined : ""} className="flex-1">
+      {children}
+    </main>
   );
 }

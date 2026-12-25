@@ -1,13 +1,16 @@
 import type { Project } from "@/components/project-card";
-import type { SkillGroup } from "@/components/skills-list";
+import type { Mark } from "@/components/about/row-card";
 
-// A job or a course. Add `description` (one line on what you did) and `logo` (a square image in
-// public/) once they are real.
-type HistoryEntry = {
+// Every row starts with a square: `logo`, a picture in /public, or the shape until there is one.
+type SkillGroup = Mark & { label: string; items: readonly string[] };
+type Tool = Mark & { name: string; use: string };
+// A job or a course, dated in years. Leave out `start` to show one year.
+type HistoryEntry = Mark & {
   start?: string;
   end?: string;
   description?: string;
-  logo?: string;
+  /** Where the name leads: the site of the company, or the page of the course or certificate. */
+  url?: string;
 };
 type Job = HistoryEntry & { company: string; title: string };
 type Course = HistoryEntry & { school: string; degree: string };
@@ -21,8 +24,9 @@ export const DATA = {
   description:
     "An Atlanta-based software engineer who builds across the stack and sweats the UI details.",
   bio: [
-    "I'm a software engineer in Atlanta. I've spent about 7 years building web applications, and these days that mostly means React and TypeScript.",
-    "The part I'm most drawn to is the shared layer: design systems and components that help other engineers build consistent, accessible UI.",
+    "I started out as a full-stack engineer. Then I kept having opinions about the spacing, the layout and what the buttons said, so I went and studied design too. Now I do both, from Atlanta, and I prototype ideas with Claude until one is worth building.",
+    "Over about 7 years, I’ve helped people send gift cards and pick a college. These days I like building design system components for other engineers. When the parts are accessible and consistent, everyone builds faster and nobody fixes keyboard support twice.",
+    "I care most about the details you’d only notice if they were wrong. Somebody has to worry about those, and I volunteered.",
   ],
   avatarUrl: "/me.jpeg",
   hero: {
@@ -32,17 +36,41 @@ export const DATA = {
     detail: "I take interfaces from first sketch to shipped\u00a0code.",
   },
   // The button at the top right of every page.
-  cta: { label: "Work with me", href: "/about#contact" },
+  cta: { label: "Work with me", href: "/about" },
+  // What Francisco knows. The programs used to do it are in `tools`.
   skills: [
-    { icon: "code", label: "Frontend", items: ["React", "TypeScript", "Next.js", "Tailwind"] },
-    { icon: "grid", label: "Design systems", items: ["Storybook", "Design tokens", "Radix"] },
     {
-      icon: "terminal",
-      label: "Backend and tooling",
-      items: ["Node.js", "Python", "Docker", "Git", "Vitest", "Playwright"],
+      shape: "pinwheel",
+      label: "Frontend",
+      items: ["React", "TypeScript", "JavaScript", "Next.js", "HTML", "CSS", "Tailwind CSS"],
     },
-    { icon: "pencil", label: "Design", items: ["Figma", "Penpot"] },
+    {
+      shape: "tower",
+      label: "Design",
+      items: ["Design systems", "Design tokens", "Web accessibility", "shadcn/ui"],
+    },
+    {
+      shape: "coil",
+      label: "Testing",
+      items: ["React Testing Library", "Jest", "Vitest", "Playwright"],
+    },
+    { shape: "pipe", label: "Backend", items: ["Node.js", "Python", "PostgreSQL"] },
   ] satisfies SkillGroup[] as SkillGroup[],
+  // Logos fill their square like an app icon: the mark on its brand color. The marks come from the
+  // CC0 sets github.com/gilbarbara/logos and github.com/simple-icons/simple-icons.
+  tools: [
+    { logo: "/logos/figma.svg", name: "Figma", use: "Design" },
+    { logo: "/logos/penpot.svg", name: "Penpot", use: "Design" },
+    { logo: "/logos/storybook.svg", name: "Storybook", use: "Component library" },
+    { logo: "/logos/claude-code.svg", name: "Claude Code", use: "AI coding" },
+    { logo: "/logos/vscode.svg", name: "VS Code", use: "Code editor" },
+    { logo: "/logos/ghostty.svg", name: "Ghostty", use: "Terminal" },
+    { logo: "/logos/git.svg", name: "Git", use: "Version control" },
+    { logo: "/logos/github.svg", name: "GitHub", use: "Code hosting and review" },
+    { logo: "/logos/vercel.svg", name: "Vercel", use: "Hosting" },
+    { logo: "/logos/docker.svg", name: "Docker", use: "Containers" },
+    { logo: "/logos/obsidian.svg", name: "Obsidian", use: "Notes" },
+  ] satisfies Tool[] as Tool[],
   // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
     { href: "/work", label: "Work", flag: "work" },
@@ -51,37 +79,92 @@ export const DATA = {
   // The holding page (public/coming-soon.html) repeats these by hand.
   contact: {
     email: "santana.francisco@pm.me",
+    // In `public`. The repo is public too, so keep the phone number out of the PDF.
+    resume: "/resume.pdf",
     social: {
       GitHub: "https://github.com/frvncisco",
       LinkedIn: "https://www.linkedin.com/in/santanafrancisco/",
-      Instagram: "https://www.instagram.com/heyfrancisco.sh/",
     },
   },
 
+  // The empty slot on top of the jobs, while Francisco is looking. Set to null to take it away.
+  nextJob: {
+    shape: "flower",
+    company: "Your company",
+    title: "Frontend Design Engineer",
+    when: "Next",
+    description: "This spot is open, and so is my inbox",
+  } as (Mark & Record<"company" | "title" | "when" | "description", string>) | null,
+
   work: [
     {
+      logo: "/logos/niche.svg",
       company: "Niche",
-      title: "Frontend Software Engineer",
-      start: "May 2021",
-      end: "Oct 2022",
+      url: "https://www.niche.com/",
+      title: "Senior Frontend Software Engineer",
+      end: "2026",
+      description:
+        "Connecting students and schools from first message to enrollment, with upfront college offers and clear next steps",
     },
     {
+      logo: "/logos/niche.svg",
+      company: "Niche",
+      url: "https://www.niche.com/",
+      title: "Frontend Software Engineer",
+      start: "2021",
+      end: "2026",
+      description:
+        "Guiding parents and students from K-12 to college, with the facts to choose schools, majors and places to live",
+    },
+    {
+      logo: "/logos/blackhawk-network.webp",
       company: "Blackhawk Network",
-      title: "Fullstack Software Engineer",
-      start: "Jan 2021",
-      end: "Apr 2021",
+      url: "https://blackhawknetwork.com/",
+      title: "Software Engineer",
+      start: "2019",
+      end: "2021",
+      description:
+        "Making gifting easy and personal for shoppers, with physical and digital gift cards from the brands they love",
     },
   ] satisfies Job[] as Job[],
+  // Newest first, certificates included.
   education: [
-    { school: "Coursera", degree: "Google UX Design" },
-    { school: "University of New Hampshire", degree: "Bachelor's Degree of Computer Science" },
+    {
+      logo: "/logos/coursera.svg",
+      school: "Coursera",
+      url: "https://www.coursera.org/account/accomplishments/specialization/49H0XLC52RYD",
+      degree: "Google AI Essentials",
+      end: "2026",
+    },
+    {
+      logo: "/logos/qtbipoc-design.webp",
+      school: "QTBIPOC Design",
+      url: "https://qtbipoc.design/ux-bootcamp",
+      degree: "UX Bootcamp",
+      end: "2024",
+    },
+    {
+      logo: "/logos/coursera.svg",
+      school: "Coursera",
+      url: "https://www.coursera.org/account/accomplishments/specialization/ELVJ63SLZ6WS",
+      degree: "Google UX Design",
+      end: "2024",
+    },
+    {
+      logo: "/logos/unh.svg",
+      school: "University of New Hampshire",
+      url: "https://www.unh.edu/ceps/computer-science",
+      degree: "BS in Computer Science",
+      end: "2019",
+    },
   ] satisfies Course[] as Course[],
   // Text in [brackets] is still to be written. /work stays behind FEATURE_WORK until it is.
   projects: [
     {
       title: "Direct Admissions at Niche",
       meta: "Product · [Year]",
-      description: "[One line on what you shipped and why it mattered.]",
+      description:
+        "A third-party form integration for Niche's college admissions program, led end to end from pilot to wider rollout.",
       featured: true,
     },
     {
