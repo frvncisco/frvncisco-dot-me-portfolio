@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { scatter } from "./scatter.ts";
+import { scatter, trail } from "./scatter.ts";
 
 const sheets = [
   { name: "desktop", width: 750, height: 376, scale: 1, least: 5 },
@@ -30,3 +30,16 @@ for (const { name, width, height, scale, least } of sheets) {
     }
   });
 }
+
+test("a trail keeps its gaps, and a short move adds nothing", () => {
+  const gaps = [10, 20, 30];
+  const points = trail({ x: 0, y: 0 }, { x: 65, y: 0 }, (n) => gaps[n % 3]);
+  assert.deepEqual(
+    points.map(({ x }) => Math.round(x)),
+    [10, 30, 60],
+  );
+  assert.deepEqual(
+    trail({ x: 0, y: 0 }, { x: 5, y: 5 }, () => 10),
+    [],
+  );
+});

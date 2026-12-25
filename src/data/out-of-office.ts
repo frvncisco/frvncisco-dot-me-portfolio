@@ -132,6 +132,8 @@ export const OUT_OF_OFFICE = {
   stamps: {
     title: "Leave a stamp",
     line: "Press anywhere",
+    /** With a mouse, which can also paint. */
+    mouseLine: "Press or drag anywhere",
     // They come in this order, round and round.
     list: [
       { shape: "flower", colors: { core: "dusk-rose" }, size: 150 },

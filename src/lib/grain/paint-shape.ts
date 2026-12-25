@@ -23,6 +23,16 @@ const POINTS = [
   [0.45, -0.15],
 ] as const;
 
+// Finished stills, so that the same one in another place shows at once instead of being drawn again.
+const stills = new WeakMap<ShapeOptions["ramp"], Map<string, ImageData>>();
+const MOST_STILLS = 32; // for each pair of colors
+
+function stillsFor(ramp: ShapeOptions["ramp"]) {
+  let known = stills.get(ramp);
+  if (!known) stills.set(ramp, (known = new Map()));
+  return known;
+}
+
 /** Draws a cut-out shape on a transparent canvas inside `host`, a square. Returns the cleanup. */
 export function mountShape(host: HTMLElement, { shape, motion, ramp }: ShapeOptions): () => void {
   const canvas = document.createElement("canvas");
@@ -91,6 +101,11 @@ export function mountShape(host: HTMLElement, { shape, motion, ramp }: ShapeOpti
     }
     row = -1;
     context?.putImageData(image, 0, 0);
+    if (motion === "still") {
+      const known = stillsFor(ramp);
+      if (known.size >= MOST_STILLS) known.delete(known.keys().next().value!);
+      known.set(`${shape} ${size}`, image);
+    }
     return true;
   }
 
@@ -106,6 +121,13 @@ export function mountShape(host: HTMLElement, { shape, motion, ramp }: ShapeOpti
     const next = host.clientWidth * density;
     if (!next || next === size) return;
     size = canvas.width = canvas.height = next;
+    const still = motion === "still" && stillsFor(ramp).get(`${shape} ${size}`);
+    if (still) {
+      stale = false;
+      row = -1;
+      context.putImageData(still, 0, 0);
+      return;
+    }
     image = context.createImageData(size, size);
     pixels = new Uint32Array(image.data.buffer);
     grain = getTile(Math.max(1, SPECK * density));

@@ -47,3 +47,21 @@ export function scatter(
     y: (y / sheet.height) * 100,
   }));
 }
+
+type Point = { x: number; y: number };
+
+/**
+ * Points along the way from one place to another, `gapAt(n)` before the nth of them. What is left
+ * of the way is shorter than the next gap, so go on from the last point.
+ */
+export function trail(from: Point, to: Point, gapAt: (n: number) => number): Point[] {
+  const points: Point[] = [];
+  let at = from;
+  for (;;) {
+    const gap = gapAt(points.length);
+    const left = Math.hypot(to.x - at.x, to.y - at.y);
+    if (!(gap > 0) || left < gap) return points;
+    at = { x: at.x + ((to.x - at.x) * gap) / left, y: at.y + ((to.y - at.y) * gap) / left };
+    points.push(at);
+  }
+}

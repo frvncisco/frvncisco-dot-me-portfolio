@@ -63,6 +63,18 @@ export const Stamps: Story = {
     sheet.focus();
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByText(`Stamps on the sheet: ${atStart + 2}`)).toBeInTheDocument();
+    // A drag paints a trail, in the size that is chosen.
+    const large = canvas.getByRole("button", { name: "Large" });
+    await userEvent.click(large);
+    await expect(large).toHaveAttribute("aria-pressed", "true");
+    const { left, top } = sheet.getBoundingClientRect();
+    const at = (x: number) => ({ clientX: left + x, clientY: top + 100 });
+    await userEvent.pointer([
+      { keys: "[MouseLeft>]", target: sheet, coords: at(10) },
+      { target: sheet, coords: at(270) },
+      { keys: "[/MouseLeft]", target: sheet, coords: at(270) },
+    ]);
+    await waitFor(() => expect(count()).toBeGreaterThan(atStart + 3));
     await userEvent.click(reset);
     await expect(canvas.getByText("Your stamps are gone")).toBeInTheDocument();
     await expect(reset).toHaveAttribute("aria-disabled", "true");
