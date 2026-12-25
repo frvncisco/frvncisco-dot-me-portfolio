@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "./button.stories";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Triggers an action, or links somewhere with `asChild`, at three levels of emphasis.
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />
+
+## Variants and sizes
+
+| Variant     | Use                           | Limit                                    |
+| ----------- | ----------------------------- | ---------------------------------------- |
+| `primary`   | The main conversion action    | One per view, besides the one in the nav |
+| `secondary` | The default                   | None                                     |
+| `ghost`     | Tertiary actions and toolbars | None                                     |
+
+| Size   | Height | Use                                  |
+| ------ | ------ | ------------------------------------ |
+| `sm`   | 32px   | Dense UI                             |
+| `md`   | 40px   | Dense UI (default)                   |
+| `lg`   | 48px   | Page-level calls to action           |
+| `icon` | 40px   | An icon alone. Needs an `aria-label` |
+
+On touch screens, `sm`, `md` and `icon` are at least 44px.
+
+<Canvas of={ButtonStories.VariantsAndSizes} />
+
+There is no accent (purple) button. Purple is for state and atmosphere, so a call to action is
+`primary`.
+
+## Labels
+
+- Verb first, sentence case, four words or fewer.
+- Don't type an arrow into the label. Pass `arrow`.
+
+## Links
+
+Navigation is a link, not a button. Wrap an `<a>` or `<Link>` with `asChild`, and use `OutLink` to
+leave the site. A link can't be disabled or loading.
+
+<Canvas of={ButtonStories.LinkWithArrow} />
+
+## States
+
+`loading` shows a spinner, disables the button and sets `aria-busy`. Keep the label.
+
+<Canvas of={ButtonStories.Loading} />
+
+<Canvas of={ButtonStories.Disabled} />
+
+## Icon only
+
+<Canvas of={ButtonStories.IconOnly} />

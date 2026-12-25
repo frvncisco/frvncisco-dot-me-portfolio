@@ -38,7 +38,7 @@ Open <http://localhost:3000>.
 | `pnpm test`                 | Unit tests (Node's built-in runner, pure library code)            |
 | `pnpm lighthouse`           | Build, then audit with Lighthouse as a phone and as a desktop     |
 | `pnpm lighthouse:mobile`    | Audit the existing build as a phone (`lighthouse:desktop` too)    |
-| `pnpm storybook`            | Browse components at <http://localhost:6006>                      |
+| `pnpm storybook`            | Components and their docs at <http://localhost:6006>              |
 | `pnpm build-storybook`      | Static Storybook in `storybook-static/`                           |
 | `pnpm test:stories`         | Run stories as tests (Vitest, in Chromium)                        |
 | `pnpm test:stories:watch`   | Same, re-running on change                                        |

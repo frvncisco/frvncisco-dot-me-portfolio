@@ -48,7 +48,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Components
 
-- One `primary` button per view, besides the one in the nav; `secondary` is the default. Use `asChild` with `<a>` or `<Link>` for navigation.
+- How to use a component is in its docs page (`*.mdx` beside it), and how components combine in `src/docs/patterns/`. Read it before using one, and update it with the component.
 - There is no Contact page: the nav button goes to `/about`.
 - High contrast mode drops backgrounds and shadows, so anything drawn with them needs a `forced-colors:` rule. Keep it when you change one.
 - A color that should follow About's page theme is `tint`.

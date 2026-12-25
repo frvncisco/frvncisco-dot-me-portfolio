@@ -1,0 +1,40 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as PageHeaderStories from "../../components/page-header.stories";
+
+<Meta title="Patterns/Page opening" />
+
+# Page opening
+
+How an inner page starts: one [`PageHeader`](?path=/story/components-page-header--default), first in
+the page, holding the only `h1`. Home opens with `Hero`, and About with `AboutIntro`.
+
+## Which header
+
+| The page              | Header               | Art       | Actions                              | Used on  |
+| --------------------- | -------------------- | --------- | ------------------------------------ | -------- |
+| Has content under it  | Title alone          | None      | None                                 | Writings |
+| Is a dead end         | `texture`            | `horizon` | One `primary`, `lg`, with `arrow`    | 404      |
+| Has nothing on it yet | `texture` and `fill` | `sheen`   | One `secondary`, `lg`, with its icon | Work     |
+
+## Title alone
+
+<Canvas of={PageHeaderStories.Default} />
+
+## Dead end
+
+Say what happened and give one way out.
+
+<Canvas of={PageHeaderStories.WithActions} />
+
+## Nothing yet
+
+"Coming soon", one line and one button. Don't promise content the page may not have. `fill` goes on a
+`ContentPage` with `lines={false}`, so the art can reach up behind the nav.
+
+<Canvas of={PageHeaderStories.Fill} />
+
+## Rules
+
+- The words sit in the art's quiet area, which keeps contrast above 4.5:1.
+- The title never fades in.
+- Nothing lies behind the nav: no strip, fade or dimmed art.

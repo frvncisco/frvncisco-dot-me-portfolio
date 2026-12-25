@@ -148,7 +148,7 @@ There are no end-to-end tests. `pnpm check` runs everything above except Lightho
 | A post         | One MDX file in `content/`                                                                                         |
 | An About tile  | `data/out-of-office.ts`, a component in `about/out-of-office/`, its place in the grid, then check all three widths |
 | A design value | Nightframe first, then copy the token file and run `pnpm tokens`                                                   |
-| A component    | The component and a story beside it                                                                                |
+| A component    | The component, a story beside it, and a `.mdx` docs page if it has usage rules                                     |
 
 ## Not built yet
 

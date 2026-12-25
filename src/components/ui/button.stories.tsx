@@ -6,6 +6,10 @@ import { Button } from "./button";
 const meta = {
   component: Button,
   args: { children: "View projects" },
+  argTypes: {
+    variant: { control: "inline-radio", options: ["primary", "secondary", "ghost"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg", "icon"] },
+  },
 } satisfies Meta<typeof Button>;
 
 export default meta;

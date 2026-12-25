@@ -8,6 +8,7 @@
 | What owns what, rendering, outside services, security, how to add a page or tile     | `ARCHITECTURE.md`                                                                      |
 | Setup, commands, feature flags, launch lock, site URL, editing content, version pins | `README.md`                                                                            |
 | Rules and traps                                                                      | `AGENTS.md` (imported above)                                                           |
+| How to use coded components and patterns                                             | Storybook (`pnpm storybook`): `*.mdx` beside components, `src/docs/`                   |
 | Tokens, component and page specs, brand and voice                                    | [Nightframe](https://claude.ai/artifact/EG68fzVPsfUoRGoX8RUnGf) (private to Francisco) |
 | What was put off, and placeholder content                                            | `BACKLOG.md`                                                                           |
 | TypeScript and style                                                                 | `.claude/rules/code-style.md`                                                          |
