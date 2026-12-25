@@ -91,8 +91,13 @@ export function RowCard({
           isOpen ? "text-foreground" : "text-muted-foreground",
         )}
       >
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="min-w-0 font-sans text-small">
+        {/* On phones an unseen copy of the dates keeps their room beside the first line only, so the
+            role below it gets the full width. */}
+        <div className="relative flex items-baseline justify-between gap-4">
+          <h2
+            data-dates={dates}
+            className="min-w-0 font-sans text-small max-md:flex-1 max-md:before:invisible max-md:before:float-right max-md:before:ml-4 max-md:before:tabular-nums max-md:before:content-[attr(data-dates)]"
+          >
             {href && !isOpen ? (
               // Underlined like the nav's links. The padding makes it easy to tap and moves nothing.
               // Not draggable, because that would get in the way of dragging a list that moves.
@@ -106,9 +111,19 @@ export function RowCard({
             ) : (
               <span className="font-medium text-foreground">{title}</span>
             )}
-            {role && `\u00a0/ ${role}`}
+            {role && (
+              // On phones the role has its own line, without the slash.
+              <>
+                <span className="max-md:hidden">{"\u00a0/ "}</span>
+                <span className="max-md:block">{role}</span>
+              </>
+            )}
           </h2>
-          {dates && <p className="whitespace-nowrap tabular-nums">{dates}</p>}
+          {dates && (
+            <p className="whitespace-nowrap tabular-nums max-md:absolute max-md:top-0 max-md:right-0">
+              {dates}
+            </p>
+          )}
         </div>
         {description && <p>{description}</p>}
       </div>

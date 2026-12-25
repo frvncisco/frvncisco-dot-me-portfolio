@@ -24,9 +24,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Job: Story = {
+  globals: { viewport: { value: "desktop" } },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("heading", { level: 2, name: "[Company]\u00a0/ [Job title]" }),
+      canvas.getByRole("heading", { level: 2, name: /^\[Company\]\s*\/\s*\[Job title\]$/ }),
     ).toBeVisible();
   },
 };
@@ -73,4 +74,12 @@ export const WithLogo: Story = {
   },
 };
 
-export const OnPhone: Story = { globals: { viewport: { value: "mobile1" } } };
+export const OnPhone: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  play: async ({ canvas }) => {
+    // The job title is on its own line, without the slash.
+    await expect(
+      canvas.getByRole("heading", { level: 2, name: "[Company] [Job title]" }),
+    ).toBeVisible();
+  },
+};
