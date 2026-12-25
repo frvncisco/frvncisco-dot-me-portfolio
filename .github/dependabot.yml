@@ -12,7 +12,7 @@ updates:
       next:
         patterns: ["next", "eslint-config-next"]
       storybook:
-        patterns: ["storybook", "@storybook/*"]
+        patterns: ["storybook", "@storybook/*", "eslint-plugin-storybook"]
       vitest:
         patterns: ["vitest", "@vitest/*"]
     ignore:

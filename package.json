@@ -26,7 +26,7 @@
     "tokens": "node scripts/tokens.mjs",
     "tokens:check": "node scripts/tokens.mjs --check",
     "typecheck": "tsc --noEmit",
-    "check:code": "node --run format:check && node --run lint && node --run tokens:check && node --run test && VERCEL_ENV=production FEATURE_LAUNCH=false FEATURE_BLOG=false node --run build && node scripts/check-lock.mjs locked && VERCEL_ENV=production FEATURE_LAUNCH=true FEATURE_BLOG=false node --run build && node scripts/check-lock.mjs launched && FEATURE_BLOG=true node --run build && node --run typecheck && node --run test:stories",
+    "check:code": "node --run format:check && node --run lint && node --run tokens:check && node --run test && VERCEL_ENV=production FEATURE_LAUNCH=false FEATURE_BLOG=false node --run build && node scripts/check-lock.mjs locked && VERCEL_ENV=production FEATURE_LAUNCH=true FEATURE_BLOG=false node --run build && node scripts/check-lock.mjs launched && FEATURE_BLOG=true node --run build && node --run typecheck && node --run test:stories && node --run build-storybook",
     "check": "node --run check:code && pnpm audit"
   },
   "dependencies": {
