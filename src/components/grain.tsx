@@ -58,8 +58,8 @@ export function Grain({
 
 type ShapeProps = ArtColors & {
   name: ShapeName;
-  /** In CSS pixels. */
-  size: number;
+  /** In CSS pixels. Left out, it fills its box, which must be square. */
+  size?: number;
   playOnHover?: boolean;
   className?: string;
 };
@@ -82,7 +82,7 @@ export function Shape({ name, size, core, accent, playOnHover = false, className
     <span
       ref={host}
       aria-hidden="true"
-      className={cn("block shrink-0", className)}
+      className={cn("block shrink-0", size === undefined && "size-full", className)}
       style={{ width: size, height: size }}
     />
   );

@@ -3,12 +3,11 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Shape } from "@/components/grain";
-import { OutLink } from "@/components/out-link";
 import { OUT_OF_OFFICE } from "@/data/out-of-office";
 import { cn } from "@/lib/utils";
 import { Tile, TileCaption } from "./tile";
 
-const { title, line, href, cover, coverAlt, links } = OUT_OF_OFFICE.song;
+const { title, line, cover, coverAlt, links } = OUT_OF_OFFICE.song;
 
 // The record slides out of its sleeve on hover. A press keeps it out and turning, and plays Apple's
 // 30-second preview, streamed from Apple. Without a `previewUrl` it only turns.
@@ -75,18 +74,7 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
           />
         </button>
       </div>
-      <TileCaption
-        title={
-          <OutLink
-            href={href}
-            className="rounded-sm py-2 underline decoration-1 underline-offset-4"
-          >
-            {title}
-          </OutLink>
-        }
-        line={line}
-        links={links}
-      />
+      <TileCaption title={title} line={line} links={links} />
     </Tile>
   );
 }

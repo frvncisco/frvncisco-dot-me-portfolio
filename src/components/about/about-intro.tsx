@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "@/componen
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { RowCard } from "./row-card";
+import { StampTitle } from "./stamp-title";
 
 const { nextJob } = DATA;
 const { email, resume, social } = DATA.contact;
@@ -84,7 +85,7 @@ export function AboutIntro() {
   return (
     <div className="grid gap-8 px-5 pt-8 pb-10 md:gap-12 md:px-8 md:pt-12 md:pb-16 lg:grid-cols-2 lg:gap-16">
       <div className="flex max-w-(--measure-sm) min-w-0 flex-col gap-4 text-body-lg">
-        <h1 className="mb-2 text-display">About Francisco</h1>
+        <StampTitle className="mb-2" />
         {DATA.bio.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

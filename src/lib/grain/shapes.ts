@@ -70,6 +70,52 @@ const pinwheel: Moment = (time) => (x, y) => {
   return 0.08 + 0.9 * fade * fade;
 };
 
+const moon: Moment = (time) => (x, y) => {
+  const dx = x - 0.4;
+  const dy = y + 0.22;
+  const fromShadow = Math.sqrt(dx * dx + dy * dy);
+  if (!cut(Math.max(Math.sqrt(x * x + y * y) - 0.94, 0.72 - fromShadow))) return 0;
+  const sheen = Math.cos(Math.atan2(y, x) - 2.64 - (TURN * (time - 6)) / LOOP);
+  return 0.08 + 0.92 * clamp((fromShadow - 0.72) / 0.676) ** 1.15 * (0.74 + 0.26 * sheen);
+};
+
+const petal: Moment = (time) => {
+  const angle = -Math.PI / 4 + 0.18 * Math.sin((TURN * time) / LOOP);
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  return (x, y) => {
+    const along = (x * cos + y * sin) / 0.98 + 0.04;
+    const across = (y * cos - x * sin) / 0.62;
+    const half = Math.abs(along) < 1 ? Math.sqrt(1 - along) * (1 + along) * 0.92 : -9;
+    if (!cut((Math.abs(across) - half) * 0.5)) return 0;
+    const fade = (along + 1) / 2;
+    return 0.08 + 0.88 * fade * fade * (across < 0 ? 1 : 0.5);
+  };
+};
+
+const seal: Moment = (time) => (x, y) => {
+  const distance = Math.sqrt(x * x + y * y);
+  const edge = 0.93 + 0.045 * Math.cos(18 * (Math.atan2(y, x) + (TURN * time) / (LOOP * 2)));
+  if (!cut(distance - edge)) return 0;
+  if (distance < 0.8) return 0.97;
+  return 0.3 + 0.5 * clamp((edge - distance) / 0.17) * (0.7 + 0.3 * clamp(0.5 - (x + y) * 0.4));
+};
+
+const spiral: Moment = (time) => (x, y) => {
+  const distance = Math.sqrt(x * x + y * y);
+  if (!cut(distance - 0.94)) return 0;
+  const fade = fraction(distance * 3.1 - Math.atan2(y, x) / TURN + (2 * time) / LOOP);
+  return 0.06 + 0.92 * fade * fade;
+};
+
+const globe: Moment = (time) => (x, y) => {
+  if (!cut(Math.sqrt(x * x + y * y) - 0.94)) return 0;
+  const half = Math.sqrt(Math.max(0, 0.94 * 0.94 - y * y));
+  const around = Math.asin(Math.max(-0.999, Math.min(0.999, x / Math.max(half, 0.001))));
+  const fade = 1 - fraction(around / (Math.PI / 5) + (5 * time) / LOOP);
+  return 0.07 + 0.86 * fade ** 1.7 * (0.42 + 0.58 * clamp(0.62 - (x + y) * 0.42));
+};
+
 // A rounded bar: brightest a little off its middle, with a thin light along one edge.
 function metal(across: number, middle: number) {
   const main = (across - middle) / 0.34;
@@ -224,135 +270,13 @@ const deck: Moment = (time) => {
   };
 };
 
-// Which of a grid of nine places has a pip, by number.
-const PIPS: Record<number, readonly number[]> = {
-  1: [4],
-  2: [0, 8],
-  3: [0, 4, 8],
-  4: [0, 2, 6, 8],
-  5: [0, 2, 4, 6, 8],
-  6: [0, 2, 3, 5, 6, 8],
-};
-
-const domino =
-  (upper: number, lower: number): Moment =>
-  (time) => {
-    const glow = 0.06 * Math.cos((TURN * time) / LOOP);
-    return (x, y) => {
-      if (!cut(roundedBox(x, y, 0.47, 0.93, 0.13))) return 0;
-      const isUpper = y < 0;
-      const fromMiddle = isUpper ? y + 0.465 : y - 0.465;
-      for (const place of PIPS[isUpper ? upper : lower]) {
-        const dx = x - ((place % 3) - 1) * 0.265;
-        const dy = fromMiddle - (Math.floor(place / 3) - 1) * 0.265;
-        if (dx * dx + dy * dy < 0.0088) return 0.04 + 0.22 * clamp(dy / 0.19 + 0.3);
-      }
-      if (Math.abs(y) < 0.018) return 0.12;
-      return 0.27 + 0.69 * clamp(0.5 - fromMiddle / 0.93 + x * 0.22 + glow) ** 1.5;
-    };
-  };
-
-// A blue stone found only in the Dominican Republic, with pale veins.
-const larimar: Moment = (time) => {
-  const drift = (TURN * time) / LOOP;
-  return (x, y) => {
-    const angle = Math.atan2(y * 1.2, x);
-    const distance = Math.sqrt(x * x + y * y * 1.44);
-    const edge = 0.88 + 0.045 * Math.cos(2 * angle + 0.6) + 0.025 * Math.cos(3 * angle - 1);
-    if (!cut(distance - edge)) return 0;
-    const u =
-      x * 3.4 +
-      0.9 * Math.sin(y * 4.2 + 1 + 0.25 * Math.sin(drift)) +
-      0.5 * Math.sin(x * 5 + y * 3);
-    const v = y * 3.6 + 0.8 * Math.sin(x * 3.8 + 0.25 * Math.cos(drift));
-    const vein = 1 - clamp(Math.min(Math.abs(Math.sin(u)), Math.abs(Math.sin(v))) / 0.62);
-    const light = 0.36 * clamp(0.5 - (x + y) * 0.45);
-    return clamp(0.2 + light + 0.5 * vein * vein * (distance < edge * 0.97 ? 1 : 0.6));
-  };
-};
-
-// A curved band around a point above it, with three faces and a stem.
-const plantain: Moment = (time) => {
-  const glow = 0.08 * Math.cos((TURN * time) / LOOP);
-  return (x, y) => {
-    const down = y + 0.98;
-    const distance = Math.sqrt(x * x + down * down);
-    const angle = Math.atan2(x, down);
-    const along = angle / 0.9;
-    const half = 0.3 * Math.sqrt(Math.max(0, 1 - along * along)) * (1 - 0.12 * along);
-    const stem = Math.max(
-      Math.abs(distance - 1.12 - (angle - 0.8) * 0.1) - 0.055,
-      Math.abs(angle - 0.92) - 0.13,
-    );
-    const body = Math.abs(along) < 1 ? Math.abs(distance - 1.12) - half : 9;
-    if (!cut(Math.min(body, stem))) return 0;
-    if (body > 0 || angle > 0.86) return 0.1;
-    const across = (distance - 1.12) / half;
-    let fade = (across - 0.42) / 0.58;
-    if (across < -0.3) fade = (across + 1) / 0.7;
-    else if (across < 0.42) fade = (across + 0.3) / 0.72;
-    const light = 0.72 + 0.28 * clamp(0.5 - along * 0.6 + glow);
-    return 0.16 + 0.76 * clamp(fade) ** 1.4 * light;
-  };
-};
-
-const LEAVES = [-2.95, -2.45, -1.95, -1.5, -1.1, -0.65, -0.18]; // their angles
-const LEAF = 0.8;
-
-const palm: Moment = (time) => {
-  const sway = 0.05 * Math.sin((TURN * time) / LOOP);
-  const leaves = LEAVES.map((angle) => [Math.cos(angle + sway), Math.sin(angle + sway)] as const);
-  return (x, y) => {
-    const down = y + 0.2; // from the top of the trunk
-    const trunk = Math.max(
-      Math.abs(x - 0.1 * Math.sin(down * 1.5)) - (0.045 + 0.035 * clamp(down / 1.2)),
-      -down,
-    );
-    let light = 0;
-    let distance = 9;
-    for (const [cos, sin] of leaves) {
-      const along = x * cos + down * sin;
-      const part = along / LEAF;
-      if (part <= 0 || part >= 1) continue;
-      const across =
-        (down * cos - x * sin) * (cos < 0 ? -1 : 1) - 0.42 * along * along * (0.35 + Math.abs(cos));
-      const edge = Math.abs(across) - 0.15 * Math.sin(Math.PI * part ** 0.7);
-      distance = Math.min(distance, edge);
-      if (edge < 0 && !light) light = 0.12 + 0.82 * part ** 1.1 * (across < 0 ? 1 : 0.4);
-    }
-    if (!cut(Math.min(distance, trunk))) return 0;
-    if (light) return light;
-    const ring = fraction(down * 4.2);
-    return 0.1 + 0.5 * ring * ring;
-  };
-};
-
-// The drum of merengue: a skin on top, two hoops and a zigzag of rope.
-const tambora: Moment = (time) => {
-  const glow = 0.06 * Math.cos((TURN * time) / LOOP);
-  return (x, y) => {
-    const skin = (x * x) / 0.6 + (y + 0.52) ** 2 / 0.05 - 1;
-    const base = (x * x) / 0.6 + (y - 0.56) ** 2 / 0.05 - 1;
-    const wall = Math.max(
-      Math.abs(x) - (0.775 + 0.09 * Math.cos(y * 1.5)),
-      Math.abs(y - 0.02) - 0.54,
-    );
-    if (!cut(Math.min(wall, skin * 0.12, base * 0.12))) return 0;
-    if (skin < 0) {
-      const inner = (x * x) / 0.47 + (y + 0.52) ** 2 / 0.034 - 1;
-      return inner < 0 ? 0.55 + 0.42 * clamp(0.6 - x * 0.6 + glow) : 0.06;
-    }
-    const down = y - 0.2 * Math.sqrt(Math.max(0, 1 - (x * x) / 0.62)); // hoops curve with the drum
-    if (Math.abs(down + 0.34) < 0.035 || Math.abs(down - 0.48) < 0.035) return 0.88;
-    if (down <= -0.34 || down >= 0.48) return 0.12;
-    const around = (Math.asin(Math.max(-1, Math.min(1, x / 0.82))) / (Math.PI / 2)) * 3.5;
-    const zigzag = Math.abs(fraction(around) * 2 - 1);
-    const part = (down + 0.34) / 0.82;
-    if (Math.abs(zigzag - part) < 0.085) return 0.06;
-    return zigzag > part
-      ? 0.18 + 0.6 * clamp(part * 0.9) * clamp(0.8 - x * 0.5)
-      : 0.18 + 0.5 * clamp(1 - part) * clamp(0.7 - x * 0.5);
-  };
+// A cinema seat from behind, with its armrests.
+const seat: Moment = () => (x, y) => {
+  const back = roundedBox(x, y - 0.35, 0.72, 1.2, 0.42);
+  const arms = roundedBox(Math.abs(x) - 0.84, y - 0.75, 0.12, 0.6, 0.12);
+  if (!cut(Math.min(back, arms))) return 0;
+  if (arms < 0) return 0.3 + 0.3 * clamp(0.75 - y);
+  return 0.1 + 0.62 * clamp(1 - (y + 0.85) / 1.7) ** 1.6 * (0.75 + 0.25 * Math.cos(x * 2.2));
 };
 
 export const SHAPES = {
@@ -360,6 +284,11 @@ export const SHAPES = {
   wheel,
   flower,
   pinwheel,
+  moon,
+  petal,
+  seal,
+  spiral,
+  globe,
   coil,
   pipe,
   tower,
@@ -367,13 +296,6 @@ export const SHAPES = {
   spire,
   drumtop,
   deck,
-  "domino-5-3": domino(5, 3),
-  "domino-6-2": domino(6, 2),
-  "domino-1-5": domino(1, 5),
-  "domino-4-4": domino(4, 4),
-  larimar,
-  plantain,
-  palm,
-  tambora,
+  seat,
 };
 export type ShapeName = keyof typeof SHAPES;

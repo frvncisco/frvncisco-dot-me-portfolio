@@ -3,15 +3,7 @@ import { createRamp, parseHex, toHex, type Rgb } from "./ramp.ts";
 
 /** The colors art can have. `tint` and `tint-2` follow the page theme. */
 export type ArtColor =
-  | "dusk-lavender"
-  | "dusk-indigo"
-  | "dusk-rose"
-  | "dusk-amber"
-  | "art-green"
-  | "art-leaf"
-  | "art-larimar"
-  | "tint"
-  | "tint-2";
+  "dusk-lavender" | "dusk-indigo" | "dusk-rose" | "dusk-amber" | "tint" | "tint-2";
 
 export type ArtColors = {
   /** The dark end. */

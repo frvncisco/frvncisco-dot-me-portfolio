@@ -32,12 +32,35 @@ export const Photos: Story = {
   },
 };
 
-export const DominicanWords: Story = {
+export const Movies: Story = {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const film = () => canvasElement.querySelector("p.sr-only")?.textContent;
+    await expect(film()).toBe("Amélie");
+    const next = canvas.getByRole("button", { name: "Next film" });
+    for (const name of ["Run Lola Run", "Spirited Away", "Moonrise Kingdom", "Amélie"]) {
+      await userEvent.click(next);
+      await expect(film()).toBe(name);
+    }
+  },
+};
+
+export const Trips: Story = {
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Next Dominican word" }));
-    const word = canvas.getByText("¿Qué lo qué?");
-    await expect(word).toBeVisible();
-    await expect(word).toHaveAttribute("lang", "es");
+    await userEvent.click(canvas.getByRole("button", { name: "Next trip" }));
+    await waitFor(() => expect(canvas.getByText("ATL → [Place 2]")).toBeVisible());
+  },
+};
+
+export const Stamps: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const sheet = canvas.getByRole("button", { name: "Leave a stamp" });
+    await expect(canvas.queryByRole("button", { name: "Wipe clean" })).not.toBeInTheDocument();
+    await userEvent.click(sheet);
+    sheet.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByText("Stamps on the sheet: 7")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Wipe clean" }));
+    await expect(canvas.getByText("Stamps on the sheet: 0")).toBeInTheDocument();
   },
 };
 

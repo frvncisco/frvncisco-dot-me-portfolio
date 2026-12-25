@@ -8,7 +8,7 @@ import { PortraitTile } from "./portrait-tile";
 import { SongTile } from "./song-tile";
 import { ThemeTile } from "./theme-tile";
 import { TripsTile } from "./trips-tile";
-import { WordsTile } from "./words-tile";
+import { StampsTile } from "./stamps-tile";
 
 type OutOfOfficeProps = { previewUrl: string | null };
 
@@ -28,11 +28,11 @@ export function OutOfOfficeGrid({ previewUrl }: OutOfOfficeProps) {
         <PortraitTile />
         <MoviesTile />
         <ThemeTile />
-        <ClockTile />
         <SongTile previewUrl={previewUrl} />
-        <DeckTile />
         <TripsTile />
-        <WordsTile />
+        <ClockTile />
+        <DeckTile />
+        <StampsTile />
       </div>
     </section>
   );

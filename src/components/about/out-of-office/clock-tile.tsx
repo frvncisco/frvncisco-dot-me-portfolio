@@ -23,8 +23,10 @@ export function ClockTile() {
   );
   const [time, half] = now?.split(/\s/) ?? [];
   return (
-    <Tile>
-      <div className="absolute inset-0 origin-bottom-right @max-[23rem]:scale-92 @max-[21rem]:scale-80 @max-[19rem]:translate-x-2">
+    // Two rows when the grid has two columns, or it would leave a gap there: a taller city, with the
+    // words above it.
+    <Tile className="md:max-lg:row-span-2">
+      <div className="absolute inset-0 origin-bottom-right md:max-lg:scale-115! @max-[23rem]:scale-92 @max-[21rem]:scale-80 @max-[19rem]:translate-x-2">
         <Shape
           name="drumtop"
           core="dusk-indigo"
@@ -48,7 +50,7 @@ export function ClockTile() {
         />
       </div>
       {/* The words come first on screen and the time second to a screen reader, as one sentence. */}
-      <h3 className="absolute bottom-4 left-4 flex flex-col-reverse">
+      <h3 className="absolute bottom-4 left-4 flex flex-col-reverse md:max-lg:top-4 md:max-lg:bottom-auto">
         <span className="text-small font-normal text-muted-foreground">{line}</span>{" "}
         <span className="flex min-h-12 items-baseline gap-1">
           <span className="font-heading text-tile-figure tabular-nums @max-[21rem]:text-h2">

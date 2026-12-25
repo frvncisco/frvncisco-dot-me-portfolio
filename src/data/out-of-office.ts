@@ -1,6 +1,6 @@
 import type { Brand } from "@/components/brand-icon";
 import type { Center, PictureName } from "@/lib/grain/art";
-import type { ArtColor, ArtColors } from "@/lib/grain/colors";
+import type { ArtColors } from "@/lib/grain/colors";
 import type { ShapeName } from "@/lib/grain/shapes";
 
 // Everything in the "Out of office" grid on About. Text in [brackets] is a placeholder: fill it in
@@ -16,19 +16,8 @@ export type ProfileLink = { label: string; href: string; icon: Brand };
 
 export type Trip = { place: string; art: ArtColors & { center: Center } };
 
-/** A picture and its word. Each press of the tile shows the next one. */
-export type Word = {
-  word: string;
-  /** Left out when the word is English. */
-  lang?: "es";
-  shape: ShapeName;
-  colors: ArtColors;
-  /** A second piece behind the first. */
-  behind?: { shape: ShapeName; colors: ArtColors };
-};
-
-const drum: ArtColors = { core: "dusk-rose", accent: "dusk-amber" };
-const one = (core: ArtColor): ArtColors => ({ core });
+/** A shape to print, and how large it is in CSS pixels. */
+export type Stamp = { shape: ShapeName; colors: ArtColors; size: number };
 
 export const OUT_OF_OFFICE = {
   title: "Out of office",
@@ -94,7 +83,6 @@ export const OUT_OF_OFFICE = {
     line: "Caroline Polachek, on repeat",
     /** The track on iTunes, for the 30-second preview (lib/song-preview.ts). */
     trackId: "1732295068",
-    href: "https://music.apple.com/us/album/spring-is-coming-with-a-strawberry-in-the-mouth/1732294271?i=1732295068",
     cover: "/song-cover.jpg",
     coverAlt: "Album cover: Caroline Polachek on a train seat, wearing headphones",
     links: [
@@ -138,27 +126,19 @@ export const OUT_OF_OFFICE = {
     ] satisfies Trip[] as Trip[],
   },
 
-  words: [
-    {
-      word: "Dominican",
-      shape: "domino-5-3",
-      colors: one("dusk-rose"),
-      behind: { shape: "domino-6-2", colors: one("dusk-indigo") },
-    },
-    { word: "¿Qué lo qué?", lang: "es", shape: "palm", colors: one("art-leaf") },
-    { word: "Mangú", lang: "es", shape: "plantain", colors: one("art-green") },
-    { word: "Merengue", lang: "es", shape: "tambora", colors: drum },
-    { word: "Larimar", lang: "es", shape: "larimar", colors: one("art-larimar") },
-    {
-      word: "¡Capicúa!",
-      lang: "es",
-      shape: "domino-4-4",
-      colors: one("dusk-indigo"),
-      behind: { shape: "domino-5-3", colors: one("dusk-rose") },
-    },
-    { word: "Dale", lang: "es", shape: "palm", colors: one("art-leaf") },
-    { word: "Maduros", lang: "es", shape: "plantain", colors: one("dusk-amber") },
-    { word: "Bachata", lang: "es", shape: "tambora", colors: drum },
-    { word: "Ámbar", lang: "es", shape: "larimar", colors: one("dusk-amber") },
-  ] satisfies Word[] as Word[],
+  stamps: {
+    title: "Leave a stamp",
+    line: "Press anywhere",
+    // They come in this order, round and round.
+    list: [
+      { shape: "flower", colors: { core: "dusk-rose" }, size: 150 },
+      { shape: "wheel", colors: { core: "dusk-amber" }, size: 190 },
+      { shape: "seal", colors: { core: "dusk-indigo", accent: "dusk-lavender" }, size: 130 },
+      { shape: "moon", colors: { core: "dusk-lavender" }, size: 170 },
+      { shape: "ball", colors: { core: "dusk-rose", accent: "dusk-amber" }, size: 120 },
+      { shape: "ball", colors: { core: "dusk-amber" }, size: 180 },
+      { shape: "globe", colors: { core: "dusk-indigo", accent: "dusk-lavender" }, size: 140 },
+      { shape: "petal", colors: { core: "dusk-rose" }, size: 160 },
+    ] satisfies Stamp[] as Stamp[],
+  },
 };

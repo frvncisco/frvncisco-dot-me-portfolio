@@ -190,18 +190,44 @@
   mask-image: radial-gradient(transparent 30px, black 31px);
 }
 
-/* The next picture of a tile, after a press. */
-@utility animate-pop-in {
-  animation: pop-in var(--duration-slow) var(--ease-spring);
+/* A strip of film: two rows of holes, cut through whatever it holds. --film-frame is the frame in
+   the middle, and a frame is ten holes wide. */
+@property --film-frame {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@utility film-strip {
+  --hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect x='6' y='1' width='13' height='10' rx='3'/%3E%3C/svg%3E");
+  --hole-x: calc(50% - var(--film-frame) * 240px);
+  mask:
+    var(--hole) var(--hole-x) --spacing(1.75) / 24px 12px repeat-x,
+    var(--hole) var(--hole-x) calc(100% - --spacing(1.75)) / 24px 12px repeat-x,
+    linear-gradient(black, black);
+  mask-composite: exclude;
+  transition: --film-frame var(--film-step) var(--ease-standard);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Keeps a tile's caption readable over loose art. */
+@utility caption-veil {
+  background: radial-gradient(300px 190px at 0 100%, var(--muted) 40%, transparent);
+}
+
+/* A stamp coming down on the page. */
+@utility animate-stamp-in {
+  animation: stamp-in 350ms var(--ease-spring);
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
 }
 
-@keyframes pop-in {
+@keyframes stamp-in {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.9);
+    transform: scale(1.5);
   }
 }
 

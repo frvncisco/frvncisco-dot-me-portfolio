@@ -49,6 +49,10 @@
   --text-display--line-height: 1.111;
   --text-display--letter-spacing: -0.041667em;
   --text-display--font-weight: 400;
+  --text-display-2xl: clamp(2.5rem, 12.6vw, 3.25rem);
+  --text-display-2xl--line-height: 1.1;
+  --text-display-2xl--letter-spacing: -0.04688em;
+  --text-display-2xl--font-weight: 400;
   --text-h1: 2rem;
   --text-h1--line-height: 1.188;
   --text-h1--letter-spacing: -0.03125em;
@@ -139,6 +143,7 @@
     --text-display: 4rem;
     --text-display--line-height: 4.5rem;
     --text-display--letter-spacing: -0.04688em;
+    --text-display-2xl: 5rem;
     --text-h1: 3rem;
     --text-h1--line-height: 3.5rem;
     --text-h2: 2.25rem;
@@ -159,6 +164,7 @@
   :root {
     --text-statement: 4rem;
     --text-statement--line-height: 5.25rem;
+    --text-display-2xl: clamp(4rem, 6.2vw, 5rem);
   }
 }
 
