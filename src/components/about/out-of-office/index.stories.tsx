@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, waitFor } from "storybook/test";
+import { OUT_OF_OFFICE } from "@/data/out-of-office";
 import { OutOfOfficeGrid } from ".";
 
 const meta = {
@@ -112,3 +113,36 @@ export const Game: Story = {
 };
 
 export const OnPhone: Story = { globals: { viewport: { value: "mobile1" } } };
+
+// Art is sized in pixels, so that enlarged text has the room it needs.
+export const LargeText: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  play: async ({ canvas, canvasElement }) => {
+    const root = document.documentElement;
+    const record = canvas.getByRole("button", { name: "Spin the record" });
+    const strip = canvasElement.querySelector<HTMLElement>(".film-strip")!;
+    const portrait = canvas.getByRole("img", { name: OUT_OF_OFFICE.portrait.alt });
+    // The frame of the plane window comes just before its button.
+    const frame = canvas.getByRole("button", { name: "Next trip" })
+      .previousElementSibling as HTMLElement;
+    // The strip is as wide as its tile, so only its height counts.
+    const sizes = () => [
+      strip.offsetHeight,
+      ...[record, portrait, frame].flatMap((art) => [art.offsetWidth, art.offsetHeight]),
+    ];
+    const before = sizes();
+    root.style.fontSize = "200%";
+    try {
+      await expect(sizes()).toEqual(before);
+      const photo = canvas.getByRole("button", { name: /^Photo 3 of 5/ });
+      for (const art of [record, photo]) {
+        const title = art.closest("[data-tile]")!.querySelector("h3")!;
+        await expect(art.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+          title.getBoundingClientRect().top,
+        );
+      }
+    } finally {
+      root.style.fontSize = "";
+    }
+  },
+};

@@ -29,7 +29,7 @@ export function PhotosTile() {
       <div
         role="group"
         aria-label="Photos"
-        className="absolute inset-x-0 top-0 bottom-19 isolate @max-[21rem]:bottom-26 @max-[14rem]:bottom-34 @min-[36rem]:bottom-16"
+        className="absolute inset-x-0 top-0 bottom-19 isolate @max-[21rem]:bottom-26 @max-[14rem]:bottom-40 @min-[36rem]:bottom-16"
       >
         {list.map(({ place, src, alt, art }, index) => {
           const offset = placeOf(index);

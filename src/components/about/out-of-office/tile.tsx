@@ -60,7 +60,7 @@ export function TileCaption({
     <div
       inert={isHidden}
       className={cn(
-        "pointer-events-none absolute inset-x-4 bottom-4 z-1 flex items-end justify-between gap-4 **:[a]:pointer-events-auto",
+        "pointer-events-none absolute inset-x-4 bottom-4 z-1 flex items-end justify-between gap-4 @max-[14rem]:flex-col @max-[14rem]:items-start @max-[14rem]:gap-2 **:[a]:pointer-events-auto",
         isCentered && "justify-center text-center",
         isHidden && "opacity-0",
         className,

@@ -33,7 +33,7 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
       {previewUrl && (
         <audio ref={audio} src={previewUrl} preload="none" onEnded={() => setIsOn(false)} />
       )}
-      <div className="absolute inset-x-4 top-4 bottom-26 flex items-center justify-center [--spacing:4px] @max-[21rem]:scale-86 @max-[14rem]:bottom-auto">
+      <div className="absolute inset-x-4 top-4 bottom-26 flex items-center justify-center [--spacing:4px] @max-[21rem]:scale-86 @max-[14rem]:bottom-auto @max-[14rem]:origin-top">
         <button
           type="button"
           aria-pressed={isOn}
