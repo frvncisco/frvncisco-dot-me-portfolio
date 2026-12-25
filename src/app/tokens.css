@@ -53,6 +53,10 @@
   --text-display-2xl--line-height: 1.1;
   --text-display-2xl--letter-spacing: -0.04688em;
   --text-display-2xl--font-weight: 400;
+  --text-display-3xl: clamp(5rem, 26vw, 7rem);
+  --text-display-3xl--line-height: 0.95;
+  --text-display-3xl--letter-spacing: -0.04em;
+  --text-display-3xl--font-weight: 400;
   --text-h1: 2rem;
   --text-h1--line-height: 1.188;
   --text-h1--letter-spacing: -0.03125em;
@@ -145,6 +149,7 @@
     --text-display--line-height: 4.5rem;
     --text-display--letter-spacing: -0.04688em;
     --text-display-2xl: 5rem;
+    --text-display-3xl: clamp(7rem, 13vw, 11.5rem);
     --text-h1: 3rem;
     --text-h1--line-height: 3.5rem;
     --text-h2: 2.25rem;

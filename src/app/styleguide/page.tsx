@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 // Full class names, so Tailwind can see them.
 const TYPE = [
   ["statement", "font-heading text-statement", "I’m Francisco Santana"],
+  ["display-3xl", "font-heading text-display-3xl", "Coming soon"],
+  ["display-2xl", "font-heading text-display-2xl", "About"],
   ["display", "font-heading text-display", "Sweats the UI"],
   ["h1", "font-heading text-h1", "Case study title"],
   ["h2", "font-heading text-h2", "Experience"],
