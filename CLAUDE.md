@@ -6,6 +6,8 @@ Personal portfolio and blog. Started from the magicuidesign/portfolio template; 
 
 Detailed, topic-specific guidance lives in `.claude/rules/`. Read those before changing the matching area.
 
+Who the site is for, what it claims and what is ruled out are in `PRODUCT.md`. Read it before writing copy or designing a page.
+
 ## Design source of truth: Nightframe
 
 The design system is **Nightframe**, made in Claude Design: https://claude.ai/artifact/EG68fzVPsfUoRGoX8RUnGf (private to Francisco). It holds the tokens, the component specs, the page specs and the brand and voice docs. **Nightframe wins** over this code, Penpot and every older handoff. Penpot follows it. If the code and Nightframe disagree, fix the code; if Nightframe is wrong or silent, change Nightframe first.
