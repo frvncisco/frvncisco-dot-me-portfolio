@@ -3,6 +3,7 @@ import { DATA } from "@/data/resume";
 import { siteUrl } from "@/lib/site-url";
 import { themeScript } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
@@ -74,6 +75,8 @@ export default function RootLayout({
           Skip to content
         </a>
         <PageShell>{children}</PageShell>
+        {/* Vercel serves the script, so anywhere else it would 404 in the console. */}
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

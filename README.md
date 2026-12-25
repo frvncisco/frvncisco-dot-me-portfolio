@@ -56,6 +56,10 @@ The scripts set environment variables the POSIX way (`FEATURE_BLOG=true next bui
 
 Reports land in `lighthouse-reports/` (open the `.html` files), which `pnpm lighthouse` empties first; CI attaches them to the run and writes the scores and findings on the run's summary page. They are not uploaded to Lighthouse CI's public storage. It isn't part of `pnpm check`.
 
+## Analytics
+
+Page views are counted by [Vercel Web Analytics](https://vercel.com/docs/analytics), turned on in the Vercel project. The component is in [`src/app/layout.tsx`](./src/app/layout.tsx) and renders only in builds made on Vercel. The [holding page](#launch-lock) is a static file without it, so a locked site records nothing.
+
 ## Feature flags
 
 `/writings` is hidden by default: it returns a 404. Set its variable to `true` to turn it on (see [`.env.example`](./.env.example)):
