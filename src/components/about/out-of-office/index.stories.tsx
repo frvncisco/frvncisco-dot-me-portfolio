@@ -4,6 +4,7 @@ import { OUT_OF_OFFICE } from "@/data/out-of-office";
 import { OutOfOfficeGrid } from ".";
 
 const meta = {
+  title: "Sections/OutOfOffice",
   component: OutOfOfficeGrid,
   parameters: { layout: "fullscreen" },
   args: { previewUrl: null },

@@ -4,6 +4,7 @@ import { Button } from "./button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "./sheet";
 
 const meta = {
+  title: "UI/Sheet",
   component: Sheet,
   render: (args) => (
     <Sheet {...args}>

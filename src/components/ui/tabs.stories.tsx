@@ -3,6 +3,7 @@ import { expect, fireEvent, waitFor } from "storybook/test";
 import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "./tabs";
 
 const meta = {
+  title: "UI/Tabs",
   component: Tabs,
   args: { defaultValue: "One" },
   render: (args) => (

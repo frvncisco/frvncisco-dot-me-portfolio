@@ -18,6 +18,10 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-vitest",
   ],
+  // The sidebar's order.
+  storySorts: [
+    { method: "alphabetical", order: ["Introduction", "UI", "Layout", "Sections", "Patterns"] },
+  ],
   framework: "@storybook/nextjs-vite",
   staticDirs: ["../public"],
   core: { disableTelemetry: true },

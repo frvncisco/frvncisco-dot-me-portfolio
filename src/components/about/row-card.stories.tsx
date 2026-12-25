@@ -3,6 +3,7 @@ import { expect } from "storybook/test";
 import { RowCard } from "./row-card";
 
 const meta = {
+  title: "UI/RowCard",
   component: RowCard,
   args: {
     shape: "wheel",

@@ -48,6 +48,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Components
 
+- A story file sets `title` to `UI/`, `Layout/` or `Sections/`, which groups the sidebar.
 - How to use a component is in its docs page (`*.mdx` beside it), and how components combine in `src/docs/patterns/`. Read it before using one, and update it with the component.
 - There is no Contact page: the nav button goes to `/about`.
 - High contrast mode drops backgrounds and shadows, so anything drawn with them needs a `forced-colors:` rule. Keep it when you change one.

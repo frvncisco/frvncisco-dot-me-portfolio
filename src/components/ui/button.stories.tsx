@@ -4,6 +4,7 @@ import { Icon } from "@/components/icons";
 import { Button } from "./button";
 
 const meta = {
+  title: "UI/Button",
   component: Button,
   args: { children: "View projects" },
   argTypes: {

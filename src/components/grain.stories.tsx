@@ -4,6 +4,7 @@ import { SHAPES, type ShapeName } from "@/lib/grain/shapes";
 import { Grain, Shape } from "./grain";
 
 const meta = {
+  title: "UI/Grain",
   component: Grain,
   args: { picture: "current", core: "tint", accent: "tint-2" },
 } satisfies Meta<typeof Grain>;

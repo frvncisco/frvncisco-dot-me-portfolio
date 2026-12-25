@@ -4,6 +4,7 @@ import { applyTheme } from "@/lib/page-theme";
 import { ThemePicker } from "./theme-picker";
 
 const meta = {
+  title: "UI/ThemePicker",
   component: ThemePicker,
   decorators: [
     (Story) => (

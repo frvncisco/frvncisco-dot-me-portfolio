@@ -6,6 +6,7 @@ import { PageHeader } from "./page-header";
 import { Button } from "./ui/button";
 
 const meta = {
+  title: "Layout/PageHeader",
   component: PageHeader,
   args: { title: "Writings" },
   parameters: { layout: "fullscreen" },
