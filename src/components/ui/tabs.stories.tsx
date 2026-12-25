@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, waitFor } from "storybook/test";
+import { expect, fireEvent, waitFor } from "storybook/test";
 import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "./tabs";
 
 const meta = {
@@ -88,6 +88,28 @@ export const ManyRows: Story = {
     await expect(panel).toHaveFocus();
     const stopped = panel.scrollTop;
     await new Promise((resolve) => setTimeout(resolve, 300));
+    await expect(Math.abs(panel.scrollTop - stopped)).toBeLessThan(1);
+  },
+};
+
+// The tests run with reduced motion, which holds the list still, so this story turns that off.
+export const StopsOnTouch: Story = {
+  render: ManyRows.render,
+  beforeEach: () => {
+    const real = window.matchMedia;
+    window.matchMedia = () => real.call(window, "not all");
+    return () => {
+      window.matchMedia = real;
+    };
+  },
+  play: async ({ canvas }) => {
+    const panel = canvas.getByRole("tabpanel");
+    await waitFor(() => expect(panel.scrollTop).toBeGreaterThan(2));
+    await fireEvent.pointerDown(panel, { pointerType: "touch" });
+    await fireEvent.pointerUp(panel, { pointerType: "touch" });
+    const stopped = panel.scrollTop;
+    // Longer than the wait after a scroll, so that a list that only pauses fails.
+    await new Promise((resolve) => setTimeout(resolve, 1200));
     await expect(Math.abs(panel.scrollTop - stopped)).toBeLessThan(1);
   },
 };
