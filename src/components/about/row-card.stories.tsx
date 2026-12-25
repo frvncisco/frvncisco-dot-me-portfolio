@@ -1,6 +1,12 @@
+/// <reference types="vite/client" />
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 import { RowCard } from "./row-card";
+
+// Only the file names are read. The files are served from public/ (staticDirs).
+const LOGOS = Object.keys(import.meta.glob("../../../public/logos/*")).map((path) =>
+  path.replace("../../../public", ""),
+);
 
 const meta = {
   title: "UI/RowCard",
@@ -11,6 +17,14 @@ const meta = {
     role: "[Job title]",
     dates: "2023–Now",
     description: "[One line on what you built.]",
+    isOpen: false,
+  },
+  argTypes: {
+    logo: {
+      control: "select",
+      options: ["none", ...LOGOS],
+      mapping: { none: undefined },
+    },
   },
   decorators: [
     (Story) => (

@@ -6,6 +6,8 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "./she
 const meta = {
   title: "UI/Sheet",
   component: Sheet,
+  // Its props are Radix's wiring: none changes how the sheet looks.
+  parameters: { controls: { disable: true } },
   render: (args) => (
     <Sheet {...args}>
       <SheetTrigger asChild>

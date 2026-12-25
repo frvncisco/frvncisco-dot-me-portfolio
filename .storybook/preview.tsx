@@ -78,6 +78,8 @@ const preview: Preview = {
   parameters: {
     nextjs: { appDirectory: true },
     docs: { theme },
+    // Wiring rather than something to try out.
+    controls: { exclude: ["asChild", "className"] },
     a11y: {
       test: "error",
       // axe leaves its WCAG 2.2 AA target-size check (24px) off by default.

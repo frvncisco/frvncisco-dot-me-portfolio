@@ -6,6 +6,8 @@ import { ThemePicker } from "./theme-picker";
 const meta = {
   title: "UI/ThemePicker",
   component: ThemePicker,
+  // It takes no props to try: the toolbar's paintbrush sets the theme.
+  parameters: { controls: { disable: true } },
   decorators: [
     (Story) => (
       <div className="@container flex">

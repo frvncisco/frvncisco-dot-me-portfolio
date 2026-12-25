@@ -13,6 +13,7 @@ type Story = StoryObj<typeof meta>;
 export const Neutral: Story = {};
 
 export const Tones: Story = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-wrap gap-3">
       <Badge tone="accent">New</Badge>

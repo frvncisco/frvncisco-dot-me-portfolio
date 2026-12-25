@@ -8,7 +8,9 @@ import { Button } from "./ui/button";
 const meta = {
   title: "Layout/PageHeader",
   component: PageHeader,
-  args: { title: "Writings" },
+  args: { title: "Writings", texture: false, fill: false },
+  // Buttons are elements, which a control can't edit.
+  argTypes: { actions: { control: false } },
   parameters: { layout: "fullscreen" },
 } satisfies Meta<typeof PageHeader>;
 

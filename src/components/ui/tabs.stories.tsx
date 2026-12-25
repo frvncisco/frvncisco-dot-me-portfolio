@@ -6,8 +6,11 @@ const meta = {
   title: "UI/Tabs",
   component: Tabs,
   args: { defaultValue: "One" },
+  argTypes: { defaultValue: { control: "inline-radio", options: ["One", "Two", "Three"] } },
+  parameters: { controls: { include: ["defaultValue"] } },
+  // The key remounts it, so that changing the control opens that tab.
   render: (args) => (
-    <Tabs {...args}>
+    <Tabs key={args.defaultValue} {...args}>
       <TabsList aria-label="Example">
         {["One", "Two", "Three"].map((name) => (
           <TabsTrigger key={name} value={name}>
@@ -56,6 +59,8 @@ export const Keyboard: Story = {
 
 // More than four rows: the fifth peeks out under the fade, and the list drifts and loops.
 export const ManyRows: Story = {
+  // One tab, so there is no other to open.
+  parameters: { controls: { disable: true } },
   render: (args) => (
     <Tabs {...args}>
       <TabsList aria-label="Example">
@@ -96,6 +101,7 @@ export const ManyRows: Story = {
 // The tests run with reduced motion, which holds the list still, so this story turns that off.
 export const StopsOnTouch: Story = {
   render: ManyRows.render,
+  parameters: ManyRows.parameters,
   beforeEach: () => {
     const real = window.matchMedia;
     window.matchMedia = () => real.call(window, "not all");
