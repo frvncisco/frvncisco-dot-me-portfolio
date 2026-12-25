@@ -16,7 +16,7 @@ importers:
     dependencies:
       '@content-collections/mdx':
         specifier: ^0.2.2
-        version: 0.2.2(@content-collections/core@0.15.3(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.2.2(@content-collections/core@0.15.5(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-accordion':
         specifier: ^1.3.1
         version: 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -70,11 +70,11 @@ importers:
         version: 1.4.0
     devDependencies:
       '@content-collections/core':
-        specifier: ^0.15.3
-        version: 0.15.3(typescript@6.0.3)
+        specifier: ^0.15.5
+        version: 0.15.5(typescript@6.0.3)
       '@content-collections/next':
         specifier: ^0.2.11
-        version: 0.2.11(@content-collections/core@0.15.3(typescript@6.0.3))(next@16.4.6(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 0.2.11(@content-collections/core@0.15.5(typescript@6.0.3))(next@16.4.6(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@shikijs/rehype':
         specifier: ^4.6.0
         version: 4.6.0
@@ -144,8 +144,8 @@ importers:
 
 packages:
 
-  '@11ty/gray-matter@3.0.0':
-    resolution: {integrity: sha512-mi6KB36DZCpCfCb9XP3NtDDNXe1N0jKtuFj9mTCZNy5H7vTabODyMgFmmOiGIGJKt+i8mJqEb/REtK+JTEzlpQ==}
+  '@11ty/gray-matter@3.1.1':
+    resolution: {integrity: sha512-hDPZfjU1x6jOf3hJ8f02sP+oRRS64lp6gMgODzJrchYiFwIRQBiu0HoRZ28b5RAnWJBl70SfRIHHu7CYY4/DBA==}
     engines: {node: '>=11'}
 
   '@alloc/quick-lru@5.3.0':
@@ -226,8 +226,8 @@ packages:
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
 
-  '@content-collections/core@0.15.3':
-    resolution: {integrity: sha512-0tdMU9I6U1wQWh8/TcKbcSKWOzICujaWFpogltiZ7trDh8q7RSAEmO4QOs4+wrd2QtMgRmOcFgmT7P8iElH3jw==}
+  '@content-collections/core@0.15.5':
+    resolution: {integrity: sha512-4qFEXxm/qIBw2Pokdxu1m/oSCZ8N788S6KHMXI0y/ZWUQF3SoAZisgB7bXcA2Pxb+x9nhlQ9zaRETd5bVbkTkA==}
     peerDependencies:
       typescript: ^5.0.2 || ^6.0.0 || ^7.0.0
 
@@ -1959,8 +1959,8 @@ packages:
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
 
-  argparse@3.0.4:
-    resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
+  argparse@3.0.5:
+    resolution: {integrity: sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw==}
 
   aria-query@5.3.2:
     resolution: {integrity: sha512-COROpnaoap1E2F000S62r6A60uHZnmlvomhfyT2DlTcrY1OrBKn2UhH7qn5wTC9zMvD0AY7csdPSNwKP+7WiQw==}
@@ -2829,16 +2829,16 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@3.15.2:
-    resolution: {integrity: sha512-6EuL879VkRA+1Cz578mKMiKvjPNEuk6+r1JaFzoSWejZmtf7xWbIyw1e3KkxlkzTIt9Taw6JBhEppG7utc1P+w==}
+  js-yaml@3.15.3:
+    resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
     hasBin: true
 
   js-yaml@4.3.2:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
     hasBin: true
 
-  js-yaml@5.5.0:
-    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   jsesc@3.1.0:
@@ -3648,8 +3648,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  serialize-javascript@7.1.4:
-    resolution: {integrity: sha512-FqlEuoTq/zRmA4Lg6aOqyH3lCHbUtCB0bmHCeFniX2GBdDqMJM3FwdvEhlE5Pim1dlt2FfBdVPmUNNiGhhKqpw==}
+  serialize-javascript@7.1.5:
+    resolution: {integrity: sha512-8YxzXvpSvNitephSjF3hUd6xaNJJx8IPXFldxorGn38OqGkRzzSjtzoa2R5BD54jZrZ7kIb3df+oeOzWXEQ+bw==}
     engines: {node: '>=20.0.0'}
 
   set-function-length@1.2.2:
@@ -3875,6 +3875,7 @@ packages:
 
   tw-animate-css@1.4.0:
     resolution: {integrity: sha512-7bziOlRqH0hJx80h/3mbicLW7o8qLsH5+RaLR2t+OHM3D0JlWGODQKQ4cxbK7WlvmUxpcj6Kgu6EKqjrGFe3QQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -4145,9 +4146,9 @@ packages:
 
 snapshots:
 
-  '@11ty/gray-matter@3.0.0':
+  '@11ty/gray-matter@3.1.1':
     dependencies:
-      js-yaml: 5.5.0
+      js-yaml: 5.6.1
       section-matter: 1.0.0
 
   '@alloc/quick-lru@5.3.0': {}
@@ -4256,9 +4257,9 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
-  '@content-collections/core@0.15.3(typescript@6.0.3)':
+  '@content-collections/core@0.15.5(typescript@6.0.3)':
     dependencies:
-      '@11ty/gray-matter': 3.0.0
+      '@11ty/gray-matter': 3.1.1
       '@standard-schema/spec': 1.1.0
       camelcase: 8.0.0
       chokidar: 5.0.0
@@ -4266,18 +4267,18 @@ snapshots:
       p-limit: 6.2.0
       picomatch: 4.0.7
       pluralize: 8.0.0
-      serialize-javascript: 7.1.4
+      serialize-javascript: 7.1.5
       tinyglobby: 0.2.17
       typescript: 6.0.3
       yaml: 2.9.1
 
-  '@content-collections/integrations@0.5.0(@content-collections/core@0.15.3(typescript@6.0.3))':
+  '@content-collections/integrations@0.5.0(@content-collections/core@0.15.5(typescript@6.0.3))':
     dependencies:
-      '@content-collections/core': 0.15.3(typescript@6.0.3)
+      '@content-collections/core': 0.15.5(typescript@6.0.3)
 
-  '@content-collections/mdx@0.2.2(@content-collections/core@0.15.3(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@content-collections/mdx@0.2.2(@content-collections/core@0.15.5(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@content-collections/core': 0.15.3(typescript@6.0.3)
+      '@content-collections/core': 0.15.5(typescript@6.0.3)
       esbuild: 0.25.12
       mdx-bundler: 10.1.1(esbuild@0.25.12)
       react: 19.3.1
@@ -4286,10 +4287,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@content-collections/next@0.2.11(@content-collections/core@0.15.3(typescript@6.0.3))(next@16.4.6(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@content-collections/next@0.2.11(@content-collections/core@0.15.5(typescript@6.0.3))(next@16.4.6(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@content-collections/core': 0.15.3(typescript@6.0.3)
-      '@content-collections/integrations': 0.5.0(@content-collections/core@0.15.3(typescript@6.0.3))
+      '@content-collections/core': 0.15.5(typescript@6.0.3)
+      '@content-collections/integrations': 0.5.0(@content-collections/core@0.15.5(typescript@6.0.3))
       next: 16.4.6(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   '@emnapi/core@1.11.0':
@@ -5649,7 +5650,7 @@ snapshots:
 
   argparse@2.0.1: {}
 
-  argparse@3.0.4: {}
+  argparse@3.0.5: {}
 
   aria-query@5.3.2: {}
 
@@ -6480,7 +6481,7 @@ snapshots:
 
   gray-matter@4.0.3:
     dependencies:
-      js-yaml: 3.15.2
+      js-yaml: 3.15.3
       kind-of: 6.0.3
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
@@ -6753,7 +6754,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@3.15.2:
+  js-yaml@3.15.3:
     dependencies:
       argparse: 1.0.10
       esprima: 4.0.1
@@ -6762,9 +6763,9 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  js-yaml@5.5.0:
+  js-yaml@5.6.1:
     dependencies:
-      argparse: 3.0.4
+      argparse: 3.0.5
 
   jsesc@3.1.0: {}
 
@@ -7918,7 +7919,7 @@ snapshots:
 
   semver@7.8.6: {}
 
-  serialize-javascript@7.1.4: {}
+  serialize-javascript@7.1.5: {}
 
   set-function-length@1.2.2:
     dependencies:
