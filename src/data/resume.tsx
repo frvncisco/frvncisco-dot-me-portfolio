@@ -24,8 +24,8 @@ export const DATA = {
   description:
     "An Atlanta-based software engineer who builds across the stack and sweats the UI details.",
   bio: [
-    "I started out as a software engineer. Then I kept having opinions about the spacing, so I went and studied design too. Now I do both, from Atlanta, and I still nudge things two pixels to the left.",
-    "Over about 7 years, I’ve helped people send gifts and pick a college. These days I like building design system components for other engineers, because if I get the keyboard support right once, nobody has to fix it on every page.",
+    "I started out as a full-stack engineer. Then I kept having opinions about the spacing, the layout and what the buttons said, so I went and studied design too. Now I do both, from Atlanta, and I prototype ideas with Claude until one is worth building.",
+    "Over about 7 years, I’ve helped people send gift cards and pick a college. These days I like building design system components for other engineers. When the parts are accessible and consistent, everyone builds faster and nobody fixes keyboard support twice.",
     "I care most about the details you’d only notice if they were wrong. Somebody has to worry about those, and I volunteered.",
   ],
   avatarUrl: "/me.jpeg",
