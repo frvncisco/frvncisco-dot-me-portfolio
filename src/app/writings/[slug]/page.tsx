@@ -41,7 +41,7 @@ export async function generateMetadata({
     return undefined;
   }
 
-  let { title, publishedAt: publishedTime, summary: description, image } = post;
+  const { title, publishedAt: publishedTime, summary: description, image } = post;
 
   return {
     title,
