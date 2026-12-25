@@ -3,7 +3,7 @@
 // destination even if its source pattern matches nothing.
 // Usage: node scripts/check-lock.mjs locked|launched (after building in that state).
 import { spawn } from "node:child_process";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:net";
 
 const mode = process.argv[2];
@@ -26,9 +26,9 @@ const server = spawn(
   ["node_modules/next/dist/bin/next", "start", "-p", `${port}`],
   {
     stdio: "ignore",
-    // The launched build has the page flags off, and /writings reads its flag per request, so a
+    // The launched build has the page flag off, and /writings reads its flag per request, so a
     // .env.local must not turn it on here.
-    env: { ...process.env, FEATURE_BLOG: "false", FEATURE_WORK: "false" },
+    env: { ...process.env, FEATURE_BLOG: "false" },
   },
 );
 
@@ -55,6 +55,8 @@ try {
   const robots = (await get("/robots.txt")).body;
   const sitemap = (await get("/sitemap.xml")).body;
 
+  const holdingPage = readFileSync("public/coming-soon.html", "utf8");
+
   if (mode === "locked") {
     // Pages, a gated page, a missing page, the OG image, Next's own files and an RSC request.
     for (const path of [
@@ -69,16 +71,10 @@ try {
       "/_next/static/x.js",
     ]) {
       const { res, body } = await get(path);
-      expect(
-        res.status === 200 && body.includes("Coming soon"),
-        `${path} should serve the holding page`,
-      );
+      expect(res.status === 200 && body === holdingPage, `${path} should serve the holding page`);
     }
     const rsc = await get("/about", { RSC: "1" });
-    expect(
-      rsc.body.includes("Coming soon"),
-      "/about as an RSC request should serve the holding page",
-    );
+    expect(rsc.body === holdingPage, "/about as an RSC request should serve the holding page");
     const about = await get("/about");
     expect(
       (about.res.headers.get("x-robots-tag") ?? "").includes("noindex"),
@@ -100,7 +96,15 @@ try {
       about.res.status === 200 && about.body.includes("<title>About"),
       "/about should be the real page",
     );
-    expect(!(await get("/")).body.includes("Coming soon"), "/ should not be the holding page");
+    expect((await get("/")).body !== holdingPage, "/ should not be the holding page");
+    // A page with its own openGraph must still carry the shared parts of the share card.
+    for (const path of ["/about", "/work"]) {
+      const { res, body } = await get(path);
+      expect(res.status === 200, `${path} should be served`);
+      for (const tag of ["og:image", "og:image:alt", "og:image:width", "og:url", "og:site_name"]) {
+        expect(body.includes(`property="${tag}"`), `${path} should have ${tag}`);
+      }
+    }
     const holding = await get("/coming-soon.html");
     expect(
       [307, 308].includes(holding.res.status) && holding.res.headers.get("location") === "/",
@@ -109,10 +113,10 @@ try {
     expect(!about.res.headers.get("x-robots-tag"), "responses should not carry X-Robots-Tag");
     expect(robots.includes("Allow: /"), "robots.txt should allow crawling");
     expect(sitemap.includes("<loc>"), "sitemap.xml should list pages");
-    expect(!/\/(work|writings)\b/.test(sitemap), "sitemap.xml should not list hidden pages");
+    expect(!/\/writings\b/.test(sitemap), "sitemap.xml should not list hidden pages");
+    expect((await get("/work")).body.includes("Coming soon"), "/work should say Coming soon");
     const post = `/writings/${readdirSync("content")[0].replace(/\.mdx$/, "")}`;
     for (const path of [
-      "/work",
       "/writings",
       "/writings/opengraph-image",
       post,

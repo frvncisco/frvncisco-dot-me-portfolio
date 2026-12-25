@@ -68,6 +68,29 @@ const horizon: Picture = {
   },
 };
 
+// A band of light across a metal surface, with a second, thinner glint near its far edge.
+const metal = (at: number, center: number) => {
+  const band = (at - center) / 0.34;
+  const glint = (at - 0.92) / 0.2;
+  return 0.05 + 0.9 * Math.exp(-band * band) + 0.28 * Math.exp(-glint * glint);
+};
+
+// Diagonal light, like brushed metal.
+const sheen: Picture = {
+  pace: 0.65,
+  still: 6,
+  prepare:
+    ({ width, height }, [cx, cy]) =>
+    (time) =>
+    (x, y) => {
+      const dx = x - width * (cx - 0.5);
+      const dy = y - height * (cy - 0.5);
+      const along = (dy * 0.9 + dx * 0.45) / (height * 0.46) - time / LOOP;
+      const across = (dx * 0.9 - dy * 0.45) / (width * 1.3);
+      return metal(fraction(along) * 2 - 1, -0.25) * (0.62 + 0.38 * Math.cos(TURN * across - 0.9));
+    },
+};
+
 // Light around a point, which falls off softly in every direction. At a size of 1 it reaches half the
 // length of the box.
 const glowOf = (size: number): Picture => ({
@@ -252,6 +275,7 @@ const discs: Picture = {
 export const PICTURES = {
   eclipse,
   horizon,
+  sheen,
   glow: glowOf(1),
   "small-glow": glowOf(0.45),
   current,
@@ -316,9 +340,3 @@ export function quietMask(quiet: Quiet, { width, height }: Box, words: Words): S
   const side = Math.max(width * 0.583, right);
   return (x, y) => 1 - down(y) * (1 - smoothstep(side, side + width * 0.234, x));
 }
-
-/** The same for a nav lying over the top of the picture, by the nav's height. */
-export const navMask =
-  (height: number): Shade =>
-  (_, y) =>
-    0.16 + 0.84 * smoothstep(height * 0.55, height * 2.1, y);

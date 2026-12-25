@@ -7,7 +7,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
   return (
     // A container, so a page header's art can be as wide as the window without its scrollbar.
     <div className="group/shell @container flex min-h-dvh flex-col">
-      <header className="pointer-events-none nav-frost sticky top-0 z-30 px-3 py-(--nav-gap) group-has-data-full/shell:-mb-(--nav-height-now) group-has-data-full/shell:nav-frost-on-scroll group-has-data-full/shell:pb-0 md:px-(--rail-inset-lg)">
+      <header className="pointer-events-none sticky top-0 z-30 px-3 py-(--nav-gap) group-has-data-full/shell:-mb-(--nav-height-now) group-has-data-full/shell:pb-0 md:px-(--rail-inset-lg)">
         <SiteNav />
       </header>
       <div className="flex flex-1 flex-col md:px-(--rail-inset-lg) md:has-data-full:px-0">

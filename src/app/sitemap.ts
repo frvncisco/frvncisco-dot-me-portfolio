@@ -10,12 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Before launch there is nothing to list: every path serves the holding page.
   if (isLocked(process.env, FEATURE_FLAGS.launch)) return [];
 
-  const pages = [
-    "",
-    "/about",
-    ...(FEATURE_FLAGS.work ? ["/work"] : []),
-    ...(FEATURE_FLAGS.blog ? ["/writings"] : []),
-  ].map((path) => ({ url: `${siteUrl}${path}` }));
+  const pages = ["", "/about", "/work", ...(FEATURE_FLAGS.blog ? ["/writings"] : [])].map(
+    (path) => ({ url: `${siteUrl}${path}` }),
+  );
 
   const posts = FEATURE_FLAGS.blog
     ? allPosts.map((post) => ({

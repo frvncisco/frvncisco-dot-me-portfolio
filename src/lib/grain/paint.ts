@@ -2,7 +2,6 @@ import {
   LOOP,
   PICTURES,
   SETTLE,
-  navMask,
   quietMask,
   settle,
   type Center,
@@ -24,8 +23,6 @@ export type GrainOptions = {
   motion: "still" | "once" | "hover";
   /** The size of the forms. At 1 they suit a full-width picture. */
   scale: number;
-  /** Height in CSS pixels of a nav lying over the top of the picture, or 0. */
-  navHeight: number;
   ramp: (shade: number) => Rgb;
 };
 
@@ -190,9 +187,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
   function startPicture() {
     const box = { width: width / density, height: height / density };
     const shade = picturesAt(time);
-    const behindWords = quiet ? quietMask(quiet, box, words) : () => 1;
-    const behindNav = navMask(options.navHeight);
-    mask = options.navHeight ? (x, y) => behindWords(x, y) * behindNav(x, y) : behindWords;
+    mask = quiet ? quietMask(quiet, box, words) : () => 1;
     const unit = density * scale;
     shadeAt = (x, y) => shade(x / unit, y / unit) * mask(x / density, y / density);
     rowAt = [-1, -1, -1];

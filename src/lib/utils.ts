@@ -10,6 +10,7 @@ const twMerge = extendTailwindMerge({
         "statement",
         "display",
         "display-2xl",
+        "display-3xl",
         "h1",
         "h2",
         "h3",

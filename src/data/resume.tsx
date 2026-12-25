@@ -1,4 +1,3 @@
-import type { Project } from "@/components/project-card";
 import type { Mark } from "@/components/about/row-card";
 
 // Every row starts with a square: `logo`, a picture in /public, or the shape until there is one.
@@ -73,9 +72,9 @@ export const DATA = {
   ] satisfies Tool[] as Tool[],
   // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
-    { href: "/work", label: "Work", flag: "work" },
-    { href: "/about", label: "About", flag: null },
-  ] as const,
+    { href: "/work", label: "Work" },
+    { href: "/about", label: "About" },
+  ],
   // The holding page (public/coming-soon.html) repeats these by hand.
   contact: {
     email: "santana.francisco@pm.me",
@@ -158,30 +157,4 @@ export const DATA = {
       end: "2019",
     },
   ] satisfies Course[] as Course[],
-  // Text in [brackets] is still to be written. /work stays behind FEATURE_WORK until it is.
-  projects: [
-    {
-      title: "Direct Admissions at Niche",
-      meta: "Product · [Year]",
-      description:
-        "A third-party form integration for Niche's college admissions program, led end to end from pilot to wider rollout.",
-      featured: true,
-    },
-    {
-      title: "Figment",
-      meta: "Design system · [Year]",
-      description: "A personal design system, built from scratch in Figma.",
-    },
-    {
-      title: "Atlanta events",
-      meta: "Side project · [Year]",
-      description: "An interactive React sheet of the city's annual festivals.",
-    },
-    {
-      title: "Homelab",
-      meta: "Infrastructure · [Year]",
-      description: "A self-hosted Unraid server: services, networking and a local LLM stack.",
-      featured: true,
-    },
-  ] satisfies Project[] as Project[],
 };

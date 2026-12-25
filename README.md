@@ -11,7 +11,7 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | `/`                             | Hero                                        | always on      |
 | `/styleguide`                   | Colors and type scale (not indexed)         | always on      |
 | `/about`                        | About, experience, education, skills, tools | always on      |
-| `/work`                         | Projects                                    | `FEATURE_WORK` |
+| `/work`                         | "Coming soon" for now                       |                |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                     | `FEATURE_BLOG` |
 
 ## Getting started
@@ -44,17 +44,16 @@ Open <http://localhost:3000>.
 
 Before the first `pnpm test:stories`, download the browser with `pnpm exec playwright install chromium`.
 
-The scripts set environment variables the POSIX way (`FEATURE_WORK=true next build`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
+The scripts set environment variables the POSIX way (`FEATURE_BLOG=true next build`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
 
-[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flags off (and probes it too), and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
+[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flag off (and probes it too), and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
 
 ## Feature flags
 
-`/writings` and `/work` are hidden by default: they return a 404. Turn one on by setting its variable to `true` (see [`.env.example`](./.env.example)):
+`/writings` is hidden by default: it returns a 404. Set its variable to `true` to turn it on (see [`.env.example`](./.env.example)):
 
 ```bash
 FEATURE_BLOG=true
-FEATURE_WORK=true
 ```
 
 Flags are read at build time, so on a host like Vercel, change the environment variable and redeploy. Locally, restart the dev server. The flags live in [`src/lib/flags.ts`](./src/lib/flags.ts).
@@ -86,7 +85,7 @@ Colors, type, radius and sizes come from Nightframe, the design system. Change t
 
 ## Editing content
 
-- **Site content** (name, hero copy, summary, skills, work, education, projects, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
+- **Site content** (name, hero copy, summary, skills, work, education, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
 - **Logos and images** go in `public/`.
 - **Blog posts** are MDX files in [`content/`](./content). The file name is the URL slug. Frontmatter: `title`, `publishedAt`, `summary` (required) and `updatedAt`, `author`, `image` (optional; `image` is a site-relative path). Dates are `YYYY-MM-DD`; a malformed date fails the build. Start headings at `##`, because the page renders the title.
 

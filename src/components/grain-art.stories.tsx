@@ -31,6 +31,10 @@ export const Horizon: Story = {
   args: { picture: "horizon", center: [0.68, 0.46], quiet: "band" },
 };
 
+export const Sheen: Story = {
+  args: { picture: "sheen", center: [0.5, 0.5], quiet: "corner" },
+};
+
 export const Current: Story = {
   args: { picture: "current", center: [0.5, 0.5], quiet: "corner", moving: true },
 };

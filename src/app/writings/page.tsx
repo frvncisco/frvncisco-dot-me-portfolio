@@ -3,26 +3,16 @@ import { ContentPage } from "@/components/content-page";
 import BlurFade from "@/components/magicui/blur-fade";
 import { PageHeader } from "@/components/page-header";
 import { FEATURE_FLAGS } from "@/lib/flags";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getSortedPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Writings",
-  description: "Thoughts on software development, life, and more.",
-  openGraph: {
-    title: "Writings",
-    description: "Thoughts on software development, life, and more.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Writings",
-    description: "Thoughts on software development, life, and more.",
-  },
-};
+const description = "Thoughts on software development, life, and more.";
+
+export const metadata = pageMetadata("Writings", description, "/writings");
 
 const PAGE_SIZE = 5;
 const BLUR_FADE_DELAY = 0.04;
