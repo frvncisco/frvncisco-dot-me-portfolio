@@ -11,7 +11,7 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 | `/`                             | Hero                                        | always on      |
 | `/styleguide`                   | Colors and type scale (not indexed)         | always on      |
 | `/about`                        | About, experience, education, skills, tools | always on      |
-| `/work`                         | Projects                                    | `FEATURE_WORK` |
+| `/work`                         | "Coming soon", or the projects              | `FEATURE_WORK` |
 | `/writings`, `/writings/[slug]` | MDX writings (the blog)                     | `FEATURE_BLOG` |
 
 ## Getting started
@@ -50,7 +50,7 @@ The scripts set environment variables the POSIX way (`FEATURE_WORK=true next bui
 
 ## Feature flags
 
-`/writings` and `/work` are hidden by default: they return a 404. Turn one on by setting its variable to `true` (see [`.env.example`](./.env.example)):
+`/writings` is hidden by default: it returns a 404. `/work` shows a "Coming soon" page until its projects are turned on. Set a variable to `true` to turn one on (see [`.env.example`](./.env.example)):
 
 ```bash
 FEATURE_BLOG=true

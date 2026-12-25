@@ -73,7 +73,7 @@ export const DATA = {
   ] satisfies Tool[] as Tool[],
   // The logo is the Home link. Each page needs its picture for the mobile menu: public/nav/<page>.webp.
   navbar: [
-    { href: "/work", label: "Work", flag: "work" },
+    { href: "/work", label: "Work", flag: null },
     { href: "/about", label: "About", flag: null },
   ] as const,
   // The holding page (public/coming-soon.html) repeats these by hand.
@@ -158,7 +158,7 @@ export const DATA = {
       end: "2019",
     },
   ] satisfies Course[] as Course[],
-  // Text in [brackets] is still to be written. /work stays behind FEATURE_WORK until it is.
+  // Text in [brackets] is still to be written. The project grid stays behind FEATURE_WORK until it is.
   projects: [
     {
       title: "Direct Admissions at Niche",
