@@ -54,7 +54,7 @@ The scripts set environment variables the POSIX way (`FEATURE_BLOG=true next bui
 
 `pnpm lighthouse` builds the site and runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) on `/`, `/about` and `/work`, three times each as a phone and as a desktop. It needs Chrome installed (or `CHROME_PATH` set to a Chromium). Accessibility below 100, or best practices or SEO below 90, fails the run; performance below 90 only warns. Settings are in [`lighthouserc.cjs`](./lighthouserc.cjs).
 
-Reports land in `lighthouse-reports/` (open the `.html` files); CI attaches them to the run. They are not uploaded to Lighthouse CI's public storage. It isn't part of `pnpm check`.
+Reports land in `lighthouse-reports/` (open the `.html` files), which `pnpm lighthouse` empties first; CI attaches them to the run. They are not uploaded to Lighthouse CI's public storage. It isn't part of `pnpm check`.
 
 ## Feature flags
 

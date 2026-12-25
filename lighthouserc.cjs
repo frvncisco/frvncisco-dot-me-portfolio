@@ -2,7 +2,8 @@
 // Build it without VERCEL_ENV, or the launch lock serves the holding page on every path.
 // LIGHTHOUSE_PRESET=desktop switches from Lighthouse's default, an emulated phone.
 const form = process.env.LIGHTHOUSE_PRESET === "desktop" ? "desktop" : "mobile";
-const port = 3100;
+// Different on each run: if the port is taken, Lighthouse CI scores whatever answers there.
+const port = 20000 + (process.pid % 20000);
 
 module.exports = {
   ci: {
