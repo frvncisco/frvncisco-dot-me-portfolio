@@ -60,6 +60,8 @@ export const Fill: Story = {
   play: async ({ canvas }) => {
     const title = canvas.getByRole("heading", { level: 1, name: "Coming soon" });
     await expect(title).toBeVisible();
+    // It shows at once; only what is under it fades in.
+    await expect(title.closest(".blur-fade")).toBeNull();
     // The art reaches above the header, where the site's nav is.
     const header = title.closest(".isolate")!;
     await expect(header.firstElementChild!.getBoundingClientRect().top).toBeLessThan(

@@ -58,25 +58,28 @@ export function PageHeader({
           )}
         />
       )}
-      <div data-quiet className="w-fit max-w-full">
-        <BlurFade delay={0.04} className="flex flex-col items-start gap-3 md:gap-4">
-          <h1
-            className={cn("max-w-full wrap-break-word", fill ? "text-display-3xl" : "text-display")}
-          >
-            {title}
-          </h1>
-          {subtitle && (
-            <p
-              className={cn(
-                "max-w-(--measure-sm) text-body-lg text-muted-foreground md:max-w-(--measure)",
-                texture && "text-foreground",
-              )}
-            >
-              {subtitle}
-            </p>
-          )}
-          {actions && <Actions className="mt-4">{actions}</Actions>}
-        </BlurFade>
+      <div data-quiet className="flex w-fit max-w-full flex-col items-start gap-3 md:gap-4">
+        {/* No entrance fade: a heading that starts invisible doesn't count as the largest paint. */}
+        <h1
+          className={cn("max-w-full wrap-break-word", fill ? "text-display-3xl" : "text-display")}
+        >
+          {title}
+        </h1>
+        {(subtitle || actions) && (
+          <BlurFade delay={0.04} className="flex flex-col items-start gap-3 md:gap-4">
+            {subtitle && (
+              <p
+                className={cn(
+                  "max-w-(--measure-sm) text-body-lg text-muted-foreground md:max-w-(--measure)",
+                  texture && "text-foreground",
+                )}
+              >
+                {subtitle}
+              </p>
+            )}
+            {actions && <Actions className="mt-4">{actions}</Actions>}
+          </BlurFade>
+        )}
       </div>
     </div>
   );
