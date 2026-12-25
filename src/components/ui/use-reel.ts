@@ -10,7 +10,7 @@ const HOLD = 800; // How long the list waits after someone scrolls it, in ms.
 
 // Moves a list that is taller than its panel: it drifts upward without end, stops under the pointer,
 // where it can be scrolled or dragged, and waits while someone scrolls it or focuses it with the
-// keyboard.
+// keyboard. A finger can't rest on it like a pointer, so a touch stops it until the tab changes.
 // The loop needs a second copy of the list right after the first, shown when `loops` is true. With
 // reduced motion there is no drift and no copy, only a list to scroll.
 //
@@ -32,7 +32,7 @@ export function useReel() {
     let onScreen = false;
     let hovered = false;
     let focused = false;
-    let touching = false;
+    let touched = false;
     let heldUntil = 0;
     let press: { y: number; top: number } | null = null;
     let dragging = false;
@@ -65,10 +65,10 @@ export function useReel() {
 
     const step = (now: number) => {
       frame = 0;
-      if (!moves || !onScreen || hovered || focused || dragging) return;
+      if (!moves || !onScreen || hovered || focused || touched || dragging) return;
       const seconds = last ? Math.min(now - last, 100) / 1000 : 0;
       last = now;
-      if (!touching && now >= heldUntil) moveTo(top + seconds * SPEED);
+      if (now >= heldUntil) moveTo(top + seconds * SPEED);
       frame = requestAnimationFrame(step);
     };
     const start = () => {
@@ -114,7 +114,7 @@ export function useReel() {
       start();
     };
     const onDown = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") touching = true;
+      if (event.pointerType !== "mouse") touched = true;
       else if (moves && event.button === 0) {
         press = { y: event.clientY, top: panel.scrollTop };
       }
@@ -133,7 +133,6 @@ export function useReel() {
       } else if (dragging) moveTo(press.top + moved);
     };
     const onUp = () => {
-      touching = false;
       press = null;
       if (!dragging) return;
       dragging = false;
@@ -143,6 +142,7 @@ export function useReel() {
 
     // Each tab starts from its first row.
     const tab = new MutationObserver(() => {
+      touched = false;
       top = 0;
       panel.scrollTop = 0;
       measure();

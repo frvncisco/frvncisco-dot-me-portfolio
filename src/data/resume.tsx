@@ -19,7 +19,6 @@ type Course = HistoryEntry & { school: string; degree: string };
 export const DATA = {
   name: "Francisco Santana",
   url: "https://heyfrancisco.sh",
-  location: "Atlanta, GA",
   description:
     "An Atlanta-based software engineer who builds across the stack and sweats the UI details.",
   bio: [

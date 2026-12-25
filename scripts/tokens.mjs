@@ -186,7 +186,7 @@ export const durations = ${JSON.stringify(Object.fromEntries(durations))} as con
 `;
 }
 
-// Vendored code, and the prototypes, which production never serves.
+// Vendored code, and the files this script writes.
 const EXEMPT = ["src/components/magicui/", CSS, COLORS_TS];
 function rawValues() {
   const found = [];

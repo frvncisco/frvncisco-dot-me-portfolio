@@ -16,8 +16,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const Reading: Story = { args: { title: "About", reading: true, texture: true } };
-
 export const WithSubtitle: Story = {
   args: {
     title: "Work",
