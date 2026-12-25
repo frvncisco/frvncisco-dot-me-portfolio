@@ -128,15 +128,15 @@ A new host must also be added to the Content Security Policy in `next.config.mjs
 
 ## Verification
 
-| Check                    | Covers                                           | In CI                      |
-| ------------------------ | ------------------------------------------------ | -------------------------- |
-| Format, lint, types      | All code                                         | `check`                    |
-| `tokens:check`           | Stale or hand-typed design values                | `check`                    |
-| `pnpm test`              | Pure logic in `lib/` and `scripts/`              | `check`                    |
-| Three builds, lock probe | Locked, launched, and all flags on               | `check`                    |
-| Story tests              | Components in Chromium, with accessibility rules | `check`                    |
-| `pnpm audit`             | Dependency advisories                            | `audit`                    |
-| Lighthouse               | `/`, `/about`, `/work`, phone and desktop        | `lighthouse`, not required |
+| Check                    | Covers                                           | In CI        |
+| ------------------------ | ------------------------------------------------ | ------------ |
+| Format, lint, types      | All code                                         | `check`      |
+| `tokens:check`           | Stale or hand-typed design values                | `check`      |
+| `pnpm test`              | Pure logic in `lib/` and `scripts/`              | `check`      |
+| Three builds, lock probe | Locked, launched, and all flags on               | `check`      |
+| Story tests              | Components in Chromium, with accessibility rules | `check`      |
+| `pnpm audit`             | Dependency advisories                            | `audit`      |
+| Lighthouse               | `/`, `/about`, `/work`, phone and desktop        | `lighthouse` |
 
 There are no end-to-end tests. `pnpm check` runs everything above except Lighthouse.
 
