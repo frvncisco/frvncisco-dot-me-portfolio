@@ -13,8 +13,6 @@ const ART = {
 type PageHeaderProps = {
   title: string;
   subtitle?: string;
-  /** Lines the title up with a page of `Section`s instead of the column's edge. */
-  reading?: boolean;
   /** Puts grain art behind the header, as wide as the window. */
   texture?: boolean;
   art?: keyof typeof ART;
@@ -29,7 +27,6 @@ type PageHeaderProps = {
 export function PageHeader({
   title,
   subtitle,
-  reading,
   texture,
   art = "horizon",
   fill,
@@ -42,7 +39,6 @@ export function PageHeader({
         texture && !fill && "pt-(--header-art-mobile) md:pt-(--header-art)",
         fill &&
           "flex min-h-[max(480px,calc(100svh-var(--nav-height-now)-var(--nav-gap)))] flex-col justify-end",
-        reading && "md:px-[max(--spacing(8),calc((100%-var(--measure))/2))]",
       )}
     >
       {texture && (
