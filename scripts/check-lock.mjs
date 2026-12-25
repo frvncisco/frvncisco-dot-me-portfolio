@@ -26,9 +26,9 @@ const server = spawn(
   ["node_modules/next/dist/bin/next", "start", "-p", `${port}`],
   {
     stdio: "ignore",
-    // The launched build has the page flags off, and /writings reads its flag per request, so a
+    // The launched build has the page flag off, and /writings reads its flag per request, so a
     // .env.local must not turn it on here.
-    env: { ...process.env, FEATURE_BLOG: "false", FEATURE_WORK: "false" },
+    env: { ...process.env, FEATURE_BLOG: "false" },
   },
 );
 
@@ -114,11 +114,7 @@ try {
     expect(robots.includes("Allow: /"), "robots.txt should allow crawling");
     expect(sitemap.includes("<loc>"), "sitemap.xml should list pages");
     expect(!/\/writings\b/.test(sitemap), "sitemap.xml should not list hidden pages");
-    const work = (await get("/work")).body;
-    expect(
-      work.includes("Coming soon") && !work.includes("Homelab"),
-      "/work should say Coming soon and keep the projects hidden",
-    );
+    expect((await get("/work")).body.includes("Coming soon"), "/work should say Coming soon");
     const post = `/writings/${readdirSync("content")[0].replace(/\.mdx$/, "")}`;
     for (const path of [
       "/writings",

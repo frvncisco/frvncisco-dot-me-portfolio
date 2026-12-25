@@ -158,7 +158,7 @@ export const DATA = {
       end: "2019",
     },
   ] satisfies Course[] as Course[],
-  // Text in [brackets] is still to be written. The project grid stays behind FEATURE_WORK until it is.
+  // Not on the site yet: /work says "Coming soon". Text in [brackets] is still to be written.
   projects: [
     {
       title: "Direct Admissions at Niche",

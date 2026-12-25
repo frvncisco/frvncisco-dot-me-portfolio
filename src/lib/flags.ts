@@ -10,7 +10,6 @@
  */
 export const FEATURE_FLAGS = {
   blog: process.env.FEATURE_BLOG === "true",
-  work: process.env.FEATURE_WORK === "true",
   // Not a page but the whole site: Vercel Production serves only a holding page until this is
   // "true" (see isLocked in site-env.ts). Every other environment ignores it.
   launch: process.env.FEATURE_LAUNCH === "true",
