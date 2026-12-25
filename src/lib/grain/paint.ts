@@ -46,6 +46,22 @@ const TOO_SLOW_MS = 64; // under about eight pictures a second looks broken
 const GRAIN = 0.35;
 const SPECK = 0.75; // CSS pixels
 
+// The grain in palette steps, one for each density. Every picture shares it, because converting the
+// tile for each one blocked a slow phone for hundreds of milliseconds.
+const grains = new Map<number, Int8Array<ArrayBuffer>>();
+
+function grainFor(density: number) {
+  let steps = grains.get(density);
+  if (!steps) {
+    // Specks are larger on a coarse screen, so they get a little less.
+    const strength = 255 * (density > 1 ? GRAIN : GRAIN * 0.75);
+    const tile = getTile(Math.max(1, SPECK * density));
+    steps = Int8Array.from(tile, (v) => Math.round(v * strength));
+    grains.set(density, steps);
+  }
+  return steps;
+}
+
 /**
  * Draws a picture on a canvas inside `host` and keeps it running while it's on screen. Returns the
  * cleanup.
@@ -275,11 +291,7 @@ export function mountGrain(host: HTMLElement, options: GrainOptions): () => void
       smoothed = new Float32Array(width + 2);
       above = new Int16Array(width + 2);
       below = new Int16Array(width + 2);
-      // Specks are larger on a coarse screen, so they get a little less.
-      const strength = 255 * (density > 1 ? GRAIN : GRAIN * 0.75);
-      grain = Int8Array.from(getTile(Math.max(1, SPECK * density)), (v) =>
-        Math.round(v * strength),
-      );
+      grain = grainFor(density);
     }
     redraw();
   }
