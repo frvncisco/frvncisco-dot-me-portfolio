@@ -33,6 +33,8 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       # The verification gate without the audit (see "check:code" in package.json).
       - run: pnpm run check:code
+      # A broken docs page only shows up here: the story tests don't load .mdx files.
+      - run: pnpm run build-storybook
 
   # Its own job, so an advisory published overnight shows up as one red check, not as a failed build.
   audit:
