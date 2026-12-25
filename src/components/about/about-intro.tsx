@@ -78,61 +78,59 @@ const TABS = [
   },
 ];
 
-// Opens the About page: the title on its own row, then who Francisco is on the left and the résumé in
-// tabs on the right, level at the top. Stacked below lg. There is no Contact page: the nav's button leads here.
+// Opens the About page, title included: who Francisco is on the left, the résumé in tabs on the
+// right. Stacked below lg. There is no Contact page: the nav's button leads here.
 export function AboutIntro() {
   return (
-    <div className="px-5 pt-8 pb-10 md:px-8 md:pt-12 md:pb-16">
-      <h1 className="mb-6 text-display-2xl md:mb-8">About Francisco</h1>
-      <div className="grid gap-8 md:gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="flex max-w-(--measure-sm) min-w-0 flex-col gap-4 text-body-lg">
-          {DATA.bio.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          {/* On the narrowest phones the labelled links share a first row, so no icon is left alone. */}
-          <ul id="contact" className="mt-2 flex flex-wrap gap-2">
-            {LINKS.map(({ label, icon, href, showLabel }) => (
-              <li
-                key={label}
-                className={showLabel ? "max-[359px]:basis-[calc(50%-var(--spacing))]" : undefined}
+    <div className="grid gap-8 px-5 pt-8 pb-10 md:gap-12 md:px-8 md:pt-12 md:pb-16 lg:grid-cols-2 lg:gap-16">
+      <div className="flex max-w-(--measure-sm) min-w-0 flex-col gap-4 text-body-lg">
+        <h1 className="mb-2 text-display-2xl">About Francisco</h1>
+        {DATA.bio.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        {/* On the narrowest phones the labelled links share a first row, so no icon is left alone. */}
+        <ul id="contact" className="mt-2 flex flex-wrap gap-2">
+          {LINKS.map(({ label, icon, href, showLabel }) => (
+            <li
+              key={label}
+              className={showLabel ? "max-[359px]:basis-[calc(50%-var(--spacing))]" : undefined}
+            >
+              <OutLink
+                href={href}
+                aria-label={showLabel ? undefined : label}
+                title={showLabel ? undefined : label}
+                className={cn(
+                  "flex min-h-(--control-touch) min-w-(--control-touch) items-center justify-center gap-2 rounded-md bg-muted px-3 text-button-sm transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border",
+                  icon === "email" &&
+                    "bg-primary text-primary-foreground hover:bg-primary-hover forced-colors:border-2",
+                )}
               >
-                <OutLink
-                  href={href}
-                  aria-label={showLabel ? undefined : label}
-                  title={showLabel ? undefined : label}
-                  className={cn(
-                    "flex min-h-(--control-touch) min-w-(--control-touch) items-center justify-center gap-2 rounded-md bg-muted px-3 text-button-sm transition-colors hover:bg-surface-2 motion-reduce:transition-none forced-colors:border",
-                    icon === "email" &&
-                      "bg-primary text-primary-foreground hover:bg-primary-hover forced-colors:border-2",
-                  )}
-                >
-                  <Icon name={icon} />
-                  {showLabel && label}
-                </OutLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <Tabs defaultValue={TABS[0].name}>
-          <TabsList aria-label="Background">
-            {TABS.map(({ name }) => (
-              <TabsTrigger key={name} value={name}>
-                {name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <TabsPanels>
-            {TABS.map(({ name, rows }) => (
-              <TabsContent key={name} value={name}>
-                {rows.map((row, index) => (
-                  // The lists never change, and one company can come twice.
-                  <RowCard key={index} {...row} />
-                ))}
-              </TabsContent>
-            ))}
-          </TabsPanels>
-        </Tabs>
+                <Icon name={icon} />
+                {showLabel && label}
+              </OutLink>
+            </li>
+          ))}
+        </ul>
       </div>
+      <Tabs defaultValue={TABS[0].name} className="lg:pt-3">
+        <TabsList aria-label="Background">
+          {TABS.map(({ name }) => (
+            <TabsTrigger key={name} value={name}>
+              {name}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsPanels>
+          {TABS.map(({ name, rows }) => (
+            <TabsContent key={name} value={name}>
+              {rows.map((row, index) => (
+                // The lists never change, and one company can come twice.
+                <RowCard key={index} {...row} />
+              ))}
+            </TabsContent>
+          ))}
+        </TabsPanels>
+      </Tabs>
     </div>
   );
 }
