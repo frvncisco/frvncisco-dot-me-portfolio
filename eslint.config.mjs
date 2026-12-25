@@ -123,6 +123,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     ".content-collections/**",
     "storybook-static/**",
+    "coverage/**",
     // Claude Code checks out worktrees inside the repo; they are copies, not project source.
     ".claude/worktrees/**",
   ]),
