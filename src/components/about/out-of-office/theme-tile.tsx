@@ -11,11 +11,13 @@ export function ThemeTile() {
         core="tint"
         accent="tint-2"
         playOnHover
-        className="absolute inset-0"
+        quiet="spot"
+        className="absolute inset-0 contrast-more:opacity-40 forced-colors:hidden"
       />
-      {/* The words share the dark box of the buttons, which keeps them readable over the art. */}
-      <div className="absolute bottom-4 left-4 rounded-md bg-bg-deep">
-        <h3 className="px-4 pt-3 font-heading text-tile-title">{OUT_OF_OFFICE.theme.title}</h3>
+      <div className="absolute bottom-4 left-4">
+        <h3 data-quiet className="mb-2 w-fit font-heading text-tile-title">
+          {OUT_OF_OFFICE.theme.title}
+        </h3>
         <ThemePicker />
       </div>
     </Tile>

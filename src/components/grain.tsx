@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Center, PictureName } from "@/lib/grain/art";
+import type { Center, PictureName, Quiet } from "@/lib/grain/art";
 import { rampFor, type ArtColors } from "@/lib/grain/colors";
 import { mountGrain } from "@/lib/grain/paint";
 import { mountShape } from "@/lib/grain/paint-shape";
@@ -16,10 +16,13 @@ type GrainProps = ArtColors & {
   scale?: number;
   /** Plays while the pointer or focus is on the link, button or tile around it. */
   playOnHover?: boolean;
+  /** Dims the picture behind the words, which are in an element beside it marked `data-quiet`. */
+  quiet?: Quiet;
   className?: string;
 };
 
-// One of Nightframe's patterns or noises, filling its box. For art behind words, use <GrainArt>.
+// One of Nightframe's patterns or noises, filling its box. For art behind a page's words, use
+// <GrainArt>.
 // The box must keep its size: the picture is drawn again whenever it changes, which flickers.
 export function Grain({
   picture,
@@ -28,6 +31,7 @@ export function Grain({
   center = [0.5, 0.5],
   scale = 0.5,
   playOnHover = false,
+  quiet,
   className,
 }: GrainProps) {
   const host = useRef<HTMLSpanElement>(null);
@@ -39,12 +43,13 @@ export function Grain({
     return mountGrain(host.current, {
       picture,
       center: [x, y],
+      quiet,
       motion: playOnHover ? "hover" : "still",
       scale,
       navHeight: 0,
       ramp: ramp.at,
     });
-  }, [picture, x, y, playOnHover, scale, ramp]);
+  }, [picture, x, y, playOnHover, quiet, scale, ramp]);
 
   return (
     <span

@@ -284,9 +284,10 @@ export function pickNext<T extends { picture: PictureName }>(
 
 /**
  * Where the words sit. `corner` dims the lower left, for a tall picture. `band` is for a short one:
- * its light fades sideways, and on phones, where the words sit under the light, downward.
+ * its light fades sideways, and on phones, where the words sit under the light, downward. `spot`
+ * dims only around a few words at the lower left of a small picture, and everything below them.
  */
-export type Quiet = "corner" | "band";
+export type Quiet = "corner" | "band" | "spot";
 /** The words' box, measured from the picture's top left corner. */
 export type Words = { right: number; top: number };
 
@@ -294,6 +295,12 @@ const PHONE = 768;
 
 /** How much of the picture shows at each point: 1 is all of it, 0.14 is behind the words. */
 export function quietMask(quiet: Quiet, { width, height }: Box, words: Words): Shade {
+  if (quiet === "spot") {
+    return (x, y) => {
+      const away = Math.hypot(Math.max(0, x - words.right - 12), Math.max(0, words.top - 12 - y));
+      return 0.14 + 0.86 * smoothstep(0, 72, away);
+    };
+  }
   const phone = width < PHONE;
   const right = words.right + 16;
   const top = Math.max(0, words.top - 16);
