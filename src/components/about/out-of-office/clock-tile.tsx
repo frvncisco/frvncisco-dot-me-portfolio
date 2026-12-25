@@ -50,7 +50,7 @@ export function ClockTile() {
         />
       </div>
       {/* The words come first on screen and the time second to a screen reader, as one sentence. */}
-      <h3 className="absolute bottom-4 left-4 flex flex-col-reverse md:max-lg:top-4 md:max-lg:bottom-auto">
+      <h3 className="absolute bottom-4 left-4 flex flex-col-reverse md:max-lg:top-4 md:max-lg:bottom-auto @max-[14rem]:top-4 @max-[14rem]:bottom-auto">
         <span className="text-small font-normal text-muted-foreground">{line}</span>{" "}
         <span className="flex min-h-12 items-baseline gap-1">
           <span className="font-heading text-tile-figure tabular-nums @max-[21rem]:text-h2">

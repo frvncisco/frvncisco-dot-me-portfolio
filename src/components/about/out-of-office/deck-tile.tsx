@@ -12,10 +12,10 @@ import { Tile, TileCaption } from "./tile";
 const { title, line, links } = OUT_OF_OFFICE.games;
 const SCREEN = { width: 0.5, height: 0.29 }; // as shares of the drawing's size
 const SCREEN_COLOR = rampFor({ core: "dusk-indigo" }, "dark").dark;
-const ZOOM_MS = 750;
+const ZOOM_MS = 800; // `duration-scene`
 const zoomTime = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ZOOM_MS;
-const ZOOM = "duration-750 ease-[cubic-bezier(0.45,0,0.15,1)] motion-reduce:transition-none";
+const ZOOM = "duration-(--duration-scene) ease-scene motion-reduce:transition-none";
 
 /** `opening` and `closing` last as long as the zoom. */
 type Phase = "idle" | "opening" | "playing" | "closing";
@@ -67,6 +67,13 @@ export function DeckTile() {
         if (isUp && event.key === "Escape") close();
       }}
     >
+      <TileCaption
+        title={title}
+        line={line}
+        links={links}
+        isHidden={phase !== "idle"}
+        className="transition-opacity duration-(--duration-enter) motion-reduce:transition-none"
+      />
       {width > 0 && (
         <div
           style={{ width: small, height: small, "--zoom": large / small } as CSSProperties}
@@ -93,7 +100,7 @@ export function DeckTile() {
                 core="dusk-indigo"
                 size={large}
                 className={cn(
-                  "transition-opacity delay-100 duration-400 motion-reduce:transition-none",
+                  "transition-opacity delay-100 duration-(--duration-enter) motion-reduce:transition-none",
                   !isUp && "opacity-0",
                 )}
               />
@@ -105,7 +112,7 @@ export function DeckTile() {
                     background: SCREEN_COLOR,
                   }}
                   className={cn(
-                    "absolute top-1/2 left-1/2 -translate-1/2 overflow-hidden rounded-md transition-opacity duration-300 motion-reduce:transition-none",
+                    "absolute top-1/2 left-1/2 -translate-1/2 overflow-hidden rounded-md transition-opacity duration-(--duration-enter) motion-reduce:transition-none",
                     isUp ? "pointer-events-auto delay-300 starting:opacity-0" : "opacity-0",
                   )}
                 >
@@ -146,13 +153,6 @@ export function DeckTile() {
         )}
       />
       <TileCaption
-        title={title}
-        line={line}
-        links={links}
-        isHidden={phase !== "idle"}
-        className="transition-opacity duration-300 motion-reduce:transition-none"
-      />
-      <TileCaption
         title={best ? `Best: ${best}` : "Work can wait"}
         line={
           <>
@@ -161,7 +161,7 @@ export function DeckTile() {
           </>
         }
         isHidden={!isUp}
-        className="transition-opacity duration-300 motion-reduce:transition-none"
+        className="transition-opacity duration-(--duration-enter) motion-reduce:transition-none"
       />
       {isUp && (
         <button

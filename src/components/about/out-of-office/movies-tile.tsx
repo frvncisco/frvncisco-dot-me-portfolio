@@ -31,11 +31,14 @@ export function MoviesTile() {
   return (
     <Tile
       tall
-      className="[--film-step:800ms]"
       onPointerEnter={(event) => setIsRunning(event.pointerType === "mouse")}
       onPointerLeave={() => setIsRunning(false)}
     >
-      <div aria-hidden="true" className="absolute inset-x-0 top-4.5 h-49 overflow-hidden">
+      <TileCaption title={title} line={line} links={links} />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-4.5 h-49 overflow-hidden [--spacing:4px]"
+      >
         <div
           className="absolute inset-0 film-strip"
           style={{ "--film-frame": frame % list.length } as React.CSSProperties}
@@ -48,7 +51,7 @@ export function MoviesTile() {
           return (
             <div
               key={frame + step}
-              className="absolute top-6 left-1/2 h-37 w-58 overflow-hidden rounded-sm bg-background transition-transform duration-(--film-step) motion-reduce:transition-none"
+              className="absolute top-6 left-1/2 h-37 w-58 overflow-hidden rounded-sm bg-background transition-transform duration-(--duration-scene) ease-scene motion-reduce:transition-none"
               style={{ transform: `translateX(calc(-50% + ${step * FRAME}px))` }}
             >
               <Image
@@ -59,7 +62,7 @@ export function MoviesTile() {
                 loading="eager"
                 style={{ objectPosition: focus }}
                 className={cn(
-                  "object-cover transition-opacity duration-(--film-step) motion-reduce:transition-none",
+                  "object-cover transition-opacity duration-(--duration-scene) ease-scene motion-reduce:transition-none",
                   step !== 0 && "opacity-45",
                 )}
               />
@@ -75,7 +78,7 @@ export function MoviesTile() {
           );
         })}
       </div>
-      <div className="absolute inset-x-0 top-55 flex h-12.5 justify-center overflow-hidden">
+      <div className="absolute inset-x-0 top-55 flex h-12.5 justify-center overflow-hidden [--spacing:4px]">
         {Array.from({ length: SEATS }, (_, seat) => (
           <Shape key={seat} name="seat" core="dusk-rose" size={78} className="-mx-1.5" />
         ))}
@@ -89,7 +92,6 @@ export function MoviesTile() {
       <p aria-live={isRunning ? undefined : "polite"} className="sr-only">
         {filmAt(frame).name}
       </p>
-      <TileCaption title={title} line={line} links={links} />
     </Tile>
   );
 }

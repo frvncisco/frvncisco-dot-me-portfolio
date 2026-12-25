@@ -5,7 +5,8 @@ import { Tile } from "./tile";
 
 export function ThemeTile() {
   return (
-    <Tile wide>
+    // Its words are in the flow, so the row grows when large text wraps the colors.
+    <Tile wide className="[container-type:inline-size] flex flex-col justify-end p-4">
       <Grain
         picture="current"
         core="tint"
@@ -14,7 +15,7 @@ export function ThemeTile() {
         quiet="spot"
         className="absolute inset-0 contrast-more:opacity-40 forced-colors:hidden"
       />
-      <div className="absolute bottom-4 left-4">
+      <div className="relative">
         <h3 data-quiet className="mb-2 w-fit font-heading text-tile-title">
           {OUT_OF_OFFICE.theme.title}
         </h3>

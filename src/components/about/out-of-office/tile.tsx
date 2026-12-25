@@ -14,7 +14,8 @@ type TileProps = ComponentProps<"div"> & {
 // Nightframe's Tile: a plain box with artwork, and a <TileCaption> at the bottom. It's a container,
 // so size what's inside by the tile and not by the window. Art inside plays while the pointer is on
 // the tile (`data-tile`). It clips, because `overflow-hidden` lets Safari scroll the tile sideways to a
-// focused button.
+// focused button. Put the caption first, so that its title is read before the controls. Art takes
+// `[--spacing:4px]`: it keeps its size when people enlarge the text, and leaves the room to the words.
 export function Tile({ wide = false, tall = false, className, ...props }: TileProps) {
   return (
     <div

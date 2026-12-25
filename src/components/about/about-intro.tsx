@@ -86,7 +86,9 @@ export function AboutIntro() {
       <div className="flex max-w-(--measure-sm) min-w-0 flex-col gap-4 text-body-lg">
         <h1 className="mb-2 text-display-2xl">About Francisco</h1>
         {DATA.bio.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <p key={paragraph} className="text-pretty">
+            {paragraph}
+          </p>
         ))}
         {/* On the narrowest phones the labelled links share a first row, so no icon is left alone. */}
         <ul id="contact" className="mt-2 flex flex-wrap gap-2">

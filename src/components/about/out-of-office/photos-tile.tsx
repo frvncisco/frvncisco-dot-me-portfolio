@@ -20,10 +20,16 @@ export function PhotosTile() {
 
   return (
     <Tile wide tall className="[--fan:62%] [--turn:4deg] hover:[--fan:68%] hover:[--turn:5deg]">
+      <TileCaption
+        isLead
+        isLive
+        title={title}
+        line={`${list[front].place} · ${front + 1}/${COUNT}`}
+      />
       <div
         role="group"
         aria-label="Photos"
-        className="absolute inset-x-0 top-0 bottom-19 isolate @max-[21rem]:bottom-26 @min-[36rem]:bottom-16"
+        className="absolute inset-x-0 top-0 bottom-19 isolate @max-[21rem]:bottom-26 @max-[14rem]:bottom-34 @min-[36rem]:bottom-16"
       >
         {list.map(({ place, src, alt, art }, index) => {
           const offset = placeOf(index);
@@ -53,12 +59,6 @@ export function PhotosTile() {
           );
         })}
       </div>
-      <TileCaption
-        isLead
-        isLive
-        title={title}
-        line={`${list[front].place} · ${front + 1}/${COUNT}`}
-      />
     </Tile>
   );
 }

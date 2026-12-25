@@ -38,7 +38,8 @@ export function PortraitTile() {
   // In a narrow tile the columns get thinner, so the portrait keeps its size.
   return (
     <Tile tall>
-      <div className="absolute inset-x-0 top-5.5 flex h-66 origin-top items-end justify-center gap-2 @max-[22.5rem]:gap-1 @max-[18.75rem]:scale-90">
+      <TileCaption isCentered title={title} line={line} />
+      <div className="absolute inset-x-0 top-5.5 flex h-66 origin-top items-end justify-center gap-2 [--spacing:4px] @max-[22.5rem]:gap-1 @max-[18.75rem]:scale-90">
         <Column height="low" />
         <Column height="middle" />
         <Column height="high" />
@@ -55,7 +56,6 @@ export function PortraitTile() {
         <Column height="middle" />
         <Column height="low" />
       </div>
-      <TileCaption isCentered title={title} line={line} />
     </Tile>
   );
 }

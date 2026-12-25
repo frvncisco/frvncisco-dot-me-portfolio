@@ -29,10 +29,11 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
     "transition-transform duration-(--duration-slow) ease-spring motion-reduce:transition-none";
   return (
     <Tile tall>
+      <TileCaption title={title} line={line} links={links} />
       {previewUrl && (
         <audio ref={audio} src={previewUrl} preload="none" onEnded={() => setIsOn(false)} />
       )}
-      <div className="absolute inset-x-4 top-4 bottom-26 flex items-center justify-center @max-[21rem]:scale-86">
+      <div className="absolute inset-x-4 top-4 bottom-26 flex items-center justify-center [--spacing:4px] @max-[21rem]:scale-86 @max-[14rem]:bottom-auto">
         <button
           type="button"
           aria-pressed={isOn}
@@ -74,7 +75,6 @@ export function SongTile({ previewUrl }: { previewUrl: string | null }) {
           />
         </button>
       </div>
-      <TileCaption title={title} line={line} links={links} />
     </Tile>
   );
 }

@@ -47,7 +47,10 @@ export const Movies: Story = {
 export const Trips: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Next trip" }));
-    await waitFor(() => expect(canvas.getByText("ATL → [Place 2]")).toBeVisible());
+    // The arrow is only for the eye: a screen reader gets words.
+    await waitFor(() =>
+      expect(canvas.getByRole("heading", { name: "Atlanta to [Place 2]" })).toBeVisible(),
+    );
   },
 };
 

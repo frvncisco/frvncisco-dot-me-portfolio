@@ -46,12 +46,13 @@ function newSheet(tile: HTMLElement, tools: HTMLElement, firstId: number): Sheet
     .sort((a, b) => a.order - b.order)
     .slice(0, START_COUNT)
     .map(({ kind }) => kind);
-  const words = { left: 0, top: height - 84, right: 176, bottom: height };
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const words = { left: 0, top: height - 5.25 * rem, right: 11 * rem, bottom: height };
   const buttons = {
     left: tools.offsetLeft,
     top: tools.offsetTop,
     right: width,
-    bottom: height,
+    bottom: tools.offsetTop + tools.offsetHeight,
   };
   const start = scatter(
     kinds.map((kind) => list[kind].size * scaleAt(width)),
@@ -217,12 +218,12 @@ export function StampsTile() {
       </p>
       <div
         ref={tools}
-        className="absolute right-4 bottom-4 z-1 flex justify-end gap-2 @max-[30rem]:w-min @max-[30rem]:flex-wrap"
+        className="absolute right-4 bottom-4 z-1 flex justify-end gap-2 @max-[30rem]:w-min @max-[30rem]:flex-wrap @max-[14rem]:top-4 @max-[14rem]:bottom-auto"
       >
         <div
           role="group"
           aria-label="Stamp size"
-          className="flex rounded-md bg-surface-2 forced-colors:border"
+          className="flex rounded-md bg-surface-2 [--spacing:4px] forced-colors:border"
         >
           {SIZES.map((size) => (
             <button

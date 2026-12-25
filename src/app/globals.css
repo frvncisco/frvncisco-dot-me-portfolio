@@ -149,7 +149,7 @@
 
 /* A row of a tab. --row is its place in the list, from 0. */
 @utility animate-row-in {
-  animation: row-in 320ms ease-out calc(var(--row) * 30ms) both;
+  animation: row-in var(--duration-enter) var(--ease-standard) calc(var(--row) * 30ms) both;
 }
 
 @keyframes row-in {
@@ -205,7 +205,7 @@
     var(--hole) var(--hole-x) calc(100% - --spacing(1.75)) / 24px 12px repeat-x,
     linear-gradient(black, black);
   mask-composite: exclude;
-  transition: --film-frame var(--film-step) var(--ease-standard);
+  transition: --film-frame var(--duration-scene) var(--ease-scene);
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
@@ -213,12 +213,12 @@
 
 /* Keeps a tile's caption readable over loose art. */
 @utility caption-veil {
-  background: radial-gradient(300px 190px at 0 100%, var(--muted) 40%, transparent);
+  background: radial-gradient(18.75rem 11.875rem at 0 100%, var(--muted) 40%, transparent);
 }
 
 /* A stamp coming down on the page. */
 @utility animate-stamp-in {
-  animation: stamp-in 350ms var(--ease-spring);
+  animation: stamp-in var(--duration-enter) var(--ease-spring);
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

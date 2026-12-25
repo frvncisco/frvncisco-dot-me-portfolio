@@ -20,7 +20,10 @@ export function ThemePicker({ className }: { className?: string }) {
     <div
       role="group"
       aria-label="Page theme"
-      className={cn("flex gap-1 rounded-md bg-bg-deep p-1 forced-colors:border", className)}
+      className={cn(
+        "flex w-fit gap-1 rounded-md bg-bg-deep p-1 @max-[14rem]:flex-wrap forced-colors:border",
+        className,
+      )}
     >
       {THEMES.map((theme) => (
         <button
@@ -28,7 +31,7 @@ export function ThemePicker({ className }: { className?: string }) {
           type="button"
           aria-pressed={theme === current}
           onClick={() => chooseTheme(theme)}
-          className="group flex min-h-13 min-w-15 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm px-2 text-button-sm transition-colors hover:bg-surface-2 aria-pressed:bg-tint aria-pressed:text-primary-foreground motion-reduce:transition-none md:min-h-(--control-touch) md:flex-row md:gap-2 md:pr-4 md:pl-3 @max-[21rem]:min-w-(--control-touch) @max-[21rem]:px-1 forced-colors:aria-pressed:outline-2 forced-colors:aria-pressed:-outline-offset-2 forced-colors:aria-pressed:outline-[Highlight]"
+          className="group flex min-h-13 min-w-15 cursor-pointer flex-col items-center justify-center gap-1 rounded-sm px-2 text-button-sm transition-colors hover:bg-surface-2 aria-pressed:bg-tint aria-pressed:text-primary-foreground motion-reduce:transition-none md:min-h-(--control-touch) md:flex-row md:gap-2 md:pr-4 md:pl-3 @max-[21rem]:min-w-(--control-touch) @max-[21rem]:px-1 @max-[14rem]:min-h-(--control-touch) @max-[14rem]:grow @max-[14rem]:py-1 forced-colors:aria-pressed:outline-2 forced-colors:aria-pressed:-outline-offset-2 forced-colors:aria-pressed:outline-[Highlight]"
         >
           <span
             aria-hidden="true"
