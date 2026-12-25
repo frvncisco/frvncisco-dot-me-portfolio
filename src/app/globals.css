@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./tokens.css";
 @plugin "@tailwindcss/typography";
 
 /* Agent skill docs, not site source: their example classes would ship in the site CSS. Stories stay
@@ -7,180 +8,60 @@
 @source not "../../.agents";
 @source not "../../.claude";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Colors, type scale, radius, easing and sizes are generated from Nightframe into tokens.css. This
+   file holds only what a token can't say. */
 
 @theme inline {
   --font-heading: var(--font-fraunces);
-  /* Optical size is pinned at 14 to match Penpot; the browser would otherwise follow font size. */
-  --font-heading--font-variation-settings: "opsz" 14, "SOFT" 0, "WONK" 0;
+  /* Titles keep the large-size cut of Fraunces at every size; the browser would otherwise follow the
+     font size. */
+  --font-heading--font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0;
+  /* The wordmark is small, so there the cut does follow the font size. */
+  --font-name: var(--font-fraunces);
+  --font-name--font-variation-settings: "SOFT" 0, "WONK" 0;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-chip: 0.375rem;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-dither: var(--dither);
-  --color-dusk-indigo: var(--dusk-indigo);
-  --color-dusk-rose: var(--dusk-rose);
-  --color-dusk-amber: var(--dusk-amber);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Type scale from Penpot's Typography board (mobile values; md overrides below). A --text-* token
-   can't carry a family, so pair it with font-heading or font-mono. Not `inline`, so the utilities
-   read these variables at runtime and the override takes effect. */
-@theme {
-  --text-display: 2.25rem;
-  --text-display--line-height: 2.5rem;
-  --text-display--letter-spacing: -0.09375rem;
-  --text-display--font-weight: 400;
-  --text-h1: 2rem;
-  --text-h1--line-height: 2.375rem;
-  --text-h1--letter-spacing: -0.0625rem;
-  --text-h1--font-weight: 400;
-  --text-h2: 1.75rem;
-  --text-h2--line-height: 2.4375rem;
-  --text-h2--letter-spacing: 0em;
-  --text-h2--font-weight: 400;
-  --text-h3: 1.125rem;
-  --text-h3--line-height: 1.5625rem;
-  --text-h3--letter-spacing: 0em;
-  --text-h3--font-weight: 500;
-  --text-h4: 1rem;
-  --text-h4--line-height: 1.5rem;
-  --text-h4--letter-spacing: 0em;
-  --text-h4--font-weight: 500;
-  --text-menu: 2.5rem;
-  --text-menu--line-height: 3rem;
-  --text-menu--letter-spacing: 0em;
-  --text-menu--font-weight: 400;
-  --text-lead: 1rem;
-  --text-lead--line-height: 1.625rem;
-  --text-lead--letter-spacing: 0em;
-  --text-lead--font-weight: 400;
-  --text-body-lg: 1rem;
-  --text-body-lg--line-height: 1.375rem;
-  --text-body-lg--letter-spacing: 0em;
-  --text-body-lg--font-weight: 400;
-  --text-body: 1rem;
-  --text-body--line-height: 1.375rem;
-  --text-body--letter-spacing: 0em;
-  --text-body--font-weight: 400;
-  --text-small: 0.875rem;
-  --text-small--line-height: 1.25rem;
-  --text-small--letter-spacing: 0em;
-  --text-small--font-weight: 400;
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1rem;
-  --text-caption--letter-spacing: 0em;
-  --text-caption--font-weight: 400;
-  --text-button: 1rem;
-  --text-button--line-height: 1.25rem;
-  --text-button--letter-spacing: 0em;
-  --text-button--font-weight: 500;
-  --text-label: 0.875rem;
-  --text-label--line-height: 1.0625rem;
-  --text-label--letter-spacing: 0em;
-  --text-label--font-weight: 400;
-  --text-meta: 0.8125rem;
-  --text-meta--line-height: 1.125rem;
-  --text-meta--letter-spacing: 0em;
-  --text-meta--font-weight: 400;
-  --text-code: 0.8125rem;
-  --text-code--line-height: 1.25rem;
-  --text-code--letter-spacing: 0em;
-  --text-code--font-weight: 400;
-  --text-wordmark: 1.25rem;
-  --text-wordmark--line-height: 1.5rem;
-  --text-wordmark--letter-spacing: 0em;
-  --text-wordmark--font-weight: 600;
-
-  --default-transition-duration: 150ms;
-  /* The CSS keyword's curve, as in Penpot. Tailwind's own --ease-out is steeper. */
-  --ease-out: cubic-bezier(0, 0, 0.58, 1);
-  --default-transition-timing-function: var(--ease-out);
-
-  /* The theme toggle's moon. */
-  --animate-rock: rock 600ms ease-in-out;
-  @keyframes rock {
-    25% {
-      rotate: -15deg;
-    }
-    50% {
-      rotate: 12deg;
-    }
-    75% {
-      rotate: -8deg;
+/* The frosted bar that holds the nav, floating over the page. From md the logo lines up with
+   the page column's text. */
+@utility nav-bar {
+  position: relative;
+  height: calc(var(--nav-height-now) - var(--nav-gap));
+  padding-inline: --spacing(4);
+  border: var(--line-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--background) 80%, transparent);
+  backdrop-filter: blur(14px);
+  /* The art's grain, as one small still tile. */
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    content: "";
+  }
+  @media (width >= 48rem) {
+    padding-inline: --spacing(8) --spacing(6);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    background: var(--background);
+    &::before {
+      content: none;
     }
   }
 }
 
-/* The theme toggle cross-fades the whole page. It's a color change, not movement, so it stays under
-   reduced motion. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 400ms;
-  animation-timing-function: ease;
-}
-
-.theme-switching *,
-.theme-switching *::before,
-.theme-switching *::after {
-  transition: none !important;
-}
-
-@media (min-width: 48rem) {
-  :root {
-    --text-display: 4rem;
-    --text-display--line-height: 4.5rem;
-    --text-display--letter-spacing: -0.1875rem;
-    --text-h1: 3rem;
-    --text-h1--line-height: 3.5rem;
-    --text-h1--letter-spacing: -0.09375rem;
-    --text-h2: 2.25rem;
-    --text-h2--line-height: 3.125rem;
-    --text-h3: 1.25rem;
-    --text-h3--line-height: 1.75rem;
-    --text-lead: 1.25rem;
-    --text-lead--line-height: 2rem;
-    --text-body-lg: 1.25rem;
-    --text-body-lg--line-height: 1.75rem;
-    --text-code: 0.875rem;
-    --text-code--line-height: 1.375rem;
-    --text-wordmark: 1.5rem;
-    --text-wordmark--line-height: 1.8125rem;
+/* Lines text up with the page column's text, on an element as wide as the window. */
+@utility page-inset {
+  padding-inline: --spacing(5);
+  @media (width >= 48rem) {
+    padding-inline: calc(
+      max(var(--rail-inset-lg), (100% - var(--content-wide)) / 2) + --spacing(8) + var(--line-width)
+    );
   }
 }
 
@@ -189,80 +70,111 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --measure-prose: 65ch;
+  /* The gap above the nav bar, and again below it. */
+  --nav-gap: --spacing(3);
+  /* From the top of the window to the bar's lower edge. */
+  --nav-height-now: var(--nav-height-mobile);
+  /* The bar and both gaps: what a jump target must clear. */
+  --nav-offset: calc(var(--nav-height-now) + var(--nav-gap));
 }
 
-:root {
-  color-scheme: light;
-  --background: #eeebf5;
-  --foreground: #1c1928;
-  --muted: #e3deee;
-  --muted-foreground: #524c63;
-  --border: #b7aecb;
-  --primary: #1c1928;
-  --primary-foreground: #eeebf5;
-  --dither: #6244a8;
-  --dusk-indigo: #4a55b0;
-  --dusk-rose: #b83d78;
-  --dusk-amber: #c2621f;
-  /* The hero ripple's colors, faintest to strongest. Light mode runs them the other way round, so
-     purple fills the shapes instead of amber. */
-  --ripple-1: var(--dusk-amber);
-  --ripple-2: var(--dusk-rose);
-  --ripple-3: var(--dusk-indigo);
-  --ripple-4: var(--dither);
-  --ring: #6244a8;
+@media (min-width: 48rem) {
+  :root {
+    --nav-gap: --spacing(4);
+    --nav-height-now: var(--nav-height);
+  }
 }
 
-.dark {
-  color-scheme: dark;
-  --background: #121118;
-  --foreground: #f4f2f7;
-  --muted: #1c1b24;
-  --muted-foreground: #aba6b8;
-  --border: #45424f;
-  --primary: #f4f2f7;
-  --primary-foreground: #121118;
-  --dither: #c6a8ee;
-  --dusk-indigo: #4c55a8;
-  --dusk-rose: #ef8fba;
-  --dusk-amber: #f8bb85;
-  --ripple-1: var(--dusk-indigo);
-  --ripple-2: var(--dither);
-  --ripple-3: var(--dusk-rose);
-  --ripple-4: var(--dusk-amber);
-  --ring: #c6a8ee;
+/* Hides the scrollbar where the content itself shows that there is more. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-/* The other shadcn variables only point at the tokens above. Repeated on .dark so they re-resolve
-   against its values. */
-:root,
-.dark {
-  --card: var(--background);
-  --card-foreground: var(--foreground);
-  --popover: var(--background);
-  --popover-foreground: var(--foreground);
-  --secondary: var(--muted);
-  --secondary-foreground: var(--foreground);
-  --accent: var(--muted);
-  --accent-foreground: var(--foreground);
-  --destructive: var(--foreground);
-  --destructive-foreground: var(--background);
-  --input: var(--border);
-  --chart-1: var(--dither);
-  --chart-2: var(--foreground);
-  --chart-3: var(--muted-foreground);
-  --chart-4: var(--border);
-  --chart-5: var(--muted);
-  --sidebar: var(--background);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--muted);
-  --sidebar-accent-foreground: var(--foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
+/* A row of a tab. --row is its place in the list, from 0. */
+@utility animate-row-in {
+  animation: row-in var(--duration-enter) var(--ease-standard) calc(var(--row) * 30ms) both;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* A change of page theme fades the whole page (lib/page-theme.ts). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-standard);
+}
+
+/* Artwork that lies on top of other artwork, in a tile. */
+@utility art-shadow {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--bg-deep) 40%, transparent),
+    0 12px 28px color-mix(in srgb, var(--bg-deep) 65%, transparent);
+}
+
+/* The light on a record, which stays still while the record turns. */
+@utility record-gloss {
+  --light: color-mix(in srgb, var(--foreground) 18%, transparent);
+  background: conic-gradient(
+    from 20deg,
+    transparent 0 8%,
+    var(--light) 13%,
+    transparent 18% 58%,
+    var(--light) 63%,
+    transparent 68%
+  );
+  mask-image: radial-gradient(transparent 30px, black 31px);
+}
+
+/* A strip of film: two rows of holes, cut through whatever it holds. --film-frame is the frame in
+   the middle, and a frame is ten holes wide. */
+@property --film-frame {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@utility film-strip {
+  --hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect x='6' y='1' width='13' height='10' rx='3'/%3E%3C/svg%3E");
+  --hole-x: calc(50% - var(--film-frame) * 240px);
+  mask:
+    var(--hole) var(--hole-x) --spacing(1.75) / 24px 12px repeat-x,
+    var(--hole) var(--hole-x) calc(100% - --spacing(1.75)) / 24px 12px repeat-x,
+    linear-gradient(black, black);
+  mask-composite: exclude;
+  transition: --film-frame var(--duration-scene) var(--ease-scene);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Keeps a tile's caption readable over loose art. */
+@utility caption-veil {
+  background: radial-gradient(18.75rem 11.875rem at 0 100%, var(--muted) 40%, transparent);
+}
+
+/* A stamp coming down on the page. */
+@utility animate-stamp-in {
+  animation: stamp-in var(--duration-enter) var(--ease-spring);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }
 
 @keyframes blur-fade {
@@ -298,19 +210,7 @@
   h2 {
     @apply font-heading;
     text-wrap: balance;
-  }
-
-  /* Shiki dual theme support */
-  .shiki,
-  .shiki span {
-    color: var(--shiki-light);
-    background-color: transparent;
-  }
-
-  .dark .shiki,
-  .dark .shiki span {
-    color: var(--shiki-dark);
-    background-color: transparent;
+    overflow-wrap: break-word;
   }
 
   .prose pre {
@@ -318,12 +218,12 @@
   }
 
   .prose code {
-    @apply m-0! mx-1! rounded-md! border bg-muted/60 px-1.5 py-0.5 font-mono text-[13px]! text-foreground/90! dark:bg-muted/40;
+    @apply m-0! mx-1! rounded-md! border bg-muted/40 px-1.5 py-0.5 font-mono text-meta! text-foreground/90!;
   }
 
   /* Code inside a <pre> is a block: the highlighter styles it, not the inline-code chip above. */
   .prose pre code {
-    @apply mx-0! rounded-none! border-0 bg-transparent p-0 dark:bg-transparent;
+    @apply mx-0! rounded-none! border-0 bg-transparent p-0;
   }
 
   .prose code::before,
@@ -332,27 +232,27 @@
   }
 
   .prose h1 {
-    @apply text-3xl! leading-tight! font-semibold! tracking-[-0.02em]!;
+    @apply text-h1!;
   }
 
   .prose h2 {
-    @apply text-2xl! leading-tight! font-semibold! tracking-[-0.02em]!;
+    @apply text-h2!;
   }
 
   .prose h3 {
-    @apply text-xl! leading-tight! font-semibold! tracking-[-0.02em]!;
+    @apply text-h3!;
   }
 
   .prose h4 {
-    @apply text-base! leading-tight! font-medium!;
+    @apply text-h4!;
   }
 
   .prose h5 {
-    @apply text-base! leading-tight! font-medium!;
+    @apply text-h4!;
   }
 
   .prose h6 {
-    @apply text-base! leading-tight! font-medium!;
+    @apply text-h4!;
   }
 
   .prose a {
@@ -396,7 +296,7 @@
   }
 
   .prose tr {
-    @apply h-10! cursor-pointer! transition-colors! hover:bg-accent/50!;
+    @apply h-10! cursor-pointer! transition-colors! hover:bg-muted/50!;
   }
 
   .prose :where(th):not(:where([class~="not-prose"] *)) {
@@ -404,7 +304,7 @@
   }
 
   .prose :where(td):not(:where([class~="not-prose"] *)) {
-    @apply border-b border-border p-2! text-sm! text-muted-foreground;
+    @apply border-b border-border p-2! text-small! text-muted-foreground;
   }
 
   .prose :where(th:not(:last-child)):not(:where([class~="not-prose"] *)),

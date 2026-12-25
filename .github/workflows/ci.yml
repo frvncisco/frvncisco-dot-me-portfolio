@@ -45,3 +45,32 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: pnpm audit
+
+  # Its own job and not required to merge. Accessibility, best practices and SEO fail it below
+  # their floors; speed only warns (lighthouserc.cjs).
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # No VERCEL_ENV here, so the build is never launch-locked.
+      - run: pnpm run build
+      # The runner ships Chrome, which Lighthouse finds by itself.
+      - run: pnpm run lighthouse:mobile
+      - run: pnpm run lighthouse:desktop
+        if: ${{ !cancelled() }}
+      # Scores and findings on the run's summary page, so nobody has to download the reports.
+      - run: node scripts/lighthouse-summary.mjs >> "$GITHUB_STEP_SUMMARY"
+        if: ${{ !cancelled() }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports
+          if-no-files-found: ignore

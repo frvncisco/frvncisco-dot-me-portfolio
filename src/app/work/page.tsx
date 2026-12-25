@@ -1,37 +1,32 @@
-import { Container } from "@/components/container";
+import { ContentPage } from "@/components/content-page";
+import { Icon } from "@/components/icons";
+import { OutLink } from "@/components/out-link";
 import { PageHeader } from "@/components/page-header";
-import ProjectsSection from "@/components/section/projects-section";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { FEATURE_FLAGS } from "@/lib/flags";
+import { Button } from "@/components/ui/button";
+import { DATA } from "@/data/resume";
+import { pageMetadata } from "@/lib/page-metadata";
 
-const description = "Projects I've built.";
+export const metadata = pageMetadata("Work", "Coming soon.", "/work");
 
-export const metadata: Metadata = {
-  title: "Work",
-  description,
-  openGraph: {
-    title: "Work",
-    description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Work",
-    description,
-  },
-};
-
+// Only says that more is coming, until there is something to show.
 export default function WorkPage() {
-  if (!FEATURE_FLAGS.work) {
-    notFound();
-  }
-
   return (
-    <main>
-      <PageHeader title="Work" />
-      <Container>
-        <ProjectsSection />
-      </Container>
-    </main>
+    <ContentPage lines={false}>
+      <PageHeader
+        title="Coming soon"
+        subtitle="I’m still working out what goes here."
+        texture
+        art="sheen"
+        fill
+        actions={
+          <Button asChild size="lg">
+            <OutLink href={DATA.contact.social.GitHub}>
+              <Icon name="github" />
+              See my GitHub
+            </OutLink>
+          </Button>
+        }
+      />
+    </ContentPage>
   );
 }

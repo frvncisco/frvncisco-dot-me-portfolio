@@ -6,16 +6,13 @@ Built with [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript, 
 
 ## Pages
 
-| Route                           | Contents                                  | Gated by       |
-| ------------------------------- | ----------------------------------------- | -------------- |
-| `/`                             | Hero (rest being redesigned)              | always on      |
-| `/styleguide`                   | Colors and type scale (not indexed)       | always on      |
-| `/dither-lab`                   | Try hero ripple settings                  | `dev` only     |
-| `/about`                        | About, work experience, education, skills | always on      |
-| `/about-lab`                    | About page prototypes (not indexed)       | `dev`, preview |
-| `/contact`                      | Heading only (being designed)             | always on      |
-| `/work`                         | Projects                                  | `FEATURE_WORK` |
-| `/writings`, `/writings/[slug]` | MDX writings (the blog)                   | `FEATURE_BLOG` |
+| Route                           | Contents                                    | Gated by       |
+| ------------------------------- | ------------------------------------------- | -------------- |
+| `/`                             | Hero                                        | always on      |
+| `/styleguide`                   | Colors and type scale (not indexed)         | always on      |
+| `/about`                        | About, experience, education, skills, tools | always on      |
+| `/work`                         | "Coming soon" for now                       |                |
+| `/writings`, `/writings/[slug]` | MDX writings (the blog)                     | `FEATURE_BLOG` |
 
 ## Getting started
 
@@ -36,27 +33,39 @@ Open <http://localhost:3000>.
 | `pnpm lint`                 | Run ESLint (`pnpm lint:fix` to autofix)                           |
 | `pnpm format`               | Format the repo with Prettier (`pnpm format:check` to check only) |
 | `pnpm typecheck`            | Type-check only                                                   |
+| `pnpm tokens`               | Rebuild the CSS from the design tokens (`pnpm tokens:check` too)  |
 | `pnpm check`                | The whole gate in one command (`check:code` plus `pnpm audit`)    |
 | `pnpm test`                 | Unit tests (Node's built-in runner, pure library code)            |
+| `pnpm lighthouse`           | Build, then audit with Lighthouse as a phone and as a desktop     |
+| `pnpm lighthouse:mobile`    | Audit the existing build as a phone (`lighthouse:desktop` too)    |
 | `pnpm storybook`            | Browse components at <http://localhost:6006>                      |
 | `pnpm build-storybook`      | Static Storybook in `storybook-static/`                           |
-| `pnpm test:stories`         | Run stories as tests in both themes (Vitest, in Chromium)         |
-| `pnpm test:stories:watch`   | Same in dark only, re-running on change                           |
-| `pnpm test:stories:changed` | Only the stories your changes affect, dark only                   |
+| `pnpm test:stories`         | Run stories as tests (Vitest, in Chromium)                        |
+| `pnpm test:stories:watch`   | Same, re-running on change                                        |
+| `pnpm test:stories:changed` | Only the stories your changes affect                              |
 
 Before the first `pnpm test:stories`, download the browser with `pnpm exec playwright install chromium`.
 
-The scripts set environment variables the POSIX way (`STORY_THEME=light vitest run`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
+The scripts set environment variables the POSIX way (`FEATURE_BLOG=true next build`), so they need macOS, Linux, or WSL on Windows. Every script also runs with Bun (`bun run check`). Install with pnpm, though: it owns the lockfile and the dependency overrides, and `check` ends with `pnpm audit`. Use `bun run test`: plain `bun test` is Bun's own test runner, not the script.
 
-[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flags off (and probes it too), and with every flag on, because a deploy can run any of them. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
+[CI](./.github/workflows/ci.yml) runs the same checks on pull requests and on pushes to `dev` and `main`: `pnpm check:code` in one job and `pnpm audit` in another, so a new advisory fails only the audit job. `check:code` builds three times: as locked production (and probes the running server to prove every path serves the holding page), as launched production with the flag off (and probes it too), and with every flag on, because a deploy can run any of them. A third job runs [Lighthouse](#lighthouse) and isn't required to merge. Its actions are pinned to commit SHAs; [Dependabot](./.github/dependabot.yml) keeps them and the npm packages current.
+
+## Lighthouse
+
+`pnpm lighthouse` builds the site and runs [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) on `/`, `/about` and `/work`, three times each as a phone and as a desktop. It needs Chrome installed (or `CHROME_PATH` set to a Chromium, such as the one Playwright downloads). Accessibility below 100, or best practices or SEO below 90, fails the run; performance below 100 only warns. Settings are in [`lighthouserc.cjs`](./lighthouserc.cjs).
+
+Reports land in `lighthouse-reports/` (open the `.html` files), which `pnpm lighthouse` empties first; CI attaches them to the run and writes the scores and findings on the run's summary page. They are not uploaded to Lighthouse CI's public storage. It isn't part of `pnpm check`.
+
+## Analytics
+
+Page views are counted by [Vercel Web Analytics](https://vercel.com/docs/analytics), turned on in the Vercel project. The component is in [`src/app/layout.tsx`](./src/app/layout.tsx) and renders only in builds made on Vercel. The [holding page](#launch-lock) is a static file without it, so a locked site records nothing.
 
 ## Feature flags
 
-`/writings` and `/work` are hidden by default: they return a 404. Turn one on by setting its variable to `true` (see [`.env.example`](./.env.example)):
+`/writings` is hidden by default: it returns a 404. Set its variable to `true` to turn it on (see [`.env.example`](./.env.example)):
 
 ```bash
 FEATURE_BLOG=true
-FEATURE_WORK=true
 ```
 
 Flags are read at build time, so on a host like Vercel, change the environment variable and redeploy. Locally, restart the dev server. The flags live in [`src/lib/flags.ts`](./src/lib/flags.ts).
@@ -82,9 +91,13 @@ Until the domain in `DATA.url` is connected, set `SITE_URL` on Vercel Production
 
 On Vercel, `robots.txt` allows crawling only when `VERCEL_ENV` is `production`, so previews get `Disallow: /`. Where `VERCEL_ENV` is unset, any production build allows crawling, including one built locally or on another host; `next dev` disallows it.
 
+## Changing the design
+
+Colors, type, radius and sizes come from Nightframe, the design system. Change the value there, copy its `project/tokens.json` to [`design/nightframe/tokens.json`](./design/nightframe/tokens.json) and run `pnpm tokens`. `src/app/tokens.css` and `src/lib/theme-colors.ts` are generated, so don't edit them.
+
 ## Editing content
 
-- **Site content** (name, hero copy, summary, skills, work, education, projects, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
+- **Site content** (name, hero copy, summary, skills, work, education, social links, nav items) is configured in [`src/data/resume.tsx`](./src/data/resume.tsx).
 - **Logos and images** go in `public/`.
 - **Blog posts** are MDX files in [`content/`](./content). The file name is the URL slug. Frontmatter: `title`, `publishedAt`, `summary` (required) and `updatedAt`, `author`, `image` (optional; `image` is a site-relative path). Dates are `YYYY-MM-DD`; a malformed date fails the build. Start headings at `##`, because the page renders the title.
 
@@ -94,15 +107,15 @@ On Vercel, `robots.txt` allows crawling only when `VERCEL_ENV` is `production`, 
 src/
   app/            routes, layout, global CSS, 404, OG images
   components/
-    about/        About page bio row and photo carousel
-    nav/          navbar, mobile menu and theme toggle
-    section/      page sections (work, projects)
+    about/        About page intro, row cards and the "Out of office" grid
+    nav/          navbar and mobile menu
     ui/           shadcn/ui components
-    magicui/      Magic UI components (blur fade, dither)
+    magicui/      Magic UI components (blur fade)
     mdx/          MDX code blocks and media
-  data/resume.tsx single content config
-  lib/            feature flags, site URL, post sorting, OG card renderer, About photo list, helpers
+  data/           resume.tsx (single content config), out-of-office.ts (the grid on About)
+  lib/            feature flags, site URL, post sorting, OG card renderer, page themes, song preview, grain art, helpers
 content/          blog posts (MDX)
+design/nightframe/ copy of the design tokens; `pnpm tokens` builds the CSS from it
 .storybook/       Storybook config; stories sit next to their components
 public/           static assets and OG fonts
 ```

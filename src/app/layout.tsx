@@ -1,8 +1,9 @@
 import { PageShell } from "@/components/page-shell";
-import { ThemeProvider } from "next-themes";
 import { DATA } from "@/data/resume";
 import { siteUrl } from "@/lib/site-url";
+import { themeScript } from "@/lib/theme-script";
 import { cn } from "@/lib/utils";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
@@ -57,21 +58,25 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       // The font variables must sit on <html>: `@theme inline` in globals.css declares
       // `--font-*: var(--font-geist-*)` on :root, and var() resolves where it is declared.
       className={cn(GeistSans.variable, fraunces.variable, GeistMono.variable)}
+      // About sets `data-theme` before React starts (lib/theme-script.ts).
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="bg-background font-sans antialiased">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <a
-            href="#content"
-            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-40 focus-visible:rounded-lg focus-visible:border focus-visible:bg-background focus-visible:px-3 focus-visible:py-2 focus-visible:text-small focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
-          >
-            Skip to content
-          </a>
-          <PageShell>{children}</PageShell>
-        </ThemeProvider>
+        <a
+          href="#content"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-40 focus-visible:rounded-md focus-visible:bg-primary focus-visible:px-4 focus-visible:py-3 focus-visible:text-button-sm focus-visible:text-primary-foreground forced-colors:focus-visible:border"
+        >
+          Skip to content
+        </a>
+        <PageShell>{children}</PageShell>
+        {/* Vercel serves the script, so anywhere else it would 404 in the console. */}
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

@@ -1,30 +1,35 @@
 import { type ClassValue, clsx } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-// The custom --text-* and --radius-* names from globals.css. Without them tailwind-merge reads
+// The custom --text-* names from tokens.css. Without them tailwind-merge reads
 // `text-display` and friends as colors and drops them next to a real one.
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [
+        "statement",
         "display",
+        "display-2xl",
+        "display-3xl",
         "h1",
         "h2",
         "h3",
         "h4",
         "menu",
-        "lead",
         "body-lg",
         "body",
         "small",
         "caption",
         "button",
+        "button-sm",
         "label",
         "meta",
         "code",
         "wordmark",
+        "tile-title",
+        "tile-lead",
+        "tile-figure",
       ],
-      radius: ["chip"],
     },
   },
 });

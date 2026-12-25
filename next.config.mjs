@@ -10,9 +10,8 @@ const isDev = process.env.NODE_ENV === "development";
 const toolbar = isDev || process.env.VERCEL_ENV === "preview";
 const live = toolbar ? " https://vercel.live" : "";
 
-// 'unsafe-inline' scripts: Next.js bootstraps with inline scripts and next-themes injects
-// one to set the theme before paint. Nonces would avoid this, but they force every page
-// to render dynamically. 'unsafe-eval' is only needed by React's dev tooling. Code blocks
+// 'unsafe-inline' scripts: Next.js bootstraps with inline scripts. Nonces would
+// avoid this, but they force every page to render dynamically. 'unsafe-eval' is only needed by React's dev tooling. Code blocks
 // are highlighted at build time, so no WebAssembly runs in the browser.
 // vercel.live (and its Pusher socket) is the Vercel toolbar, which only runs on preview
 // deployments, so only previews and `next dev` allow those hosts. Production and self-hosted builds, where
@@ -22,12 +21,13 @@ const live = toolbar ? " https://vercel.live" : "";
 // from it with <MediaContainer>. Add a host here before embedding images from another one, and
 // drop Unsplash once the sample posts are replaced. The toolbar's own images (avatars, screenshots)
 // come from vercel.live and vercel.com, so those two are allowed where the toolbar runs.
+// media-src allows Apple's song previews, for the song on /about (src/lib/song-preview.ts).
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${live}`,
   `style-src 'self' 'unsafe-inline'${live}`,
   `img-src 'self' data: blob: https://images.unsplash.com${toolbar ? " https://vercel.live https://vercel.com" : ""}`,
-  "media-src 'self'",
+  "media-src 'self' https://audio-ssl.itunes.apple.com",
   `font-src 'self' data:${toolbar ? " https://vercel.live https://assets.vercel.com" : ""}`,
   `connect-src 'self'${live}${toolbar ? " wss://*.pusher.com" : ""}${isDev ? " ws:" : ""}`,
   `frame-src ${toolbar ? "https://vercel.live" : "'none'"}`,
@@ -91,8 +91,9 @@ const nextConfig = {
     return {
       beforeFiles: [
         {
+          // `$` ends each name, so /robots.txtx and the like are locked too.
           source:
-            "/:path((?!coming-soon\\.html|fonts/|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)",
+            "/:path((?!(?:coming-soon\\.html|favicon\\.ico|robots\\.txt|sitemap\\.xml|fonts/Fraunces-Variable\\.woff2|fonts/Geist-Regular\\.ttf)$).*)",
           destination: "/coming-soon.html",
         },
       ],

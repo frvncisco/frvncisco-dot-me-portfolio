@@ -1,27 +1,19 @@
 import { Container } from "@/components/container";
+import { ContentPage } from "@/components/content-page";
 import BlurFade from "@/components/magicui/blur-fade";
 import { PageHeader } from "@/components/page-header";
+import { Button } from "@/components/ui/button";
 import { FEATURE_FLAGS } from "@/lib/flags";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getSortedPosts } from "@/lib/posts";
 import { formatDate } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Writings",
-  description: "Thoughts on software development, life, and more.",
-  openGraph: {
-    title: "Writings",
-    description: "Thoughts on software development, life, and more.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Writings",
-    description: "Thoughts on software development, life, and more.",
-  },
-};
+const description = "Thoughts on software development, life, and more.";
+
+export const metadata = pageMetadata("Writings", description, "/writings");
 
 const PAGE_SIZE = 5;
 const BLUR_FADE_DELAY = 0.04;
@@ -47,10 +39,10 @@ export default async function BlogPage({
   const paginatedPosts = sortedPosts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
-    <main id="writings">
+    <ContentPage>
       <PageHeader title="Writings" />
-      <Container>
-        <div className="max-w-(--measure-prose)">
+      <Container className="border-t">
+        <div className="max-w-(--measure)">
           <BlurFade delay={BLUR_FADE_DELAY * 2}>
             <p className="mb-8 text-small text-muted-foreground">
               My thoughts on software development, life, and more.
@@ -70,11 +62,11 @@ export default async function BlogPage({
                           className="group flex cursor-pointer items-start gap-x-2"
                           href={`/writings/${slug}`}
                         >
-                          <span className="mt-1.25 font-mono text-xs font-medium tabular-nums">
+                          <span className="mt-1.25 font-mono text-caption font-medium tabular-nums">
                             {String(indexNumber).padStart(2, "0")}.
                           </span>
                           <div className="flex flex-1 flex-col gap-y-2">
-                            <p className="text-lg font-medium tracking-tight">
+                            <p className="text-h3">
                               <span className="transition-colors group-hover:text-foreground">
                                 {post.title}
                                 <ChevronRight
@@ -83,7 +75,7 @@ export default async function BlogPage({
                                 />
                               </span>
                             </p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-caption text-muted-foreground">
                               {formatDate(post.publishedAt)}
                             </p>
                           </div>
@@ -101,39 +93,27 @@ export default async function BlogPage({
                     aria-label="Pagination"
                     className="mt-8 flex flex-row items-center justify-between gap-3"
                   >
-                    <div className="text-sm text-muted-foreground">
+                    <div className="text-small text-muted-foreground">
                       Page {currentPage} of {totalPages}
                     </div>
                     <div className="flex gap-2 sm:justify-end">
                       {currentPage > 1 ? (
-                        <Link
-                          href={`/writings?page=${currentPage - 1}`}
-                          className="flex h-8 w-fit items-center justify-center rounded-lg border border-border px-2 text-sm transition-colors hover:bg-accent/50"
-                        >
-                          Previous
-                        </Link>
+                        <Button asChild size="sm">
+                          <Link href={`/writings?page=${currentPage - 1}`}>Previous</Link>
+                        </Button>
                       ) : (
-                        <span
-                          aria-disabled="true"
-                          className="flex h-8 w-fit cursor-not-allowed items-center justify-center rounded-lg border border-border px-2 text-sm opacity-50"
-                        >
+                        <Button size="sm" disabled>
                           Previous
-                        </span>
+                        </Button>
                       )}
                       {currentPage < totalPages ? (
-                        <Link
-                          href={`/writings?page=${currentPage + 1}`}
-                          className="flex h-8 w-fit items-center justify-center rounded-lg border border-border px-2 text-sm transition-colors hover:bg-accent/50"
-                        >
-                          Next
-                        </Link>
+                        <Button asChild size="sm">
+                          <Link href={`/writings?page=${currentPage + 1}`}>Next</Link>
+                        </Button>
                       ) : (
-                        <span
-                          aria-disabled="true"
-                          className="flex h-8 w-fit cursor-not-allowed items-center justify-center rounded-lg border border-border px-2 text-sm opacity-50"
-                        >
+                        <Button size="sm" disabled>
                           Next
-                        </span>
+                        </Button>
                       )}
                     </div>
                   </nav>
@@ -142,7 +122,7 @@ export default async function BlogPage({
             </>
           ) : (
             <BlurFade delay={BLUR_FADE_DELAY * 2}>
-              <div className="flex flex-col items-center justify-center rounded-xl border border-border px-4 py-12">
+              <div className="flex flex-col items-center justify-center rounded-md border border-border px-4 py-12">
                 <p className="text-center text-muted-foreground">
                   No writings yet. Check back soon!
                 </p>
@@ -151,6 +131,6 @@ export default async function BlogPage({
           )}
         </div>
       </Container>
-    </main>
+    </ContentPage>
   );
 }

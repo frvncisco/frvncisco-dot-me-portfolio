@@ -2,6 +2,8 @@ import { allPosts } from "content-collections";
 import { siteUrl } from "@/lib/site-url";
 import { absoluteUrl, formatDate } from "@/lib/utils";
 import { Container } from "@/components/container";
+import { ContentPage } from "@/components/content-page";
+import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -110,81 +112,79 @@ export default async function Blog({
   }).replace(/</g, "\\u003c");
 
   return (
-    <Container as="main" id="writings">
-      <div className="max-w-(--measure-prose)">
-        <script
-          type="application/ld+json"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: jsonLdContent,
-          }}
-        />
-        <div className="flex items-center justify-start gap-4">
-          <Link
-            href="/writings"
-            className="group mb-6 inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            aria-label="Back to Writings"
-          >
-            <ChevronLeft className="size-3 transition-transform group-hover:-translate-x-px" />
-            Back to Writings
-          </Link>
-        </div>
-        <div className="flex flex-col gap-4">
-          <h1 className="title text-3xl leading-tight md:text-4xl">{post.title}</h1>
-          <p className="text-sm text-muted-foreground">{formatDate(post.publishedAt)}</p>
-        </div>
-        <div className="my-6 flex w-full items-center">
-          <div
-            className="h-px flex-1 bg-border"
-            style={{
-              maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
-              WebkitMaskImage:
-                "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+    <ContentPage>
+      <Container>
+        <div className="max-w-(--measure)">
+          <script
+            type="application/ld+json"
+            suppressHydrationWarning
+            dangerouslySetInnerHTML={{
+              __html: jsonLdContent,
             }}
           />
-        </div>
-        <article className="prose font-sans leading-relaxed text-pretty text-muted-foreground dark:prose-invert">
-          <MDXContent code={post.mdx} components={mdxComponents} />
-        </article>
-
-        <nav aria-label="Post navigation" className="mt-12 pt-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row">
-            {previousPost ? (
-              <Link
-                href={`/writings/${previousPost.slug}`}
-                className="group flex flex-1 flex-col gap-1 rounded-lg border border-border p-4 transition-colors hover:bg-accent/50"
-              >
-                <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <ChevronLeft className="size-3" />
-                  Previous
-                </span>
-                <span className="text-sm font-medium wrap-break-word whitespace-normal transition-colors group-hover:text-foreground">
-                  {previousPost.title}
-                </span>
-              </Link>
-            ) : (
-              <div className="hidden flex-1 sm:block" />
-            )}
-
-            {nextPost ? (
-              <Link
-                href={`/writings/${nextPost.slug}`}
-                className="group flex flex-1 flex-col gap-1 rounded-lg border border-border p-4 text-right transition-colors hover:bg-accent/50"
-              >
-                <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-                  Next
-                  <ChevronRight className="size-3" />
-                </span>
-                <span className="text-sm font-medium wrap-break-word whitespace-normal transition-colors group-hover:text-foreground">
-                  {nextPost.title}
-                </span>
-              </Link>
-            ) : (
-              <div className="hidden flex-1 sm:block" />
-            )}
+          <Button asChild size="sm" className="mb-6">
+            <Link href="/writings">
+              <ChevronLeft className="size-3" />
+              Back to Writings
+            </Link>
+          </Button>
+          <div className="flex flex-col gap-4">
+            <h1 className="text-h1">{post.title}</h1>
+            <p className="text-small text-muted-foreground">{formatDate(post.publishedAt)}</p>
           </div>
-        </nav>
-      </div>
-    </Container>
+          <div className="my-6 flex w-full items-center">
+            <div
+              className="h-px flex-1 bg-border"
+              style={{
+                maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+                WebkitMaskImage:
+                  "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
+              }}
+            />
+          </div>
+          <article className="prose font-sans leading-relaxed text-pretty text-muted-foreground prose-invert">
+            <MDXContent code={post.mdx} components={mdxComponents} />
+          </article>
+
+          <nav aria-label="Post navigation" className="mt-12 pt-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row">
+              {previousPost ? (
+                <Link
+                  href={`/writings/${previousPost.slug}`}
+                  className="group flex flex-1 flex-col gap-1 rounded-md border border-border p-4 transition-colors hover:bg-muted/50"
+                >
+                  <span className="flex items-center gap-1 text-caption text-muted-foreground">
+                    <ChevronLeft className="size-3" />
+                    Previous
+                  </span>
+                  <span className="text-small font-medium wrap-break-word whitespace-normal transition-colors group-hover:text-foreground">
+                    {previousPost.title}
+                  </span>
+                </Link>
+              ) : (
+                <div className="hidden flex-1 sm:block" />
+              )}
+
+              {nextPost ? (
+                <Link
+                  href={`/writings/${nextPost.slug}`}
+                  className="group flex flex-1 flex-col gap-1 rounded-md border border-border p-4 text-right transition-colors hover:bg-muted/50"
+                >
+                  <span className="flex items-center justify-end gap-1 text-caption text-muted-foreground">
+                    Next
+                    <ChevronRight className="size-3" />
+                  </span>
+                  <span className="text-small font-medium wrap-break-word whitespace-normal transition-colors group-hover:text-foreground">
+                    {nextPost.title}
+                  </span>
+                </Link>
+              ) : (
+                <div className="hidden flex-1 sm:block" />
+              )}
+            </div>
+          </nav>
+        </div>
+      </Container>
+    </ContentPage>
   );
 }
