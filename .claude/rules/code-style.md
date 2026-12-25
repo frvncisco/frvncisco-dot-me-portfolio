@@ -13,5 +13,5 @@ paths:
 - Style with Tailwind utilities and the CSS variables in `src/app/tokens.css` (generated from Nightframe, see `AGENTS.md`). Use `cn()` from `@/lib/utils` to merge classes. Don't hard-code colors; use the tokens.
 - Prefer existing building blocks (`src/components/ui`, `src/components/magicui`) over adding a dependency. Add shadcn components with the shadcn CLI.
 - No dead code, no commented-out blocks, no unused imports. Comments explain why, not what.
-- Don't bump `eslint` past 9.x or `typescript` past 6.0.x (see `AGENTS.md` pins).
+- Don't bump `eslint` past 9.x or `typescript` past 6.0.x (see "Tooling notes" in `README.md`).
 - Every change must pass `tsc --noEmit` and `lint` with zero errors.
