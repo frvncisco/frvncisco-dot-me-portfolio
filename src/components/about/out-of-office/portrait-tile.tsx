@@ -17,7 +17,7 @@ function Column({ height }: { height: keyof typeof HEIGHTS }) {
   return (
     <span
       className={cn(
-        "relative w-4.5 shrink-0 overflow-hidden rounded-full transition-[height] duration-(--duration-slow) ease-spring motion-reduce:transition-none",
+        "relative w-4.5 shrink-0 overflow-hidden rounded-full transition-[height] duration-(--duration-slow) ease-spring motion-reduce:transition-none @max-[22.5rem]:w-4 @max-[20rem]:w-3",
         HEIGHTS[height],
       )}
     >
@@ -35,9 +35,10 @@ function Column({ height }: { height: keyof typeof HEIGHTS }) {
 
 // The portrait in a pill between stepped columns, after Art Deco towers.
 export function PortraitTile() {
+  // In a narrow tile the columns get thinner, so the portrait keeps its size.
   return (
     <Tile tall>
-      <div className="absolute inset-x-0 top-5.5 flex h-66 origin-top items-end justify-center gap-2 @max-[22.5rem]:scale-84 @max-[18.75rem]:scale-78">
+      <div className="absolute inset-x-0 top-5.5 flex h-66 origin-top items-end justify-center gap-2 @max-[22.5rem]:gap-1 @max-[18.75rem]:scale-90">
         <Column height="low" />
         <Column height="middle" />
         <Column height="high" />

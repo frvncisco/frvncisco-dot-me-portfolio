@@ -23,7 +23,7 @@ export function OutOfOfficeGrid({ previewUrl }: OutOfOfficeProps) {
       <p className="mt-2 mb-6 text-body text-balance text-muted-foreground">
         {OUT_OF_OFFICE.subtitle}
       </p>
-      <div className="grid grid-flow-dense auto-rows-(--tile-row) grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-flow-dense auto-rows-(--tile-row) grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <PhotosTile />
         <PortraitTile />
         <MoviesTile />

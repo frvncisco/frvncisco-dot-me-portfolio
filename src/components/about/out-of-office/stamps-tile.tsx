@@ -11,17 +11,20 @@ const { title, line, list } = OUT_OF_OFFICE.stamps;
 /** The count picks its shape and its angle. The place is in percent of the tile. */
 type Print = { count: number; x: number; y: number };
 
+// Spread over the whole sheet, clear of the words at the lower left.
 const START: Print[] = [
-  { count: 0, x: 52, y: 30 },
-  { count: 1, x: 84, y: 64 },
-  { count: 2, x: 30, y: 24 },
-  { count: 3, x: 88, y: 14 },
-  { count: 4, x: 60, y: 82 },
+  { count: 0, x: 14, y: 28 },
+  { count: 1, x: 86, y: 40 },
+  { count: 2, x: 38, y: 52 },
+  { count: 3, x: 58, y: 14 },
+  { count: 4, x: 70, y: 80 },
 ];
 const MOST = 18; // then the oldest goes
 
 function StampPrint({ count, x, y, isNext = false }: Print & { isNext?: boolean }) {
   const { shape, colors, size } = list[count % list.length];
+  // Smaller on a tile narrower than 500px, so that a phone's sheet isn't full from the start.
+  const side = `min(${size}px, ${size / 5}cqw)`;
   return (
     <div
       className="pointer-events-none absolute size-0"
@@ -29,7 +32,7 @@ function StampPrint({ count, x, y, isNext = false }: Print & { isNext?: boolean 
     >
       <div
         className={cn("absolute -translate-1/2", isNext && "opacity-40")}
-        style={{ width: size, height: size }}
+        style={{ width: side, height: side }}
       >
         <Shape name={shape} {...colors} className={isNext ? undefined : "animate-stamp-in"} />
       </div>

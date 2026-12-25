@@ -76,6 +76,8 @@ export const OUT_OF_OFFICE = {
     ] satisfies ProfileLink[] as ProfileLink[],
   },
 
+  theme: { title: "Repaint the page" },
+
   clock: { line: "Atlanta, right now", timeZone: "America/New_York" },
 
   song: {
@@ -108,20 +110,21 @@ export const OUT_OF_OFFICE = {
     ] satisfies ProfileLink[] as ProfileLink[],
   },
 
+  // The skies take the page theme's colors.
   trips: {
     line: "Window seat, always",
     list: [
       {
         place: "[Place 1]",
-        art: { core: "dusk-lavender", accent: "dusk-amber", center: [0.3, 0.7] },
+        art: { core: "tint", accent: "tint-2", center: [0.3, 0.7] },
       },
       {
         place: "[Place 2]",
-        art: { core: "dusk-rose", accent: "dusk-amber", center: [0.5, 0.54] },
+        art: { core: "tint-2", accent: "tint", center: [0.5, 0.54] },
       },
       {
         place: "[Place 3]",
-        art: { core: "dusk-indigo", accent: "dusk-lavender", center: [0.7, 0.42] },
+        art: { core: "tint", center: [0.7, 0.42] },
       },
     ] satisfies Trip[] as Trip[],
   },
