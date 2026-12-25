@@ -7,14 +7,23 @@ const sheets = [
   { name: "phone", width: 350, height: 376, scale: 0.7, least: 4 },
   { name: "narrow phone", width: 280, height: 376, scale: 0.56, least: 4 },
 ];
+// The same numbers on every run, so that the test can't pass or fail by luck.
+function seeded(seed: number) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+}
+
 const SIZES = [150, 190, 130, 170, 120, 180];
 
 for (const { name, width, height, scale, least } of sheets) {
   test(`circles stay apart and clear of the box: ${name}`, () => {
     const box = { left: 0, top: height - 84, right: 160, bottom: height };
     const sizes = SIZES.map((size) => size * scale);
+    const random = seeded(7);
     for (let run = 0; run < 300; run++) {
-      const spots = scatter(sizes, { width, height }, [box]).map(({ index, x, y }) => ({
+      const spots = scatter(sizes, { width, height }, [box], random).map(({ index, x, y }) => ({
         x: (x * width) / 100,
         y: (y * height) / 100,
         radius: sizes[index] / 2,

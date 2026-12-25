@@ -4,6 +4,7 @@ export type Box = { left: number; top: number; right: number; bottom: number };
 
 const GAP = 8; // least room between two circles, and between a circle and a box
 const TRIES = 200;
+const LAYOUTS = 8; // an unlucky start leaves no room for the rest, so it starts over
 const CHOICES = 6; // more spreads them more evenly, fewer leaves more to chance
 
 /**
@@ -16,6 +17,20 @@ export function scatter(
   sheet: { width: number; height: number },
   boxes: Box[],
   random: () => number = Math.random,
+): Spot[] {
+  let fullest: Spot[] = [];
+  for (let i = 0; i < LAYOUTS && fullest.length < sizes.length; i++) {
+    const spots = layOut(sizes, sheet, boxes, random);
+    if (spots.length > fullest.length) fullest = spots;
+  }
+  return fullest;
+}
+
+function layOut(
+  sizes: number[],
+  sheet: { width: number; height: number },
+  boxes: Box[],
+  random: () => number,
 ): Spot[] {
   const placed: { index: number; x: number; y: number; radius: number }[] = [];
   sizes.forEach((size, index) => {
