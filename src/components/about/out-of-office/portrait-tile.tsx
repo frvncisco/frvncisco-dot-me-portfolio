@@ -49,6 +49,7 @@ export function PortraitTile() {
             alt={alt}
             width={368}
             height={528}
+            sizes="164px"
             className="size-full rounded-full object-cover object-[38%_50%]"
           />
         </span>
