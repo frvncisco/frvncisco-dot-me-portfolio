@@ -68,6 +68,26 @@ const horizon: Picture = {
   },
 };
 
+// Light around a point, which falls off softly in every direction. At a size of 1 it reaches half the
+// length of the box.
+const glowOf = (size: number): Picture => ({
+  pace: 0.65,
+  still: 6,
+  prepare: ({ width, height }, [cx, cy]) => {
+    const reach = (Math.max(width, height) / 2) * size;
+    return (time) => {
+      const turn = (TURN * time) / LOOP;
+      const lightX = width * (cx + 0.06 * Math.cos(turn));
+      const lightY = height * (cy + 0.08 * Math.sin(turn));
+      return (x, y) => {
+        const dx = (x - lightX) / reach;
+        const dy = (y - lightY) / reach;
+        return 0.04 + 0.94 * Math.exp(-(dx * dx + dy * dy) * 2.6);
+      };
+    };
+  },
+});
+
 const UNIT = 120;
 
 const RIBBON = UNIT * 2.5; // from one wavy ribbon to the next
@@ -204,7 +224,42 @@ const steps: Picture = {
   },
 };
 
-export const PICTURES = { eclipse, horizon, current, bloom, shelves, steps };
+const CELL = UNIT * 1.25;
+
+// Rows of balls, each lit from another side.
+const discs: Picture = {
+  pace: 0.65,
+  still: 6,
+  prepare: () => (time) => {
+    const lights = Array.from({ length: 8 }, (_, i) => {
+      const angle = TURN * (i / 8 + time / LOOP);
+      return [Math.cos(angle), Math.sin(angle)] as const;
+    });
+    return (x, y) => {
+      const column = Math.floor(x / CELL);
+      const row = Math.floor(y / CELL);
+      const dx = x - (column + 0.5) * CELL;
+      const dy = y - (row + 0.5) * CELL;
+      if (dx * dx + dy * dy < CELL * CELL * 0.2) {
+        const [lightX, lightY] = lights[(column * 2 + row * 3) & 7];
+        return 0.06 + 0.92 * clamp(0.5 + (dx * lightX + dy * lightY) / (CELL * 0.9));
+      }
+      return 0.06 + 0.16 * fraction(y / (CELL * 4));
+    };
+  },
+};
+
+export const PICTURES = {
+  eclipse,
+  horizon,
+  glow: glowOf(1),
+  "small-glow": glowOf(0.45),
+  current,
+  bloom,
+  shelves,
+  steps,
+  discs,
+};
 export type PictureName = keyof typeof PICTURES;
 
 /** A moving picture plays once: it slows down for this many seconds, then rests on its still. */
@@ -229,9 +284,10 @@ export function pickNext<T extends { picture: PictureName }>(
 
 /**
  * Where the words sit. `corner` dims the lower left, for a tall picture. `band` is for a short one:
- * its light fades sideways, and on phones, where the words sit under the light, downward.
+ * its light fades sideways, and on phones, where the words sit under the light, downward. `spot`
+ * dims only around a few words at the lower left of a small picture, and everything below them.
  */
-export type Quiet = "corner" | "band";
+export type Quiet = "corner" | "band" | "spot";
 /** The words' box, measured from the picture's top left corner. */
 export type Words = { right: number; top: number };
 
@@ -239,6 +295,12 @@ const PHONE = 768;
 
 /** How much of the picture shows at each point: 1 is all of it, 0.14 is behind the words. */
 export function quietMask(quiet: Quiet, { width, height }: Box, words: Words): Shade {
+  if (quiet === "spot") {
+    return (x, y) => {
+      const away = Math.hypot(Math.max(0, x - words.right - 12), Math.max(0, words.top - 12 - y));
+      return 0.14 + 0.86 * smoothstep(0, 72, away);
+    };
+  }
   const phone = width < PHONE;
   const right = words.right + 16;
   const top = Math.max(0, words.top - 16);

@@ -16,7 +16,7 @@
   /* Titles keep the large-size cut of Fraunces at every size; the browser would otherwise follow the
      font size. */
   --font-heading--font-variation-settings: "opsz" 72, "SOFT" 0, "WONK" 0;
-  /* The name in the footer is small, so there the cut does follow the font size. */
+  /* The wordmark is small, so there the cut does follow the font size. */
   --font-name: var(--font-fraunces);
   --font-name--font-variation-settings: "SOFT" 0, "WONK" 0;
   --font-sans: var(--font-geist-sans);
@@ -55,6 +55,48 @@
   }
 }
 
+/* The frosted strip behind the nav row, as wide as the window, for what scrolls underneath. It has the
+   page's color, so it can't be seen until something does. It goes on below the bar, then fades out. */
+@utility nav-frost {
+  &::before {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: var(--nav-offset);
+    background: color-mix(in srgb, var(--background) 70%, transparent);
+    mask-image: linear-gradient(black calc(100% - var(--nav-fade)), transparent);
+    backdrop-filter: blur(14px);
+    content: "";
+    @media (prefers-reduced-transparency: reduce),
+      (prefers-contrast: more),
+      (forced-colors: active) {
+      background: var(--background);
+    }
+  }
+}
+
+/* For a page whose art starts behind the nav: no strip until the page scrolls. Browsers without
+   scroll timelines never show it there. */
+@utility nav-frost-on-scroll {
+  &::before {
+    opacity: 0;
+    @supports (animation-timeline: scroll()) {
+      animation: nav-frost-in linear both;
+      animation-timeline: scroll();
+      animation-range: 0 --spacing(12);
+    }
+  }
+}
+
+@keyframes nav-frost-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Lines text up with the page column's text, on an element as wide as the window. */
 @utility page-inset {
   padding-inline: --spacing(5);
@@ -83,14 +125,109 @@
   --nav-gap: --spacing(3);
   /* From the top of the window to the bar's lower edge. */
   --nav-height-now: var(--nav-height-mobile);
-  /* The same plus the gap below the bar: what a jump target must clear. */
-  --nav-offset: calc(var(--nav-height-now) + var(--nav-gap));
+  /* The soft lower edge of the strip behind the bar, which starts after the gap below it. */
+  --nav-fade: --spacing(6);
+  /* To the end of that edge: what a jump target must clear. */
+  --nav-offset: calc(var(--nav-height-now) + var(--nav-gap) + var(--nav-fade));
 }
 
 @media (min-width: 48rem) {
   :root {
     --nav-gap: --spacing(4);
+    --nav-fade: --spacing(8);
     --nav-height-now: var(--nav-height);
+  }
+}
+
+/* Hides the scrollbar where the content itself shows that there is more. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A row of a tab. --row is its place in the list, from 0. */
+@utility animate-row-in {
+  animation: row-in var(--duration-enter) var(--ease-standard) calc(var(--row) * 30ms) both;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* A change of page theme fades the whole page (lib/page-theme.ts). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-standard);
+}
+
+/* Artwork that lies on top of other artwork, in a tile. */
+@utility art-shadow {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--bg-deep) 40%, transparent),
+    0 12px 28px color-mix(in srgb, var(--bg-deep) 65%, transparent);
+}
+
+/* The light on a record, which stays still while the record turns. */
+@utility record-gloss {
+  --light: color-mix(in srgb, var(--foreground) 18%, transparent);
+  background: conic-gradient(
+    from 20deg,
+    transparent 0 8%,
+    var(--light) 13%,
+    transparent 18% 58%,
+    var(--light) 63%,
+    transparent 68%
+  );
+  mask-image: radial-gradient(transparent 30px, black 31px);
+}
+
+/* A strip of film: two rows of holes, cut through whatever it holds. --film-frame is the frame in
+   the middle, and a frame is ten holes wide. */
+@property --film-frame {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@utility film-strip {
+  --hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect x='6' y='1' width='13' height='10' rx='3'/%3E%3C/svg%3E");
+  --hole-x: calc(50% - var(--film-frame) * 240px);
+  mask:
+    var(--hole) var(--hole-x) --spacing(1.75) / 24px 12px repeat-x,
+    var(--hole) var(--hole-x) calc(100% - --spacing(1.75)) / 24px 12px repeat-x,
+    linear-gradient(black, black);
+  mask-composite: exclude;
+  transition: --film-frame var(--duration-scene) var(--ease-scene);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Keeps a tile's caption readable over loose art. */
+@utility caption-veil {
+  background: radial-gradient(18.75rem 11.875rem at 0 100%, var(--muted) 40%, transparent);
+}
+
+/* A stamp coming down on the page. */
+@utility animate-stamp-in {
+  animation: stamp-in var(--duration-enter) var(--ease-spring);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
   }
 }
 
