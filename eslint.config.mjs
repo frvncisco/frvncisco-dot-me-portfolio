@@ -2,6 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
+import storybook from "eslint-plugin-storybook";
 
 // The repo's own rules. Each message is what a person or an agent sees instead of reading a doc.
 
@@ -53,6 +54,8 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   // no-explicit-any, no-unused-vars and the rest of typescript-eslint's recommended rules.
   ...nextTypescript,
+  // Story and .storybook/main.ts mistakes.
+  ...storybook.configs["flat/recommended"],
   {
     files: ["src/**/*.{ts,tsx}"],
     rules: {
