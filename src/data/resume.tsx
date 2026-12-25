@@ -132,8 +132,7 @@ export const DATA = {
     {
       logo: "/logos/coursera.svg",
       school: "Coursera",
-      // Placeholder until there is the address of the certificate itself.
-      url: "https://www.coursera.org/",
+      url: "https://www.coursera.org/account/accomplishments/specialization/49H0XLC52RYD",
       degree: "Google AI Essentials",
       end: "2026",
     },
@@ -147,8 +146,7 @@ export const DATA = {
     {
       logo: "/logos/coursera.svg",
       school: "Coursera",
-      // Placeholder until there is the address of the certificate itself.
-      url: "https://www.coursera.org/",
+      url: "https://www.coursera.org/account/accomplishments/specialization/ELVJ63SLZ6WS",
       degree: "Google UX Design",
       end: "2024",
     },
