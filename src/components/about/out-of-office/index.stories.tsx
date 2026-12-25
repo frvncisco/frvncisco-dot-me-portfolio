@@ -54,13 +54,21 @@ export const Trips: Story = {
 export const Stamps: Story = {
   play: async ({ canvas, userEvent }) => {
     const sheet = canvas.getByRole("button", { name: "Leave a stamp" });
-    await expect(canvas.queryByRole("button", { name: "Wipe clean" })).not.toBeInTheDocument();
+    const reset = canvas.getByRole("button", { name: "Reset" });
+    const count = () => sheet.parentElement!.querySelectorAll("canvas").length;
+    await waitFor(() => expect(count()).toBeGreaterThan(3));
+    const atStart = count();
+    await expect(reset).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(sheet);
     sheet.focus();
     await userEvent.keyboard("{Enter}");
-    await expect(canvas.getByText("Stamps on the sheet: 7")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Wipe clean" }));
-    await expect(canvas.getByText("Stamps on the sheet: 0")).toBeInTheDocument();
+    await expect(canvas.getByText(`Stamps on the sheet: ${atStart + 2}`)).toBeInTheDocument();
+    await userEvent.click(reset);
+    await expect(canvas.getByText("Your stamps are gone")).toBeInTheDocument();
+    await expect(reset).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(canvas.getByRole("button", { name: "Shuffle" }));
+    await expect(canvas.getByText("New stamps on the sheet")).toBeInTheDocument();
+    await expect(count()).toBeGreaterThan(3);
   },
 };
 
